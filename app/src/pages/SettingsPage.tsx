@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Arabic, AuthorNote, MediaBox } from '../components/Bits.tsx';
-import { FigureChoice } from '../components/FirstRun.tsx';
+import { AuthorNote, MediaBox, QuranWord } from '../components/Bits.tsx';
+import { FigureChoice, Motto, arabicName } from '../components/FirstRun.tsx';
 import { OPEN_INSTALL_EVENT, runningInstalled } from '../components/InstallPrompt.tsx';
 import { MOTTO } from '../content/firstRun.ts';
 import { QURAN_SOURCE } from '../lib/mushaf.ts';
@@ -71,7 +71,7 @@ export function SettingsPage() {
         <h2 className="section-title">The app</h2>
         <div className="set-row">
           <button type="button" className="btn" onClick={() => window.dispatchEvent(new Event(OPEN_INSTALL_EVENT))}>
-            {runningInstalled() ? 'iPray is installed' : 'Install iPray as an app'}
+            {runningInstalled() ? 'Tazakka is installed' : 'Install Tazakka as an app'}
           </button>
           <a className="btn" href={href('/welcome')}>
             Read the welcome again
@@ -122,14 +122,16 @@ export function SettingsPage() {
       <section className="set-section about">
         <h2 className="section-title">About</h2>
         <p className="about-motto">
-          {MOTTO.name} · <Arabic text={MOTTO.arabicName} />
-          <br />
-          <Arabic text={MOTTO.hadith} className="about-hadith" />
+          {MOTTO.name} · <QuranWord text={arabicName()} />
+        </p>
+        <p className="about-ayat">
+          <Motto />
         </p>
         {settings.stillToCome && (
           <AuthorNote>
-            The motto shows for about a second every time the app is opened (to confirm: every time, or only the first). Its translation and its source line
-            are not in your plan and are still to come. The Arabic is as you typed it.
+            The name and the motto are your decision of 2026-12-08: Tazakka, and Al-Aala 87:14–17 with the translation, which you approved that day. The
+            ayat are the Tanzil text. The motto stays until tapped the first time the app is opened, and about two seconds after that: both for you to
+            confirm.
           </AuthorNote>
         )}
         <p className="muted credits">

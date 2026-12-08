@@ -2,7 +2,8 @@ import type { Route } from '../lib/router.ts';
 import { href } from '../lib/router.ts';
 import { LABELS } from '../content/tags.ts';
 import { MOTTO } from '../content/firstRun.ts';
-import { Arabic } from './Bits.tsx';
+import { Arabic, QuranWord } from './Bits.tsx';
+import { arabicName } from './FirstRun.tsx';
 
 const LOGO = `${import.meta.env.BASE_URL}logo-256.png`;
 
@@ -13,10 +14,10 @@ const LOGO = `${import.meta.env.BASE_URL}logo-256.png`;
 export function Header({ route, bare = false }: { route: Route; bare?: boolean }) {
   return (
     <header className="top">
-      <a className="brand" href={href('/')} aria-label="iPray: Today">
+      <a className="brand" href={href('/')} aria-label="Tazakka: Today">
         <img src={LOGO} alt="" width={30} height={30} />
         <span className="brand-name">{MOTTO.name}</span>
-        <Arabic text={MOTTO.arabicName} className="brand-ar" />
+        <QuranWord text={arabicName()} className="brand-ar" />
       </a>
       <div className="top-actions">
         <a className={`gloss-btn${route.name === 'glossary' ? ' on' : ''}`} href={href('/glossary')} aria-label="Glossary of Arabic words" title="Glossary">

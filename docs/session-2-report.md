@@ -279,9 +279,81 @@ I have taken the rule to cover the ayat as well. Say if it does not.
 | After wudu: "I choose A, the shorter one." | Recorded: Sahih Muslim 234, the wording that ends "عَبْدُ اللهِ وَرَسُولُهُ". |
 | Second half of the tashahhud: "I choose B." | Recorded: al-Bukhari 3370, with "عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ" in both halves. It is the wording Ashuddahuma already uses. |
 | The Qibla line: "doesn't apply. We will build the Qibla compass in shaa Allah." | The line is out of the lesson. The box for the compass stays. |
-| Azan and Iqama, the local Masjid, the sujood tip: "draft it." | Being drafted for your review, in `docs/review/`. |
-| Glossary: "You draft. I review." | Being drafted for your review, in `docs/review/`. |
-| "Azkar and ayat. Go ahead and create the table for my review. Give me choices for the Arabic sources." | Being made for your review, in `docs/review/`. |
+| Azan and Iqama, the local Masjid, the sujood tip: "draft it." | Drafted for your review: [review/03-three-lines.md](review/03-three-lines.md). Each keeps your sentences and adds as little as it can. |
+| Glossary: "You draft. I review." | Drafted for your review: [review/02-glossary.md](review/02-glossary.md). 32 short meanings of mine, and the 23 taken from your sentences for a second look. |
+| "Azkar and ayat. Go ahead and create the table for my review. Give me choices for the Arabic sources." | Made for your review: [review/01-ayat-and-azkar.md](review/01-ayat-and-azkar.md). 35 lines, each with Arabic, transliteration and translation. The Arabic of the azkar is cut by script from the hadith as printed at sunnah.com, the way Ashuddahuma does it; 13 of the lines come from the six hadiths you checked there. The document ends with your three choices for the source, the 12 words whose spelling the script changed, and the questions the table raised. |
+
+**The drafts are not in the app.** They are in `docs/review/` only, and enter the app after your review.
+
+Questions the table raised, for you:
+
+1. The basmalah before wudu: your plan has the whole basmalah; the hadith that names the words at wudu (al-Nasa'i 78) has "bismillah". Which do you want taught?
+2. Your Day 11 sentence "(This is the shahada you said when you accepted Islam)": with the wording you chose for after wudu it is no longer exact. A reworded draft is in the document.
+3. Days 7 and 8: in the wording you chose for the tashahhud, "Innaka Hameed-un Majeed" comes after each of the two long sentences. I suggest Day 7 teaches the first long sentence with it, and Day 8 the second.
+4. The sitting between the two sujood: "Rabb-i-ghfir lee", the words Ashuddahuma uses, is offered for Day 9.
+5. Eleven places where your plan spells one sound in two ways, to settle the transliteration.
+6. For the ayat: my plain wording, corrected by you, or a published translation you name.
 | Updates: "Never in the middle of a screen." | As built. The update check was run again under the cache rules of `firebase.json` and passes. |
 
 Not answered yet: whether the app itself is to be called "iPray 1447". It still says "iPray".
+
+## 11. Your third reply of 8 December, and what was done
+
+**The app is renamed. What you reviewed is in the app. The app is on the web at ipray1447.web.app. Nothing made since the first commit is committed.**
+
+| Your reply | What was done |
+|---|---|
+| 1. "I no longer want iPray. I like Tazakka… See if you can change the name of the app, find tazakka.web.app. You would also clone the repo into a newly created one called Tazakka. Once all set up, I might delete iPray1447. If you don't find the name available, stop and ask me." | **The name was available.** `tazakka.web.app` is yours: a site in the `muslimbynature` project; nothing is deployed to it yet. The app says Tazakka everywhere: its title, the name under its icon, every screen, the saved settings. The repository **`Tazakka`** exists on your account, public like the first, with the whole history; it is now the main one. `iPray-1447` is untouched. The logo has no lettering, so it stays. The folder on your computer, your plan's file and the logo's file keep their names. |
+| 2. "the motto would be the ayat from Al Aala 14 through 17… You would display the ayat, and the translation." | The four ayat are the motto, from the Tanzil text, checked against Quran.com, in the Mushaf font, one ayah to a line. The name in Arabic letters beside "Tazakka" is the last word of ayah 14, read from the same text. **The translation is drafted and waits for you**: [review/04-still-open.md](review/04-still-open.md), point 1. Until you approve it, the app on the web shows the ayat alone. |
+| 3. "How did you find muslimbynature.web.app when I got a not available message? What should I do differently next time?" | See below the table. |
+| 4. "Ok to use sunnah.com as a source." | The Arabic cut from sunnah.com is what the app now shows for every zikr. |
+| 5. Before wudu: "bismillah, as in the hadith." The Day 11 sentence: "the reworded draft is fine." Days 7 and 8: "agree." The sitting: "agree." The ayat: "I prefer a published translation but don't want to go through written copyright approvals… If not, your words, I will revise." | All four are made. For the translations, what the pages say is in [review/04-still-open.md](review/04-still-open.md), point 2. In short: none of the three you named is free of asking, with one exception (The Clear Quran, for a 501(c)(3) organization). The ayat keep the wording you reviewed until you choose. |
+| 6. "Yes, deploy ipray1447 to a new site called ipray1447.web.app." | Done as you wrote it. The site `ipray1447` was created and the app is there: <https://ipray1447.web.app>. It is the renamed app, with everything you approved. **I did not deploy to tazakka.web.app**: you named the other address, so that one waits for your word. |
+| 7 to 20. The table of ayat and azkar, with your changes. | **The table is in the app**: 35 lines, each with its Arabic, its transliteration and its translation. Your 20 changes are listed, each with your words, in [review/01-ayat-and-azkar.md](review/01-ayat-and-azkar.md). The same spellings were brought into your own lesson sentences, and nothing else in them was touched. |
+| 11. Ameen: "Show it after Fatiha, not as an ayah. Mention it is Sunnah to say Ameen after the Surah ends. Make it clear it's not an ayah when you design this." | Its card stands apart from the seven ayat: a dashed edge, the label "after the Surah · not an ayah", the plain Arabic face instead of the Mushaf face, no ayah number. Under it is your own sentence of p.16, without its first two words: "Saying Ameen after the Surah ends is a Sunnah (practice of the prophet) but Ameen is not an ayah of the Surah." The same sentence is the lesson text of that step on Day 5. |
+| 21 to 25. The glossary, with four edits. | **The glossary is in the app**: 55 words, all with a meaning. Your four edits are made. Masjid now reads "Mosque in English; literally means a place for sujood": say if you want it worded another way. [review/02-glossary.md](review/02-glossary.md) |
+| 26. The three notes: "agree." | **They are in the app**, in the place of your notes: Azan and Iqama and the local Masjid on Day 1, the sujood tip with its hadith on Day 3. [review/03-three-lines.md](review/03-three-lines.md) |
+
+### Point 3. How the name was found, and what to do next time
+
+- **What I did.** One command, from this computer: `firebase projects:create muslimbynature --display-name "Muslim By Nature"`. It answered that the project was created. A project's ID is one name across all of Google's cloud, so the ID really was free that day.
+- **Why the console told you otherwise: I do not know.** I was not there to see the message. One thing that is known: the console writes its own ID under the name you type, often with letters and numbers added, and you have to open that line to type your own. A message seen there may be about the ID the console proposed, or about the display name, and not about the plain ID.
+- **Next time, either of these gives a plain yes or no:**
+  1. Ask me. Creating a project or a site is one command.
+  2. In the console: type the name, then press the small pencil on the line under it that shows the project ID, and type the ID you want there.
+- **A site name is a separate thing from a project.** `tazakka.web.app` and `ipray1447.web.app` are sites inside the one project `muslimbynature`. A site is asked for with `firebase hosting:sites:create <name> --project muslimbynature`, and the only way to know whether a name is free is to ask for it.
+
+Source: [Firebase, understand Firebase projects](https://firebase.google.com/docs/projects/learn-more)
+
+### What changed in how the app is built
+
+- **Nothing that is not yours word for word is shown without the day you approved it.** A paragraph written up from a note of yours keeps the note beside it. The check (`npm run check-content`) fails on a piece that has neither your plan nor your approval behind it, and on a line of the table that lacks its Arabic, its transliteration or its translation.
+- **A draft is shown only on the computer the app is built on**, marked as a draft. No copy of the app on the web shows one. Today there is one draft: the translation of the motto.
+- **Every change to your words is in one list** (`app/src/content/typoFixes.ts`, also shown at the end of the Library): the nine typo fixes, five changes of wording you decided, the twelve spellings you settled.
+- **The checks pass**: the content check, the build, the install check (13 points), and the update check (25 points), run after the rename.
+
+### What waits for you
+
+1. **Your "commit".** Everything made since the first commit is on this computer only: the rename, the motto, what you approved, the review documents, the tool that cuts the Arabic. The repository Tazakka holds the first commit.
+2. **Your go to deploy to tazakka.web.app**, if that is to be the app's address.
+3. **[review/04-still-open.md](review/04-still-open.md)**: the translation of the motto · which translation for the ayat · five small points.
+4. **Whether ipray1447.web.app and the repository iPray-1447 are to go.** Only on your word: a deleted site's name can never be used again by anyone.
+
+
+## 12. Your fourth reply of 8 December, and what was done
+
+**The app is at tazakka.web.app. Everything is committed and pushed to the repository Tazakka.**
+
+| Your reply | What was done |
+|---|---|
+| 1. "Can we change the name of the coding environment here in Claude, the local folder into Tazakka as well?" | See the note under the table. |
+| 2. "Deploying into ipray1447.web.app must have been a slip from me. Push to the repo tazakka and deploy into tazakka.web.app as an app under muslimbynature." | Committed and pushed to <https://github.com/KareemGenena/Tazakka>. The app is deployed to <https://tazakka.web.app>, a site of the project Muslim By Nature, and was checked there. Nothing deploys to ipray1447.web.app any more; it still shows the older copy. |
+| 3. "Where can I find ipray1447.web.app in firebase?" | It is a site, not an app, so it is not on the project's first page. It is inside the project Muslim By Nature, under Hosting, beside tazakka: <https://console.firebase.google.com/project/muslimbynature/hosting/sites>. |
+| 4. "I changed my mind about Al-hamdulellah. Write with a hyphen and make it a general rule for ال التعريف." | Done everywhere. I took the rule to be the form your plan already has in "Ihdina-s-sirat-al-mustaqeem": the article joined by a hyphen to the word before it and to its own word. So: Al-hamdulellah · Al-hamdulellahi rabb-il-aalamin · Rabbana wa laka-l-hamd · lahu-l-mulk-u wa lahu-l-hamd · Al-Fatihah · Al-Aala · and two terms of your own, Takbeerat-ul-Ihram and Yawm-ul-Qiyama. "Assalamu" is left in one word. [review/04-still-open.md](review/04-still-open.md), point 1. |
+| 5. "Yes, tazakka.muslimbynature.org" | Recorded. The two steps are yours, as for IQRA: [review/04-still-open.md](review/04-still-open.md), point 3. |
+| 6. "I will likely call it Tazakka 1447: New Muslim Foundations. Does that change anything we do now?" | No. One thing for that day: both stores stop a name at 30 characters, and this one has 36. [review/04-still-open.md](review/04-still-open.md), point 5. |
+| 7. "Use the reviewed wording not Clear Quran… it should be ok for me to review your translations." | Recorded as the rule: the translation of every ayah is drafted for you and shown to you before the app shows it. |
+| 8. "Your motto's translation is approved." | It is in the app, under the four ayat, on the motto screen and in Settings. |
+| 9. "Keep the two words yawm--- and wa-iyyaka." | Kept: yawm-id-deen, wa-iyyaka. |
+| 10. "Sitting rabb-i--- can stay once." | It stays once. |
+

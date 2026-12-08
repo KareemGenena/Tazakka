@@ -27,7 +27,7 @@
  * To see the check FAIL (so that a pass means something), take the
  * network-first rule out of the six copies:
  *
- *     $env:IPRAY_WITHOUT_PAGE_RULE = '1'; npm run check-update
+ *     $env:TAZAKKA_WITHOUT_PAGE_RULE = '1'; npm run check-update
  *
  * The app then behaves as IQRA's did before Ashuddahuma's fix: after a
  * deploy, opening it shows the old build first.
@@ -41,10 +41,10 @@ import { checklist, openBrowser, sleep, startServer } from './lib/browser.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const APP = join(here, '..');
-const WORK = mkdtempSync(join(tmpdir(), 'ipray-update-'));
+const WORK = mkdtempSync(join(tmpdir(), 'tazakka-update-'));
 /** The app asks the server every 15 minutes while it is left open; for this check, every 3 seconds. */
 const TIMER_MS = 3000;
-const WITHOUT_PAGE_RULE = process.env.IPRAY_WITHOUT_PAGE_RULE === '1';
+const WITHOUT_PAGE_RULE = process.env.TAZAKKA_WITHOUT_PAGE_RULE === '1';
 
 function build(name) {
   const dir = join(WORK, name);
@@ -62,7 +62,7 @@ function build(name) {
   return { name, dir, id, script };
 }
 
-if (WITHOUT_PAGE_RULE) console.log('IPRAY_WITHOUT_PAGE_RULE is set: the network-first rule is taken out. Expect failures.\n');
+if (WITHOUT_PAGE_RULE) console.log('TAZAKKA_WITHOUT_PAGE_RULE is set: the network-first rule is taken out. Expect failures.\n');
 console.log('Building six copies of the app (A to F)…');
 const builds = {};
 for (const name of ['A', 'B', 'C', 'D', 'E', 'F']) {
@@ -74,8 +74,8 @@ const ids = Object.values(builds).map((b) => b.id);
 if (new Set(ids).size !== ids.length) throw new Error('two builds carry the same name');
 const letter = (id) => Object.values(builds).find((b) => b.id === id)?.name ?? (id ? `? (${id})` : 'none');
 
-// `$env:IPRAY_CACHE = 'firebase'` runs the same check under the rules of firebase.json instead.
-const CACHE = process.env.IPRAY_CACHE === 'firebase' ? 'firebase' : 'hosting-default';
+// `$env:TAZAKKA_CACHE = 'firebase'` runs the same check under the rules of firebase.json instead.
+const CACHE = process.env.TAZAKKA_CACHE === 'firebase' ? 'firebase' : 'hosting-default';
 console.log(`\nThe server answers with ${CACHE === 'firebase' ? 'the cache rules of firebase.json' : 'max-age=3600 on every file (Hosting’s default)'}.`);
 const server = await startServer(builds.A.dir, { cache: CACHE });
 const ORIGIN = server.origin;
@@ -149,7 +149,7 @@ try {
   let seen = await loadsReach(1);
   check('the app opens on build A', seen.length === 1 && seen[0].build === builds.A.id, trail(seen));
   check('the page counts as visible to the browser', (await evaluate(`document.visibilityState`)) === 'visible');
-  await evaluate(`localStorage.setItem('ipray-settings', JSON.stringify({ figure: 'brother', welcomed: true, stillToCome: true, prayer: 'fajr' }))`);
+  await evaluate(`localStorage.setItem('tazakka-settings', JSON.stringify({ figure: 'brother', welcomed: true, stillToCome: true, prayer: 'fajr' }))`);
   check('the service worker installs and takes the page', (await workerSettled()) && (await savedIs(builds.A)));
   await sleep(2500);
   seen = await loadsReach(1, 500);

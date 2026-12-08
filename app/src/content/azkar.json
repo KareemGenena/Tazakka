@@ -1,0 +1,384 @@
+{
+  "source": "Written by tools/make-azkar.py from docs/sources/azkar.json, the hadiths as printed at sunnah.com. Never edit by hand. \"lines\" is what the app is to show; \"printed\" is the same words as the page prints them; \"changes\" lists every word respelled, one by one (12 in all). Kareem approved this source and these respellings on 2026-12-08.",
+  "azkar": {
+    "takbeer": {
+      "lines": [
+        "اللَّهُ أَكْبَرُ"
+      ],
+      "hadith": "Sunan Ibn Majah 803",
+      "url": "https://sunnah.com/ibnmajah:803",
+      "copied": "2026-12-08",
+      "printed": [
+        "اللَّهُ أَكْبَرُ"
+      ],
+      "changes": []
+    },
+    "hamd": {
+      "lines": [
+        "الْحَمْدُ لِلَّهِ"
+      ],
+      "hadith": "Sahih al-Bukhari 6224",
+      "url": "https://sunnah.com/bukhari:6224",
+      "copied": "2026-12-08",
+      "printed": [
+        "الْحَمْدُ لِلَّهِ"
+      ],
+      "changes": []
+    },
+    "tasleem": {
+      "lines": [
+        "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ"
+      ],
+      "hadith": "Sunan Abi Dawud 996",
+      "url": "https://sunnah.com/abudawud:996",
+      "copied": "2026-11-24",
+      "printed": [
+        "السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ"
+      ],
+      "changes": [
+        {
+          "printed": "السَّلاَمُ",
+          "written": "السَّلَامُ",
+          "rule": "lam-alif"
+        }
+      ]
+    },
+    "rukoo": {
+      "lines": [
+        "سُبْحَانَ رَبِّيَ الْعَظِيمِ"
+      ],
+      "hadith": "Sahih Muslim 772",
+      "url": "https://sunnah.com/muslim:772",
+      "copied": "2026-11-24",
+      "printed": [
+        "سُبْحَانَ رَبِّيَ الْعَظِيمِ"
+      ],
+      "changes": []
+    },
+    "istighfar": {
+      "lines": [
+        "أَسْتَغْفِرُ اللَّهَ"
+      ],
+      "hadith": "Sahih Muslim 591",
+      "url": "https://sunnah.com/muslim:591",
+      "copied": "2026-12-08",
+      "printed": [
+        "أَسْتَغْفِرُ اللَّهَ"
+      ],
+      "changes": []
+    },
+    "rising-1": {
+      "lines": [
+        "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ"
+      ],
+      "hadith": "Sahih al-Bukhari 732",
+      "url": "https://sunnah.com/bukhari:732",
+      "copied": "2026-11-24",
+      "printed": [
+        "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ"
+      ],
+      "changes": []
+    },
+    "rising-2": {
+      "lines": [
+        "رَبَّنَا وَلَكَ الْحَمْدُ"
+      ],
+      "hadith": "Sahih al-Bukhari 732",
+      "url": "https://sunnah.com/bukhari:732",
+      "copied": "2026-11-24",
+      "printed": [
+        "رَبَّنَا وَلَكَ الْحَمْدُ"
+      ],
+      "changes": []
+    },
+    "sujood": {
+      "lines": [
+        "سُبْحَانَ رَبِّيَ الْأَعْلَى"
+      ],
+      "hadith": "Sahih Muslim 772",
+      "url": "https://sunnah.com/muslim:772",
+      "copied": "2026-11-24",
+      "printed": [
+        "سُبْحَانَ رَبِّيَ الأَعْلَى"
+      ],
+      "changes": [
+        {
+          "printed": "الأَعْلَى",
+          "written": "الْأَعْلَى",
+          "rule": "sukoon"
+        }
+      ]
+    },
+    "tashahhud-1-1": {
+      "lines": [
+        "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ وَالطَّيِّبَاتُ"
+      ],
+      "hadith": "Sahih al-Bukhari 831",
+      "url": "https://sunnah.com/bukhari:831",
+      "copied": "2026-11-24",
+      "printed": [
+        "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ وَالطَّيِّبَاتُ"
+      ],
+      "changes": []
+    },
+    "tashahhud-1-2": {
+      "lines": [
+        "السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ"
+      ],
+      "hadith": "Sahih al-Bukhari 831",
+      "url": "https://sunnah.com/bukhari:831",
+      "copied": "2026-11-24",
+      "printed": [
+        "السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ"
+      ],
+      "changes": [
+        {
+          "printed": "السَّلاَمُ",
+          "written": "السَّلَامُ",
+          "rule": "lam-alif"
+        }
+      ]
+    },
+    "tashahhud-1-3": {
+      "lines": [
+        "السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ"
+      ],
+      "hadith": "Sahih al-Bukhari 831",
+      "url": "https://sunnah.com/bukhari:831",
+      "copied": "2026-11-24",
+      "printed": [
+        "السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ"
+      ],
+      "changes": [
+        {
+          "printed": "السَّلاَمُ",
+          "written": "السَّلَامُ",
+          "rule": "lam-alif"
+        }
+      ]
+    },
+    "tashahhud-1-4": {
+      "lines": [
+        "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"
+      ],
+      "hadith": "Sahih al-Bukhari 831",
+      "url": "https://sunnah.com/bukhari:831",
+      "copied": "2026-11-24",
+      "printed": [
+        "أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"
+      ],
+      "changes": [
+        {
+          "printed": "لاَ",
+          "written": "لَا",
+          "rule": "lam-alif"
+        },
+        {
+          "printed": "إِلاَّ",
+          "written": "إِلَّا",
+          "rule": "lam-alif"
+        }
+      ]
+    },
+    "ameen": {
+      "lines": [
+        "آمِينَ"
+      ],
+      "hadith": "Sahih al-Bukhari 782",
+      "url": "https://sunnah.com/bukhari:782",
+      "copied": "2026-12-08",
+      "printed": [
+        "آمِينَ"
+      ],
+      "changes": []
+    },
+    "tasbeeh": {
+      "lines": [
+        "سُبْحَانَ اللَّهِ"
+      ],
+      "hadith": "Sahih al-Bukhari 843",
+      "url": "https://sunnah.com/bukhari:843",
+      "copied": "2026-12-08",
+      "printed": [
+        "سُبْحَانَ اللَّهِ"
+      ],
+      "changes": []
+    },
+    "tashahhud-2-1": {
+      "lines": [
+        "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ"
+      ],
+      "hadith": "Sahih al-Bukhari 3370",
+      "url": "https://sunnah.com/bukhari:3370",
+      "copied": "2026-11-24",
+      "printed": [
+        "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ"
+      ],
+      "changes": []
+    },
+    "tashahhud-2-2": {
+      "lines": [
+        "اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ"
+      ],
+      "hadith": "Sahih al-Bukhari 3370",
+      "url": "https://sunnah.com/bukhari:3370",
+      "copied": "2026-11-24",
+      "printed": [
+        "اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ"
+      ],
+      "changes": []
+    },
+    "tashahhud-2-3": {
+      "lines": [
+        "إِنَّكَ حَمِيدٌ مَجِيدٌ"
+      ],
+      "hadith": "Sahih al-Bukhari 3370",
+      "url": "https://sunnah.com/bukhari:3370",
+      "copied": "2026-11-24",
+      "printed": [
+        "إِنَّكَ حَمِيدٌ مَجِيدٌ"
+      ],
+      "changes": []
+    },
+    "bismillah": {
+      "lines": [
+        "بِسْمِ اللَّهِ"
+      ],
+      "hadith": "Sunan Abi Dawud 3767",
+      "url": "https://sunnah.com/abudawud:3767",
+      "copied": "2026-12-08",
+      "printed": [
+        "بِسْمِ اللَّهِ"
+      ],
+      "changes": []
+    },
+    "tahleel": {
+      "lines": [
+        "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
+      ],
+      "hadith": "Sahih Muslim 597a",
+      "url": "https://sunnah.com/muslim:597a",
+      "copied": "2026-12-08",
+      "printed": [
+        "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ"
+      ],
+      "changes": [
+        {
+          "printed": "لاَ",
+          "written": "لَا",
+          "rule": "lam-alif"
+        },
+        {
+          "printed": "إِلاَّ",
+          "written": "إِلَّا",
+          "rule": "lam-alif"
+        },
+        {
+          "printed": "لاَ",
+          "written": "لَا",
+          "rule": "lam-alif"
+        },
+        {
+          "printed": "شَىْءٍ",
+          "written": "شَيْءٍ",
+          "rule": "dotless yeh"
+        }
+      ]
+    },
+    "yarhamukum": {
+      "lines": [
+        "يَرْحَمُكُمُ اللَّهُ"
+      ],
+      "hadith": "Jami` at-Tirmidhi 2739",
+      "url": "https://sunnah.com/tirmidhi:2739",
+      "copied": "2026-12-08",
+      "printed": [
+        "يَرْحَمُكُمُ اللَّهُ"
+      ],
+      "changes": []
+    },
+    "yarhamuka": {
+      "lines": [
+        "يَرْحَمُكَ اللَّهُ"
+      ],
+      "hadith": "Sahih al-Bukhari 6224",
+      "url": "https://sunnah.com/bukhari:6224",
+      "copied": "2026-12-08",
+      "printed": [
+        "يَرْحَمُكَ اللَّهُ"
+      ],
+      "changes": []
+    },
+    "yahdeekum": {
+      "lines": [
+        "يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ"
+      ],
+      "hadith": "Sahih al-Bukhari 6224",
+      "url": "https://sunnah.com/bukhari:6224",
+      "copied": "2026-12-08",
+      "printed": [
+        "يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ"
+      ],
+      "changes": []
+    },
+    "bismillah-wudu": {
+      "lines": [
+        "بِسْمِ اللَّهِ"
+      ],
+      "hadith": "Sunan an-Nasa'i 78",
+      "url": "https://sunnah.com/nasai:78",
+      "copied": "2026-12-08",
+      "printed": [
+        "بِسْمِ اللَّهِ"
+      ],
+      "changes": []
+    },
+    "shahada-wudu": {
+      "lines": [
+        "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ"
+      ],
+      "hadith": "Sahih Muslim 234a",
+      "url": "https://sunnah.com/muslim:234a",
+      "copied": "2026-12-08",
+      "printed": [
+        "أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ"
+      ],
+      "changes": [
+        {
+          "printed": "لاَ",
+          "written": "لَا",
+          "rule": "lam-alif"
+        },
+        {
+          "printed": "إِلاَّ",
+          "written": "إِلَّا",
+          "rule": "lam-alif"
+        }
+      ]
+    },
+    "sitting": {
+      "lines": [
+        "رَبِّ اغْفِرْ لِي"
+      ],
+      "hadith": "Sunan Abi Dawud 874",
+      "url": "https://sunnah.com/abudawud:874",
+      "copied": "2026-11-24",
+      "printed": [
+        "رَبِّ اغْفِرْ لِي"
+      ],
+      "changes": []
+    },
+    "closest-in-sujood": {
+      "lines": [
+        "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكْثِرُوا الدُّعَاءَ"
+      ],
+      "hadith": "Sahih Muslim 482",
+      "url": "https://sunnah.com/muslim:482",
+      "copied": "2026-12-08",
+      "printed": [
+        "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكْثِرُوا الدُّعَاءَ"
+      ],
+      "changes": []
+    }
+  }
+}

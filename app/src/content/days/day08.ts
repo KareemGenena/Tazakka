@@ -33,22 +33,9 @@ export const day08: Day = {
           status: 'hint',
           src: 'p.18',
           text: 'Second sentence of the second part of tashahhud: اللهم بارك على محمد وعلى آل محمد كما باركت على آل إبراهيم. Explain meaning. Sound recording.',
+          note: 'The card below shows the wording you chose on 2026-12-08. This sentence ends with the short one, “Innaka Hameed-un Majeed”, which Day 7 now teaches (your “Third sentence” line is there). In Pray it follows this sentence.',
         },
         { id: 'tashahhud-2-2', type: 'phrase', status: 'kg', phrases: ['tashahhud-2-2'], fills: 'tashahhud-2' },
-      ],
-    },
-    {
-      id: 'tashahhud-2-3',
-      tag: 'salah',
-      blocks: [
-        {
-          id: 'tashahhud-2-3-hint',
-          type: 'text',
-          status: 'hint',
-          src: 'p.18',
-          text: 'Third sentence. إنك حميد مجيد. Explain meaning. Sound recording.',
-        },
-        { id: 'tashahhud-2-3', type: 'phrase', status: 'kg', phrases: ['tashahhud-2-3'], fills: 'tashahhud-2' },
       ],
     },
     {

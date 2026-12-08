@@ -37,6 +37,7 @@ const WANTED = [
   { surah: 1, from: 1, to: 7, why: 'Al-Fatihah (Days 2–5)' },
   { surah: 112, from: 1, to: 4, why: 'Al-Ikhlas (Days 10–11)' },
   { surah: 29, from: 69, to: 69, why: 'Ayah of the day, Day 2 (his p.20)' },
+  { surah: 87, from: 14, to: 17, why: 'The motto, and the name Tazakka (his decision of 2026-12-08)' },
 ];
 
 /** References in his plan that are not shown yet; only their identity is checked. */

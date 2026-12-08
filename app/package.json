@@ -1,5 +1,5 @@
 {
-  "name": "ipray",
+  "name": "tazakka",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -9,6 +9,8 @@
     "preview": "vite preview --port 4183 --strictPort",
     "icons": "node scripts/make-icons.mjs",
     "quran": "node scripts/fetch-quran.mjs",
+    "azkar": "python ../tools/make-azkar.py",
+    "review": "node scripts/make-review.mjs",
     "check-content": "node scripts/check-content.mjs",
     "check-pwa": "node scripts/check-pwa.mjs",
     "check-update": "node scripts/check-update.mjs"

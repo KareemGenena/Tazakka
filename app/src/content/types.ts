@@ -1,18 +1,19 @@
 /**
- * The shape of iPray's content.
+ * The shape of Tazakka's content.
  *
  * Everything a learner reads is data in this folder, in typed blocks, and
  * every block says where it stands (`Status`). The one rule the whole app is
- * built around: ONLY Kareem's finished words (`kg`) — and later what he has
- * reviewed and published — are shown as lesson text. His hints and the gaps
+ * built around: ONLY Kareem's finished words (`kg`) and what he has reviewed
+ * and approved (`published`) are shown as lesson text. His hints and the gaps
  * are shown as "still to come" cards, so the running app shows what is there
- * and what is missing. Nothing in here is written by the app's builder as
- * lesson wording.
+ * and what is missing. A `draft` is shown on the builder's computer only,
+ * marked as a draft, and never in a built app.
  *
  * `scripts/check-content.mjs` proves the rule mechanically: every `kg` and
- * `hint` string must be found letter for letter in his .docx (after the typo
- * fixes he approved), and every paragraph of the .docx's Content section must
- * be accounted for.
+ * `hint` string must be found letter for letter in his .docx (after the
+ * changes he decided, listed in typoFixes.ts), every `published` piece must
+ * carry the day he approved it, and every paragraph of the .docx's Content
+ * section must be accounted for.
  */
 
 export type Status =
@@ -22,9 +23,9 @@ export type Status =
   | 'hint'
   /** Missing. Shown as a "still to come" card. */
   | 'gap'
-  /** Drafted for his review. None exist yet. */
+  /** Drafted for his review. Never shown in a built app. */
   | 'draft'
-  /** Reviewed by him and live. None exist yet. */
+  /** Reviewed and approved by him. Carries the day he approved it. */
   | 'published';
 
 /** Where a quotation of his comes from. */
@@ -62,6 +63,10 @@ export interface TextBlock extends Base {
   origin?: Origin;
   /** Page of his plan, or section of 07-decisions. */
   src?: string;
+  /** `published`: the day he approved the text (2026-12-08). */
+  approved?: string;
+  /** `published`: the note of his plan the text was written up from, letter for letter. */
+  from?: KgText;
 }
 
 export interface ListItem {
@@ -111,11 +116,22 @@ export interface QuranBlock extends Base {
   src?: string;
 }
 
-/** A hadith, with the Arabic exactly as he typed it in his plan. */
+/**
+ * A hadith. `kg`: the Arabic exactly as he typed it in his plan (`arabic`).
+ * `published`: the text as printed at its source, cut by script (`azkar` is
+ * its id in azkar.json), with the translation and the reference he approved.
+ */
 export interface HadithBlock extends Base {
   type: 'hadith';
-  status: 'kg';
-  arabic: string;
+  status: 'kg' | 'published';
+  arabic?: string;
+  azkar?: string;
+  /** The line that introduces it. */
+  intro?: string;
+  translation?: string;
+  /** "Sahih Muslim 482". */
+  source?: string;
+  approved?: string;
   src?: string;
 }
 
@@ -245,19 +261,34 @@ export interface Tag {
   holds: string;
 }
 
-/** One line of the master table of ayat and azkar. */
+/**
+ * One line of the master table of ayat and azkar, as he approved it on
+ * 2026-12-08. The Arabic is never stored here: an ayah is looked up in
+ * quran.json (the Tanzil text), a zikr in azkar.json (cut by script from its
+ * hadith as printed at sunnah.com), both by this line's id.
+ */
 export interface Phrase {
   id: string;
-  /** Quran text is never stored here: it is looked up in quran.json. */
   quran?: { surah: number; ayah: number };
-  /** Arabic exactly as he typed it in his plan. Absent = a labelled box. */
-  arabic?: string;
-  /** His transliteration, exactly as he spelled it. Absent = a labelled box. */
-  translit?: string;
-  /** A meaning that is in his text, in his words. Absent = "meaning to come". */
-  meaning?: string;
-  /** Where in his plan the pieces come from. */
-  src: string;
+  /** The transliteration shown, in his one style. */
+  translit: string;
+  /** The translation shown. */
+  meaning: string;
+  /**
+   * What his plan itself holds for this line, letter for letter (after the
+   * changes he decided). Checked against the plan. Where `translit` or
+   * `meaning` above equals it, the words are his; where it differs or is
+   * absent, they are a draft he approved, or words he gave in his review.
+   */
+  plan?: { arabic?: string; translit?: string; meaning?: string };
+  /** Words he gave himself in his review of 2026-12-08 (not in his plan, not a draft). */
+  reviewed?: { translit?: boolean; meaning?: boolean };
+  /** Where in his plan the line is taught. Absent: the line is not in his plan. */
+  src?: string;
+  /** A small tag on its card ("not an ayah"). */
+  label?: string;
+  /** A sentence shown under the words wherever they appear. Approved by him. */
+  remark?: KgText;
   note?: string;
 }
 
@@ -309,14 +340,24 @@ export interface GlossaryEntry {
   term: string;
   /** Every spelling of it in his text. Matched as whole words, case as written here. */
   forms: string[];
-  /** A meaning in his own words, short enough to sit inline. Absent = "meaning to come". */
+  /**
+   * The meaning, short enough to sit inline. Either a run of his own words,
+   * lifted from the sentence in `quote`, or a line he approved in his review
+   * of the glossary (`approved` then carries the day). Absent = "meaning to come".
+   */
   meaning?: string;
-  /** The sentence(s) of his the meaning is taken from. */
+  /** The day he approved a meaning that is not lifted word for word from `quote`. */
+  approved?: string;
+  /** True when the approved wording is his own (his sentence with his addition), not a draft. */
+  his?: boolean;
+  /** The sentence(s) of his the meaning is taken from, or that explain the word. */
   quote?: string;
   /** Where the meaning is in his plan. */
   src?: string;
   /** The word in Arabic, only where he typed it in his plan. */
   arabic?: string;
+  /** For a whole phrase: its line in the master table, whose Arabic is shown. */
+  phraseId?: string;
   /** True for a whole phrase (it is also in the master table). */
   phrase?: boolean;
   /** True when it is not in the first capture of 02-content-map §5. */

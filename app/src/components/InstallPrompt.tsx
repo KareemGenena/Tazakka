@@ -16,11 +16,11 @@ import { useCallback, useEffect, useState } from 'react';
  * - Anywhere else, the card says where the browser keeps its own command.
  *
  * "Not now" is remembered and the card does not come back by itself;
- * Settings has "Install iPray as an app" for later (it sends the
- * `ipray:install` event). Nothing shows when the app is already running
+ * Settings has "Install Tazakka as an app" for later (it sends the
+ * `tazakka:install` event). Nothing shows when the app is already running
  * installed, or on a computer whose browser cannot install it.
  *
- * In iPray the first offer waits until the first-run pages are done
+ * In Tazakka the first offer waits until the first-run pages are done
  * (`ready`), so it is the last thing of the first opening.
  *
  * The WORDING is IQRA's with the name changed. It awaits his review.
@@ -49,12 +49,12 @@ if (typeof window !== 'undefined') {
   });
 }
 
-const STORE = 'ipray-install';
+const STORE = 'tazakka-install';
 /** How long after the first-run pages close before the card rises. */
 const DELAY_MS = 1800;
-const NAME = 'iPray';
+const NAME = 'Tazakka';
 
-export const OPEN_INSTALL_EVENT = 'ipray:install';
+export const OPEN_INSTALL_EVENT = 'tazakka:install';
 
 /** Running as an installed app: the card has nothing to offer. */
 export function runningInstalled(): boolean {
@@ -126,7 +126,7 @@ export function InstallPrompt({ ready }: { ready: boolean }) {
     return () => window.clearTimeout(t);
   }, [ready]);
 
-  // "Install iPray as an app" in Settings.
+  // "Install Tazakka as an app" in Settings.
   useEffect(() => {
     const open = () => setView(runningInstalled() ? 'installed' : canOfferInstall() ? 'offer' : 'manual');
     window.addEventListener(OPEN_INSTALL_EVENT, open);

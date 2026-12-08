@@ -140,10 +140,11 @@ main {
   display: block;
 }
 
+/* The name in Arabic letters: a word of the Quran text, in the Mushaf font. */
 .brand-ar {
   font-weight: 400;
   color: var(--muted);
-  font-size: 19px;
+  font-size: 23px;
   line-height: 1;
 }
 
@@ -1817,9 +1818,14 @@ main {
   font-weight: 700;
 }
 
-.about-hadith {
+.about-motto .quran {
   font-weight: 400;
-  font-size: 23px;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.about-ayat {
+  padding: 4px 0 2px;
 }
 
 .credits {
@@ -1841,8 +1847,9 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 24px;
+  gap: 12px;
+  padding: 24px 20px;
+  overflow-y: auto;
   cursor: pointer;
   animation: splash-in 0.35s ease both;
 }
@@ -1860,8 +1867,8 @@ main {
   gap: 10px;
 }
 
-.splash-name .ar {
-  font-size: 36px;
+.splash-name .quran {
+  font-size: 40px;
   font-weight: 400;
   line-height: 1.2;
 }
@@ -1870,9 +1877,50 @@ main {
   opacity: 0.5;
 }
 
-.splash-hadith {
-  font-size: 27px;
+/* The motto: Al-Aala 87:14–17, the ayat the name is taken from. */
+.motto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   text-align: center;
+}
+
+.motto-ayah {
+  display: block;
+}
+
+.motto-ayat .quran {
+  font-size: 26px;
+  line-height: 1.95;
+}
+
+.motto-translation {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.motto-ref {
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  opacity: 0.78;
+}
+
+.splash-motto {
+  max-width: 430px;
+}
+
+.splash-go {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 20px;
+  border-radius: 999px;
+  background: rgba(29, 42, 68, 0.13);
 }
 
 @keyframes splash-in {
@@ -2081,4 +2129,72 @@ main {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ── Approved on 2026-12-08: the table, the notes written up, the drafts ─ */
+
+/* Words said after a part of the prayer that are not of it: Ameen after the
+   Surah. Set apart from the ayat above it, so nobody takes it for one. */
+.tag-aside {
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+}
+
+.phrase-aside {
+  border: 1.5px dashed #b4bfd3;
+  background: #f8fafd;
+}
+
+.phrase-remark {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--blue-ink);
+  max-width: 46ch;
+}
+
+/* Under a paragraph written up from a note of his: the note itself. Author view. */
+.written-from {
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hadith-intro {
+  font-size: 16.5px;
+}
+
+.hadith-translation {
+  font-size: 16.5px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.hadith-source {
+  font-size: 13px;
+  font-weight: 650;
+  text-align: center;
+}
+
+/* A draft, waiting for his review. Never in a built app. */
+.draft {
+  border: 1.5px dashed #9aa0ad;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.draft-flag {
+  font-size: 11.5px;
+  font-weight: 750;
+  font-style: normal;
+}
+
+/* A whole ayah as the Arabic of a glossary entry. */
+.g-arabic .quran,
+.sheet-arabic .quran,
+.word-arabic .quran {
+  font-size: 23px;
+  line-height: 1.7;
 }

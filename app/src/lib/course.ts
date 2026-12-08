@@ -84,8 +84,7 @@ export function dayLine(day: Day): string {
           if (p.quran.surah === 1) fatihah.push(p.quran.ayah);
           else other.set(p.quran.surah, [...(other.get(p.quran.surah) ?? []), p.quran.ayah]);
         } else {
-          const label = p.translit ?? p.arabic;
-          if (label && !words.includes(label)) words.push(label);
+          if (!words.includes(p.translit)) words.push(p.translit);
         }
       }
     }

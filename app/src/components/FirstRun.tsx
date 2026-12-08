@@ -1,30 +1,77 @@
 import { useEffect, useState } from 'react';
 import { MOTTO, WELCOME_PAGES } from '../content/firstRun.ts';
+import { lastWord } from '../lib/mushaf.ts';
 import { setSetting, useSettings } from '../lib/settings.ts';
 import type { Figure } from '../lib/settings.ts';
-import { Arabic, AuthorNote, MediaBox } from './Bits.tsx';
+import { AuthorNote, MediaBox, Quran, QuranWord } from './Bits.tsx';
 import { BlockList } from './Blocks.tsx';
 
 const LOGO = `${import.meta.env.BASE_URL}logo-256.png`;
 
+/** How long the motto stays when the learner has seen it before. A tap ends it sooner. */
+const SPLASH_MS = 1800;
+
+/** A draft waits for his review: it is shown while the app is being built, never in a built app. */
+const SHOW_DRAFTS = import.meta.env.DEV;
+
+/** The name in Arabic letters: the last word of the first ayah of the motto, from the Tanzil text. */
+export const arabicName = () => lastWord(MOTTO.surah, MOTTO.from);
+
 /**
- * The motto: the name and the hadith it is taken from, for about a second
- * when the app is opened ("appears when you click to open the app, takes a
- * second before the app itself opens"). On every launch — a reading of his
- * words that is still to be confirmed (07 §10.3). A tap skips it.
+ * The motto: Al-Aala 87:14–17, the ayat the name is taken from, and their
+ * translation (his decision of 2026-12-08). The ayat are the Tanzil text in
+ * the Mushaf font. The translation is shown because he has approved it; a
+ * draft would be shown on the builder's computer only.
  */
-export function Splash({ onDone }: { onDone: () => void }) {
-  useEffect(() => {
-    const t = window.setTimeout(onDone, 1400);
-    return () => window.clearTimeout(t);
-  }, [onDone]);
+export function Motto({ className = '' }: { className?: string }) {
+  const tr = MOTTO.translation;
+  const show = tr.status === 'published' || SHOW_DRAFTS;
   return (
-    <button type="button" className="splash" onClick={onDone} aria-label="iPray. Tap to continue">
-      <img className="splash-logo" src={LOGO} alt="" width={112} height={112} />
-      <span className="splash-name">
-        {MOTTO.name} <span className="splash-dot">·</span> <Arabic text={MOTTO.arabicName} />
+    <span className={`motto ${className}`}>
+      <span className="motto-ayat">
+        {/* One ayah to a line, so that no line breaks in the middle of one. */}
+        {Array.from({ length: MOTTO.to - MOTTO.from + 1 }, (_, i) => MOTTO.from + i).map((n) => (
+          <span key={n} className="motto-ayah">
+            <Quran surah={MOTTO.surah} from={n} to={n} />
+          </span>
+        ))}
       </span>
-      <Arabic text={MOTTO.hadith} className="splash-hadith" />
+      {show && (
+        <span className="motto-translation">
+          {tr.lines.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </span>
+      )}
+      <span className="motto-ref">
+        {MOTTO.surahName} {MOTTO.surah}:{MOTTO.from}–{MOTTO.to}
+        {show && tr.status === 'draft' && <span className="draft-flag"> · draft translation, for your review</span>}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * The motto screen, when the app is opened ("appears when you click to open
+ * the app, takes a second before the app itself opens"). Four ayat cannot be
+ * read in a second, so: the first time, it stays until it is tapped; after
+ * that it stays a moment (`SPLASH_MS`) and a tap ends it sooner. Both
+ * timings are for him to confirm.
+ */
+export function Splash({ onDone, wait = false }: { onDone: () => void; wait?: boolean }) {
+  useEffect(() => {
+    if (wait) return;
+    const t = window.setTimeout(onDone, SPLASH_MS);
+    return () => window.clearTimeout(t);
+  }, [onDone, wait]);
+  return (
+    <button type="button" className="splash" onClick={onDone} aria-label={`${MOTTO.name}. Tap to continue`}>
+      <img className="splash-logo" src={LOGO} alt="" width={96} height={96} />
+      <span className="splash-name">
+        {MOTTO.name} <span className="splash-dot">·</span> <QuranWord text={arabicName()} />
+      </span>
+      <Motto className="splash-motto" />
+      {wait && <span className="splash-go">Tap to begin</span>}
     </button>
   );
 }
@@ -50,7 +97,7 @@ const SCREENS = [['welcome', 'virtue'], ['gradual'], ['figure']];
 
 /**
  * The first opening, after the motto: the welcome (with the Virtue of
- * Salah), the note on how iPray teaches, and the choice of a brother or a
+ * Salah), the note on how Tazakka teaches, and the choice of a brother or a
  * sister figure. The install pop-up follows once this is done.
  */
 export function FirstRun() {

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { entry, whereFirst } from '../lib/glossary.ts';
 import { href } from '../lib/router.ts';
 import { useSettings } from '../lib/settings.ts';
-import { Arabic, ToCome } from './Bits.tsx';
+import { EntryArabic, ToCome } from './Bits.tsx';
 
 /**
  * The small card that opens when a green word is tapped: the word, its
@@ -43,7 +43,7 @@ export function TermSheetProvider({ children }: { children: ReactNode }) {
           </button>
           <div className="sheet-term">
             <span className="term-word">{e.term}</span>
-            {e.arabic ? <Arabic text={e.arabic} className="sheet-arabic" /> : stillToCome && <ToCome>Arabic to come</ToCome>}
+            {e.phraseId || e.arabic ? <EntryArabic entry={e} className="sheet-arabic" /> : stillToCome && <ToCome>Arabic to come</ToCome>}
           </div>
           {e.meaning ? <p className="sheet-meaning">{e.meaning}</p> : <p className="sheet-meaning"><ToCome>meaning to come</ToCome></p>}
           <div className="sheet-play">

@@ -2,12 +2,12 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { DAYS } from '../content/days/index.ts';
 import { LABELS } from '../content/tags.ts';
-import type { Block, ListBlock, PhraseBlock, SpecialBlock, StoreLinkBlock, TextBlock } from '../content/types.ts';
+import type { Block, HadithBlock, ListBlock, PhraseBlock, SpecialBlock, StoreLinkBlock, TextBlock } from '../content/types.ts';
 import { glossPlan, newWordsOn, plain } from '../lib/glossary.ts';
 import { HIDDEN_UNTIL_LEARNED } from '../content/salah.ts';
-import { placeholderPhrase, slot, slotState, station } from '../lib/salah.ts';
+import { phrase, placeholderPhrase, slot, slotState, station, zikr } from '../lib/salah.ts';
 import { useSettings } from '../lib/settings.ts';
-import { Arabic, AuthorNote, MediaBox, Quran, StillToCome, ToCome } from './Bits.tsx';
+import { Arabic, AuthorNote, EntryArabic, MediaBox, Quoted, Quran, StillToCome, ToCome } from './Bits.tsx';
 import { PhraseCard, SlotWords } from './Phrase.tsx';
 import { RichText } from './RichText.tsx';
 import { SalahView } from './SalahView.tsx';
@@ -20,9 +20,11 @@ export interface BlockContext {
 
 /**
  * A step's blocks, drawn by status — the rule the app is built around:
- * finished words of his show as lesson text; his notes and the gaps show as
- * "still to come" cards; pictures, recordings and tools show as labelled
- * boxes. With the "still to come" view off, only what is there is shown.
+ * finished words of his, and what he has reviewed and approved, show as
+ * lesson text; his notes and the gaps show as "still to come" cards;
+ * pictures, recordings and tools show as labelled boxes. With the "still to
+ * come" view off, only what is there is shown. A draft is never shown in a
+ * built app: only on the builder's computer, marked as a draft.
  */
 export function BlockList({ blocks, ctx }: { blocks: Block[]; ctx: BlockContext }) {
   const { stillToCome } = useSettings();
@@ -38,12 +40,15 @@ export function BlockList({ blocks, ctx }: { blocks: Block[]; ctx: BlockContext 
   );
 }
 
+/** A draft waits for his review: it is shown while the app is being built, never in a built app. */
+const SHOW_DRAFTS = import.meta.env.DEV;
+
 /** True for a block that holds something of his to read (not a gap, a box or a note). */
 function isContent(b: Block): boolean {
   switch (b.type) {
     case 'text':
     case 'list':
-      return b.status !== 'hint';
+      return b.status === 'kg' || b.status === 'published';
     case 'gap':
     case 'picture':
     case 'recording':
@@ -61,13 +66,30 @@ function BlockView({ block, ctx, storeLink }: { block: Block; ctx: BlockContext;
 
   switch (block.type) {
     case 'text':
-      return block.status === 'hint' ? (
-        <StillToCome quote={block.text} origin={block.origin} src={block.src}>
-          {note}
-        </StillToCome>
-      ) : (
+      if (block.status === 'hint') {
+        return (
+          <StillToCome quote={block.text} origin={block.origin} src={block.src}>
+            {note}
+          </StillToCome>
+        );
+      }
+      if (block.status === 'draft') {
+        return SHOW_DRAFTS && stillToCome ? (
+          <div className="draft">
+            <span className="draft-flag">Draft, for your review. Not in the built app.</span>
+            <TextView block={block} ctx={ctx} storeLink={storeLink} />
+            {note}
+          </div>
+        ) : null;
+      }
+      return (
         <>
           <TextView block={block} ctx={ctx} storeLink={storeLink} />
+          {stillToCome && block.status === 'published' && block.from && (
+            <p className="written-from muted">
+              Your note{block.src ? ` (${block.src})` : ''}: “<Quoted text={block.from} />”
+            </p>
+          )}
           {note}
         </>
       );
@@ -110,15 +132,7 @@ function BlockView({ block, ctx, storeLink }: { block: Block; ctx: BlockContext;
       );
 
     case 'hadith':
-      return (
-        <div className="hadith-block">
-          <div className="hadith-text">
-            <Arabic text={block.arabic} />
-          </div>
-          {stillToCome && <p className="phrase-foot muted">Arabic as you typed it in your plan{block.src ? ` (${block.src})` : ''}; the diacritics come with the verified text.</p>}
-          {note}
-        </div>
-      );
+      return <HadithView block={block} ctx={ctx} note={note} />;
 
     case 'station':
       return (
@@ -227,6 +241,8 @@ function PhraseBlockView({ block }: { block: PhraseBlock }) {
   const isPlaceholder = block.phrases.length === 1 && block.phrases[0] === placeholderPhrase().id && !block.fills;
   const s = block.fills ? slot(block.fills) : undefined;
   const replaces = s && !s.fromStart && !HIDDEN_UNTIL_LEARNED.includes(s.id);
+  // Words said after a part, which are not of it (Ameen after the Surah): they take nobody's place.
+  const after = block.phrases.every((id) => phrase(id).label);
   return (
     <div className="phrase-group">
       {block.phrases.map((id) => (
@@ -234,9 +250,42 @@ function PhraseBlockView({ block }: { block: PhraseBlock }) {
       ))}
       {s && (
         <p className="fills">
-          <span className="fills-flag">{replaces ? 'Takes the place of the placeholder in' : 'Its place in your Salah'}</span> {s.name}
+          <span className="fills-flag">{after ? 'Said after' : replaces ? 'Takes the place of the placeholder in' : 'Its place in your Salah'}</span> {s.name}
         </p>
       )}
+    </div>
+  );
+}
+
+/**
+ * A hadith. As he typed it in his plan (no marks yet), or — once he has
+ * approved it — as printed at its source and cut by script, with the line
+ * that introduces it, its translation and its reference.
+ */
+function HadithView({ block, ctx, note }: { block: HadithBlock; ctx: BlockContext; note: ReactNode }) {
+  const { stillToCome } = useSettings();
+  const z = block.azkar ? zikr(block.azkar) : undefined;
+  const [gloss] = glossPlan(`${ctx.day}:${block.id}`, [block.translation ?? '']);
+  return (
+    <div className="hadith-block">
+      {block.intro && <p className="hadith-intro">{block.intro}</p>}
+      <div className="hadith-text">
+        <Arabic text={z ? z.lines.join(' ') : (block.arabic ?? '')} />
+      </div>
+      {block.translation && (
+        <p className="hadith-translation">
+          “<RichText text={block.translation} gloss={gloss} />”
+        </p>
+      )}
+      {block.source && <p className="hadith-source muted">{block.source}</p>}
+      {stillToCome && (
+        <p className="phrase-foot muted">
+          {z
+            ? `Arabic: cut by script from ${z.hadith} as printed at sunnah.com.`
+            : `Arabic as you typed it in your plan${block.src ? ` (${block.src})` : ''}; the diacritics come with the verified text.`}
+        </p>
+      )}
+      {note}
     </div>
   );
 }
@@ -387,7 +436,7 @@ function NewWords({ day }: { day: number }) {
               <button type="button" className="term" onClick={() => openTerm(e.id)}>
                 {e.term}
               </button>
-              {e.arabic && <Arabic text={e.arabic} className="word-arabic" />}
+              <EntryArabic entry={e} className="word-arabic" />
               <span className="word-meaning">{e.meaning ?? (stillToCome ? <ToCome>meaning to come</ToCome> : '')}</span>
             </li>
           ))}
@@ -397,8 +446,8 @@ function NewWords({ day }: { day: number }) {
       )}
       {stillToCome && (
         <AuthorNote>
-          Worked out by the app: the Arabic-origin words first met on this day{day === 1 ? ' (and in the welcome)' : ''}, in the order of the glossary. A
-          meaning is shown only where your text gives one. Each word will play your recording.
+          Worked out by the app: the Arabic-origin words first met on this day{day === 1 ? ' (and in the welcome)' : ''}, in the order of the glossary,
+          with the meanings you approved on 2026-12-08. Each word will play your recording.
         </AuthorNote>
       )}
     </div>

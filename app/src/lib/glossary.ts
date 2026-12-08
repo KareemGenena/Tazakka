@@ -148,7 +148,7 @@ function scan(blocks: Block[], day: number) {
     switch (b.type) {
       case 'text':
         if (b.status === 'hint') seen(firstHint, termIds(b.text), day);
-        else {
+        else if (b.status !== 'draft') {
           const ids = termIds(b.text);
           for (const id of ids) if (!firstBody.has(id)) firstBody.set(id, key);
           seen(firstDay, ids, day);
@@ -172,6 +172,15 @@ function scan(blocks: Block[], day: number) {
         for (const id of b.phrases) {
           const p = phraseById.get(id);
           if (p?.translit) seen(firstDay, termIds(p.translit), day);
+          if (p?.remark) seen(firstDay, termIds(p.remark), day);
+        }
+        break;
+      case 'hadith':
+        // The translation he approved is lesson text: a word first met in it is explained there.
+        if (b.translation) {
+          const ids = termIds(b.translation);
+          for (const id of ids) if (!firstBody.has(id)) firstBody.set(id, key);
+          seen(firstDay, ids, day);
         }
         break;
       case 'special':

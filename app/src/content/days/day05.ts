@@ -31,11 +31,14 @@ export const day05: Day = {
       tag: 'salah',
       blocks: [
         {
-          id: 'ameen-hint',
+          id: 'ameen-text',
           type: 'text',
-          status: 'hint',
+          status: 'published',
+          approved: '2026-12-08',
           src: 'p.16',
-          text: 'Explain that saying Ameen after the Surah ends is a Sunnah (practice of the prophet) but Ameen is not an ayah of the Surah.',
+          text: 'Saying Ameen after the Surah ends is a Sunnah (practice of the prophet) but Ameen is not an ayah of the Surah.',
+          from: 'Explain that saying Ameen after the Surah ends is a Sunnah (practice of the prophet) but Ameen is not an ayah of the Surah.',
+          note: 'Your note without its first two words (“Explain that”). Your instruction of 2026-12-08: “Show it after Fatiha, not as an ayah. Mention it is Sunnah to say Ameen after the Surah ends. Make it clear it’s not an ayah when you design this.”',
         },
         { id: 'ameen', type: 'phrase', status: 'kg', phrases: ['ameen'], fills: 'fatihah' },
       ],

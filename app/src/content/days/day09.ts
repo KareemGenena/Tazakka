@@ -40,11 +40,12 @@ export const day09: Day = {
       tag: 'salah',
       blocks: [
         {
-          id: 'sitting-words-gap',
-          type: 'gap',
-          status: 'gap',
-          label: 'The words of the sitting between the two sujood',
-          detail: 'Item 3 of Day 9 is blank in your plan (p.18). Decided on 2026-12-07: these words are added here. They are still to be chosen with you.',
+          id: 'sitting-words',
+          type: 'phrase',
+          status: 'kg',
+          phrases: ['sitting'],
+          fills: 'sitting',
+          note: 'Item 3 of Day 9 is blank in your plan (p.18). You decided on 2026-12-07 that the words of this sitting are added here. A line that teaches them is still yours to write.',
         },
       ],
     },
@@ -73,8 +74,8 @@ export const day09: Day = {
           type: 'text',
           status: 'kg',
           src: 'p.18',
-          text: 'This weekend (or whenever your next free day is), plan to pray all 5 Salah at your local Masjid. The reward of praying in congregation (jama’a) is 27 degrees more than that of praying alone. Every step you take to a Masjid elevates your ranks in the hereafter. Those whose hearts are attached to the Masjid will stand in the shade provided by Allah on the day of judgment (Yawm-ul Qiyama).',
-          note: 'Changed on 2026-12-08, as you decided (“27 degrees.”). Your plan has “27 times more” (p.18).',
+          text: 'This weekend (or whenever your next free day is), plan to pray all 5 Salah at your local Masjid. The reward of praying in congregation (jama’a) is 27 degrees more than that of praying alone. Every step you take to a Masjid elevates your ranks in the hereafter. Those whose hearts are attached to the Masjid will stand in the shade provided by Allah on the day of judgment (Yawm-ul-Qiyama).',
+          note: 'Changed on 2026-12-08, as you decided (“27 degrees.”). Your plan has “27 times more” (p.18). “Yawm-ul-Qiyama” has its second hyphen by your general rule for the article; your plan has “Yawm-ul Qiyama”.',
         },
         {
           id: 'assignment-women',

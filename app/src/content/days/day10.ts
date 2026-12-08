@@ -65,8 +65,8 @@ export const day10: Day = {
           type: 'text',
           status: 'kg',
           src: 'p.19',
-          text: 'Next time you sneeze, in addition to the common etiquette of covering your sneeze, say Al-hamdulellah after you sneeze. If you hear someone sneeze and say Al-hamdulellah, you say yarhamukum-ullah. This means may Allah have mercy on you. They then should respond yahdeekum-ullah wa yuslih-u balakom. This means may Allah guide you and fix your affairs.',
-          note: 'Decided on 2026-12-07: yarhamukum stays as you wrote it.',
+          text: 'Next time you sneeze, in addition to the common etiquette of covering your sneeze, say Al-hamdulellah after you sneeze. If you hear someone sneeze and say Al-hamdulellah, you say yarhamukum-ullah. This means may Allah have mercy on you. They then should respond yahdeekum-ullah wa yuslih-u balakum. This means may Allah guide you and fix your affairs.',
+          note: 'Decided on 2026-12-07: yarhamukum stays as you wrote it. “balakum” follows your ruling of 2026-12-08 (your plan has “balakom”).',
         },
         {
           id: 'assignment-forms',

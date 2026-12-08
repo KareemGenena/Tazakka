@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import type { Origin } from '../content/types.ts';
+import type { GlossaryEntry, Origin } from '../content/types.ts';
 import { tokenizeQuote } from '../lib/glossary.ts';
 import { ayah, ayahNumber, mushafText } from '../lib/mushaf.ts';
+import { phrase, zikr } from '../lib/salah.ts';
 import { figureLabel, useSettings } from '../lib/settings.ts';
 
 /** Arabic that is NOT Quran (azkar, hadith, single words): Noto Naskh Arabic. */
@@ -33,6 +34,37 @@ export function Quran({ surah, from, to, numbers = true }: { surah: number; from
       {parts}
     </span>
   );
+}
+
+/** A word or two of the Quran text set in the Mushaf font (the app's name in Arabic letters). */
+export function QuranWord({ text, className = '' }: { text: string; className?: string }) {
+  return (
+    <span className={`quran ${className}`} dir="rtl" lang="ar">
+      {mushafText(text)}
+    </span>
+  );
+}
+
+/**
+ * The Arabic of a glossary entry. A whole phrase shows the Arabic of its
+ * line in the table he approved (an ayah from the Tanzil text, a zikr as cut
+ * from its hadith); a single word shows the Arabic he typed, where he did.
+ * Null when there is none yet.
+ */
+export function EntryArabic({ entry, className = '' }: { entry: GlossaryEntry; className?: string }) {
+  if (entry.phraseId) {
+    const p = phrase(entry.phraseId);
+    if (p.quran) {
+      return (
+        <span className={className}>
+          <Quran surah={p.quran.surah} from={p.quran.ayah} to={p.quran.ayah} numbers={false} />
+        </span>
+      );
+    }
+    const z = zikr(entry.phraseId);
+    if (z) return <Arabic text={z.lines.join(' ')} className={className} />;
+  }
+  return entry.arabic ? <Arabic text={entry.arabic} className={className} /> : null;
 }
 
 /** A small mark for a piece that is not there yet. */

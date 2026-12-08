@@ -39,7 +39,7 @@ export const day02: Day = {
           type: 'text',
           status: 'hint',
           src: 'p.13',
-          text: 'Bismillah-i-rahman-i-raheem. Al hamdulellahi rab-il aalamin. Just these 2 ayat of Al Fatihah.',
+          text: 'Bismillah-ir-Rahman-ir-Raheem. Al-hamdulellahi rabb-il-aalamin. Just these 2 ayat of Al-Fatihah.',
           note: 'Decided on 2026-12-07: while standing, the learner recites the ayat learned so far.',
         },
         { id: 'fatihah-1-2', type: 'phrase', status: 'kg', phrases: ['fatihah-1', 'fatihah-2'], fills: 'fatihah' },

@@ -33,7 +33,7 @@ const repair = (value: unknown): Settings => {
   };
 };
 
-export const settingsStore = createStore<Settings>('ipray-settings', DEFAULTS, repair);
+export const settingsStore = createStore<Settings>('tazakka-settings', DEFAULTS, repair);
 export const useSettings = () => useStore(settingsStore);
 export const setSetting = <K extends keyof Settings>(key: K, value: Settings[K]) =>
   settingsStore.set((s) => ({ ...s, [key]: value }));

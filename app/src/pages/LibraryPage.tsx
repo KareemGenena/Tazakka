@@ -2,7 +2,7 @@ import { AuthorNote, MediaBox } from '../components/Bits.tsx';
 import { BlockList } from '../components/Blocks.tsx';
 import { SalahView } from '../components/SalahView.tsx';
 import { NOT_YET_PLACED } from '../content/firstRun.ts';
-import { TYPO_FIXES, TYPO_NOTE, WORDING_CHANGES } from '../content/typoFixes.ts';
+import { SPELLINGS_KEPT, SPELLING_RULINGS, TYPO_FIXES, TYPO_NOTE, WORDING_CHANGES } from '../content/typoFixes.ts';
 import { href } from '../lib/router.ts';
 import { useSettings } from '../lib/settings.ts';
 
@@ -24,8 +24,8 @@ export function LibraryPage() {
         <SalahView throughDay={Infinity} />
         {stillToCome && (
           <AuthorNote>
-            This is everything your plan gives for the prayer. Where a phrase has no Arabic, no transliteration or no meaning in the plan, it says “to
-            come”.
+            Every line shows its Arabic, its transliteration and its translation, as in the table you approved on 2026-12-08
+            (docs/review/01-ayat-and-azkar.md).
           </AuthorNote>
         )}
       </section>
@@ -69,7 +69,7 @@ export function LibraryPage() {
               ))}
             </ul>
             <p className="muted">{TYPO_NOTE}</p>
-            <p className="muted page-lead">And the changes of wording you decided, made on 2026-12-08:</p>
+            <p className="muted page-lead">The changes of wording you decided, made on 2026-12-08:</p>
             <ul className="fix-list">
               {WORDING_CHANGES.map((f) => (
                 <li key={f.from}>
@@ -81,9 +81,29 @@ export function LibraryPage() {
                 </li>
               ))}
             </ul>
+            <p className="muted page-lead">And the spellings you settled on 2026-12-08, one style everywhere:</p>
+            <ul className="fix-list">
+              {SPELLING_RULINGS.map((f) => (
+                <li key={f.from}>
+                  <span className="fix-from">{f.from}</span> <span aria-hidden="true">→</span> <span className="fix-to">{f.to}</span>
+                  <span className="muted">
+                    {' '}
+                    · {f.page} · {f.where} · your ruling: {f.ruling}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="muted">Kept as you wrote them:</p>
+            <ul className="fix-list">
+              {SPELLINGS_KEPT.map((line) => (
+                <li key={line} className="muted">
+                  {line}
+                </li>
+              ))}
+            </ul>
             <p className="muted">
-              Two rulings wait for you to choose the Arabic: the words after wudu (Sahih Muslim has two wordings) and the second half of the tashahhud
-              (al-Bukhari has two routes). Until then your original words stay.
+              The second part of the tashahhud is in the wording you chose (al-Bukhari 3370). Your own typed Arabic stays in your notes on Days 7 and 8;
+              the cards show the chosen wording.
             </p>
           </section>
         </>

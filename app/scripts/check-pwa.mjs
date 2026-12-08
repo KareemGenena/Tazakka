@@ -62,7 +62,7 @@ try {
 
   // ── 3. Offline: the server is switched off ───────────────────────────
   await evaluate(
-    `localStorage.setItem('ipray-settings', JSON.stringify({ figure: 'brother', welcomed: true, stillToCome: true, prayer: 'fajr' }))`,
+    `localStorage.setItem('tazakka-settings', JSON.stringify({ figure: 'brother', welcomed: true, stillToCome: true, prayer: 'fajr' }))`,
   );
   server.down = true;
   const unreachable = await fetch(`${ORIGIN}/version.json`).then(() => false).catch(() => true);

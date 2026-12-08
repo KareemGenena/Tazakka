@@ -41,7 +41,7 @@ const repair = (value: unknown): Progress => {
   return { version: 1, days: v.days && typeof v.days === 'object' ? v.days : {}, last: v.last };
 };
 
-export const progressStore = createStore<Progress>('ipray-progress', EMPTY, repair);
+export const progressStore = createStore<Progress>('tazakka-progress', EMPTY, repair);
 export const useProgress = () => useStore(progressStore);
 
 export const DAY_NUMBERS = DAYS.map((d) => d.day);

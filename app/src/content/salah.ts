@@ -2,7 +2,11 @@ import type { Prayer, Slot, Station } from './types.ts';
 
 /**
  * The prayer: its stations, the parts that hold words, and which day fills
- * each part. The table is 02-content-map §3, which Kareem reviewed.
+ * each part. The table is 02-content-map §3, which Kareem reviewed, with
+ * what he settled on 2026-12-08: the words of the sitting between the two
+ * sujood (Day 9), and the second part of the tashahhud in the wording of
+ * al-Bukhari 3370, whose short closing sentence comes after each of its two
+ * long ones (the first and the short one on Day 7, the second on Day 8).
  *
  * Every `name` is in his words (the Stations list, p.9, and the lines that
  * teach each part). The check script verifies them against his plan.
@@ -14,7 +18,7 @@ export const PLACEHOLDER = 'hamd';
 export const SLOTS: Slot[] = [
   {
     id: 'takbeer',
-    name: 'Takbeerat-ul Ihram',
+    name: 'Takbeerat-ul-Ihram',
     fromStart: true,
     parts: [{ phrase: 'takbeer', day: 1 }],
   },
@@ -29,6 +33,7 @@ export const SLOTS: Slot[] = [
       { phrase: 'fatihah-5', day: 4 },
       { phrase: 'fatihah-6', day: 4 },
       { phrase: 'fatihah-7', day: 5 },
+      // Said after the Surah; not an ayah of it (the phrase carries its label).
       { phrase: 'ameen', day: 5 },
     ],
   },
@@ -57,8 +62,7 @@ export const SLOTS: Slot[] = [
   {
     id: 'sitting',
     name: 'Sit between',
-    parts: [],
-    gap: 'The plan gives no words for this sitting. Decided on 2026-12-07: they are added on Day 9, and are still to be chosen with you.',
+    parts: [{ phrase: 'sitting', day: 9 }],
   },
   {
     id: 'tashahhud-1',
@@ -73,8 +77,10 @@ export const SLOTS: Slot[] = [
   {
     id: 'tashahhud-2',
     name: 'the second part of tashahhud',
+    // In the order it is said: each long sentence, then the closing words.
     parts: [
       { phrase: 'tashahhud-2-1', day: 7 },
+      { phrase: 'tashahhud-2-3', day: 7 },
       { phrase: 'tashahhud-2-2', day: 8 },
       { phrase: 'tashahhud-2-3', day: 8 },
     ],
@@ -104,7 +110,7 @@ export const SLOTS: Slot[] = [
 export const HIDDEN_UNTIL_LEARNED = ['surah', 'after'];
 
 export const STATIONS: Station[] = [
-  { id: 'takbeer', name: 'Takbeerat-ul Ihram', item: 1, slots: ['takbeer'], picture: 'Takbeerat-ul Ihram' },
+  { id: 'takbeer', name: 'Takbeerat-ul-Ihram', item: 1, slots: ['takbeer'], picture: 'Takbeerat-ul-Ihram' },
   { id: 'standing', name: 'Hands over chest', item: 2, slots: ['fatihah', 'surah'], picture: 'Hands over chest' },
   { id: 'rukoo', name: 'Rukoo', item: 3, slots: ['rukoo'], picture: 'Rukoo' },
   { id: 'rising', name: 'Back from rukoo', item: 4, slots: ['rising'], picture: 'Back from rukoo' },

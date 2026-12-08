@@ -18,7 +18,7 @@ export const day07: Day = {
           status: 'hint',
           src: 'p.17',
           text: 'Explain that we will break the second part of tashahhud into three sentences. Two long and one short.',
-          note: 'Decided on 2026-12-07: “Use the narration in Bukhari.” That changes how Days 7 and 8 divide the text. The Arabic is pulled from Bukhari and shown to you in Session 3; until then your three sentences stay as written.',
+          note: 'You chose the wording of al-Bukhari 3370 on 2026-12-08. In it the short sentence comes after each of the two long ones, so, as you agreed that day: Day 7 teaches the first long sentence and the short one; Day 8 teaches the second long sentence.',
         },
       ],
     },
@@ -32,8 +32,24 @@ export const day07: Day = {
           status: 'hint',
           src: 'p.17',
           text: 'Give the first sentence: اللهم صل على محمد وعلى آل محمد كما صليت على آل إبراهيم. Explain the meaning. Sound recording.',
+          note: 'The card below shows the wording you chose on 2026-12-08: “على إبراهيم وعلى آل إبراهيم”.',
         },
         { id: 'tashahhud-2-1', type: 'phrase', status: 'kg', phrases: ['tashahhud-2-1'], fills: 'tashahhud-2' },
+      ],
+    },
+    {
+      id: 'tashahhud-2-3',
+      tag: 'salah',
+      blocks: [
+        {
+          id: 'tashahhud-2-3-hint',
+          type: 'text',
+          status: 'hint',
+          src: 'p.18',
+          text: 'Third sentence. إنك حميد مجيد. Explain meaning. Sound recording.',
+          note: 'Your plan has this line on Day 8. Moved to Day 7, as you agreed on 2026-12-08: in the wording you chose, these words close the first long sentence, and the second.',
+        },
+        { id: 'tashahhud-2-3', type: 'phrase', status: 'kg', phrases: ['tashahhud-2-3'], fills: 'tashahhud-2' },
       ],
     },
     {

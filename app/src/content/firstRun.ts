@@ -3,21 +3,54 @@ import type { Block } from './types.ts';
 /**
  * What the learner meets before Day 1 (07-decisions §3).
  *
- * 1. The motto, for about a second, when the app is opened.
+ * 1. The motto, when the app is opened.
  * 2. Welcome: his congratulations and welcome (not written yet), then the
  *    Virtue of Salah, which he placed here.
- * 3. How iPray teaches: the note on gradual teaching (to be drafted for him).
+ * 3. How Tazakka teaches: the note on gradual teaching (to be drafted for him).
  * 4. The choice of a brother or a sister figure.
  * 5. The install pop-up.
  */
 
-/** The name and the hadith it is taken from, as he typed them (p.3). */
-export const MOTTO = {
-  name: 'iPray',
-  arabicName: 'أصلي',
-  hadith: 'صلوا كما رأيتموني أصلي',
-  src: 'p.3',
-} as const;
+/**
+ * The name and the motto, his decision of 2026-12-08: "I no longer want
+ * iPray. I like Tazakka from the ayat in Surah Al Aala… the motto would be
+ * the ayat from Al Aala 14 through 17… You would display the ayat, and the
+ * translation."
+ *
+ * The Arabic is never typed here. The motto is read from quran.json (the
+ * Tanzil text), and the name in Arabic letters is the last word of the first
+ * of those ayat.
+ *
+ * `translation`: one line for each ayah. It was drafted for him in plain
+ * wording, and he approved it on 2026-12-08 ("Your motto's translation is
+ * approved"). Had it stayed a draft, no built app would show it: a draft is
+ * shown on the builder's computer only, marked as a draft.
+ */
+export const MOTTO: {
+  name: string;
+  surah: number;
+  from: number;
+  to: number;
+  surahName: string;
+  translation: { status: 'draft' | 'published'; approved?: string; lines: string[] };
+} = {
+  name: 'Tazakka',
+  surah: 87,
+  from: 14,
+  to: 17,
+  /** He wrote "Surah Al Aala"; the hyphen is his general rule for the article, given later that day. */
+  surahName: 'Al-Aala',
+  translation: {
+    status: 'published',
+    approved: '2026-12-08',
+    lines: [
+      'Successful indeed is the one who purifies himself,',
+      'and remembers the name of his Lord, and prays.',
+      'Yet you prefer the life of this world,',
+      'while the Hereafter is better and more lasting.',
+    ],
+  },
+};
 
 export interface FirstRunPage {
   id: string;
@@ -80,7 +113,7 @@ export const WELCOME_PAGES: FirstRunPage[] = [
         id: 'gradual-gap',
         type: 'gap',
         status: 'gap',
-        label: 'How iPray teaches',
+        label: 'How Tazakka teaches',
         detail:
           'A clear note that the app teaches gradually and leaves pieces out of the early days on purpose, with an example. To be drafted for your review.',
         quote: {

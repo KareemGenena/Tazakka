@@ -1,4 +1,5 @@
-import { PHRASES, SURAH_NAMES } from '../content/phrases.ts';
+import azkar from '../content/azkar.json';
+import { PHRASES } from '../content/phrases.ts';
 import { HIDDEN_UNTIL_LEARNED, PLACEHOLDER, PRAYERS, SLOTS, STATIONS } from '../content/salah.ts';
 import type { Phrase, Prayer, Slot, SlotPart, Station } from '../content/types.ts';
 
@@ -31,12 +32,22 @@ export const station = (id: string): Station => {
 };
 export const placeholderPhrase = () => phrase(PLACEHOLDER);
 
-/** What a phrase is called in a label: his transliteration, else its place in the Quran, else its Arabic. */
-export function phraseLabel(p: Phrase): string {
-  if (p.translit) return p.translit;
-  if (p.quran) return `${SURAH_NAMES[p.quran.surah] ?? 'Quran'} ${p.quran.surah}:${p.quran.ayah}`;
-  return p.arabic ?? p.id;
+/**
+ * A zikr as tools/make-azkar.py cut it from its hadith, printed at
+ * sunnah.com: the words with their marks, and where they are from. The
+ * source he approved on 2026-12-08. Never typed, never edited by hand.
+ */
+export interface Zikr {
+  lines: string[];
+  /** "Sahih Muslim 772". */
+  hadith: string;
+  url: string;
+  copied: string;
 }
+const AZKAR = azkar.azkar as unknown as Record<string, Zikr>;
+
+/** The zikr with this id; undefined for an ayah, whose text is in quran.json. */
+export const zikr = (id: string): Zikr | undefined => AZKAR[id];
 export const prayerById = (id: string): Prayer => PRAYERS.find((p) => p.id === id) ?? PRAYERS[0];
 
 export type SlotStatus =

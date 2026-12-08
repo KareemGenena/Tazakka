@@ -1,5 +1,15 @@
 {
   "projects": {
     "default": "muslimbynature"
-  }
+  },
+  "targets": {
+    "muslimbynature": {
+      "hosting": {
+        "app": [
+          "tazakka"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

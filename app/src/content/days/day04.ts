@@ -17,7 +17,7 @@ export const day04: Day = {
           type: 'text',
           status: 'hint',
           src: 'p.15',
-          text: 'Iyyaka na’budu wa-iayaka nasta’een. Ihdina-s-sirat-al-mustaqeem. These 2 ayat. Sound and meaning.',
+          text: 'Iyyaka na’budu wa-iyyaka nasta’een. Ihdina-s-sirat-al-mustaqeem. These 2 ayat. Sound and meaning.',
         },
         { id: 'fatihah-5-6', type: 'phrase', status: 'kg', phrases: ['fatihah-5', 'fatihah-6'], fills: 'fatihah' },
       ],

@@ -172,7 +172,7 @@ export async function startServer(root, { cache = 'revalidate' } = {}) {
  */
 export async function openBrowser({ width = 390, height = 844 } = {}) {
   const exe = findBrowser();
-  const profile = mkdtempSync(join(tmpdir(), 'ipray-browser-'));
+  const profile = mkdtempSync(join(tmpdir(), 'tazakka-browser-'));
   const child = spawn(
     exe,
     ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', `--window-size=${width},${height}`, 'about:blank'],

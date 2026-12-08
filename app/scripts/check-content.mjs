@@ -5,12 +5,18 @@
  *
  * 1. FIDELITY. Every string in src/content that is presented as his words —
  *    finished text (`kg`), notes of his quoted in "still to come" cards
- *    (`hint`), quotations, his Arabic, his transliterations, the meanings in
- *    the glossary, the names of the stations — must be found, character for
- *    character, inside one paragraph of his plan (.docx), after the typo
- *    fixes he approved and the changes of wording he decided
- *    (src/content/typoFixes.ts), and nothing else. Quotations from his
- *    answers of 2026-12-07 are checked against docs/planning/07-decisions.md.
+ *    (`hint`), quotations, his Arabic, his transliterations, the meanings
+ *    lifted from his sentences, the names of the stations — must be found,
+ *    character for character, inside one paragraph of his plan (.docx),
+ *    after the changes he decided (src/content/typoFixes.ts: the typo fixes,
+ *    the changes of wording, the spellings he settled), and nothing else.
+ *    Quotations from his answers of 2026-12-07 are checked against
+ *    docs/planning/07-decisions.md.
+ *
+ *    What is NOT his word for word must say so: a paragraph written up from
+ *    a note of his, a translation or a glossary line drafted for him. Each
+ *    such piece is `published` and carries the day he approved it; a `draft`
+ *    may exist only where the app keeps it out of every built copy.
  *
  * 2. COVERAGE. Every paragraph of the plan's Content section must be
  *    accounted for: shown in the app, or listed below with the reason it is
@@ -18,7 +24,12 @@
  *    silently.
  *
  * 3. STRUCTURE. Ids are unique, every reference (tag, phrase, station, slot,
- *    ayah) exists, and nothing called "the five rulings" sits before Day 8.
+ *    ayah, zikr) exists, and nothing called "the five rulings" sits before
+ *    Day 8.
+ *
+ * 4. HIS RULE OF 2026-12-08: "All azkar should show the Arabic text, the
+ *    transliteration, the translation." Every line of the table must have
+ *    the three: the Arabic in quran.json or azkar.json, never typed.
  *
  * It needs his plan beside the repo (see scripts/lib/docx.mjs). Without the
  * plan it stops with a message and a non-zero exit code.
@@ -39,16 +50,18 @@ const { SLOTS, STATIONS, PRAYERS, PLACEHOLDER } = await content('salah.ts');
 const { GLOSSARY } = await content('glossary.ts');
 const { TAGS } = await content('tags.ts');
 const { MOTTO, WELCOME_PAGES, NOT_YET_PLACED } = await content('firstRun.ts');
-const { TYPO_FIXES, WORDING_CHANGES } = await content('typoFixes.ts');
-/** Every change made to his words: the typo fixes he approved, then the changes of wording he decided. */
-const CHANGES = [...TYPO_FIXES, ...WORDING_CHANGES];
+const { TYPO_FIXES, WORDING_CHANGES, SPELLING_RULINGS } = await content('typoFixes.ts');
+/** Every change made to his words, in the order they are applied: the typo fixes he approved, the changes of wording he decided, the spellings he settled. */
+const CHANGES = [...TYPO_FIXES, ...WORDING_CHANGES, ...SPELLING_RULINGS];
 const QURAN = JSON.parse(readFileSync(join(here, '..', 'src', 'content', 'quran.json'), 'utf8'));
+const AZKAR = JSON.parse(readFileSync(join(here, '..', 'src', 'content', 'azkar.json'), 'utf8')).azkar;
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 const problems = [];
 const fail = (msg) => problems.push(msg);
 
 if (!planExists()) {
-  console.error(`The plan was not found at:\n  ${PLAN_PATH}\nSet IPRAY_PLAN to its path and run again.`);
+  console.error(`The plan was not found at:\n  ${PLAN_PATH}\nSet TAZAKKA_PLAN to its path and run again.`);
   process.exit(2);
 }
 
@@ -67,7 +80,8 @@ const paragraphs = raw.map((text) => {
 });
 for (const fix of CHANGES) {
   const n = usedFix.get(fix) ?? 0;
-  if (n !== 1) fail(`the change “${fix.from}” → “${fix.to}” was found ${n} times in the plan (expected exactly once)`);
+  const expected = fix.count ?? 1;
+  if (n !== expected) fail(`the change “${fix.from}” → “${fix.to}” was found ${n} times in the plan (expected ${expected})`);
 }
 
 const decisions = readFileSync(join(here, '..', '..', 'docs', 'planning', '07-decisions.md'), 'utf8');
@@ -95,12 +109,20 @@ const add = (text, where, { origin = 'plan', cover = false } = {}) => {
 /** Lesson text may carry `{{ … }}` around an instruction of his: the braces are the app's, the rest is his. */
 const plain = (s) => s.replace(/\{\{|\}\}/g, '');
 
-const counts = new Map(); // day → { kg, hint, gap }
+const counts = new Map(); // day → { kg, hint, gap, published }
 const bump = (day, kind) => {
-  const c = counts.get(day) ?? { kg: 0, hint: 0, gap: 0 };
+  const c = counts.get(day) ?? { kg: 0, hint: 0, gap: 0, published: 0 };
   c[kind]++;
   counts.set(day, c);
 };
+/** What is not his word for word, and the day he approved it. */
+const approvedPieces = [];
+const drafts = [];
+const approvedOn = (day, where) => {
+  if (!day || !ISO_DAY.test(day)) fail(`${where}: it is not his word for word, so it must carry the day he approved it`);
+  else approvedPieces.push([where, day]);
+};
+const publishedTexts = new Set();
 
 const stationById = new Map(STATIONS.map((s) => [s.id, s]));
 const slotById = new Map(SLOTS.map((s) => [s.id, s]));
@@ -117,7 +139,17 @@ const walk = (blocks, where, day, seen) => {
         if (b.status === 'kg' || b.status === 'hint') {
           add(plain(b.text), at, { origin: b.origin ?? 'plan', cover: 'body' });
           bump(day, b.status);
-        } else fail(`${at}: status “${b.status}” — nothing is drafted or published yet`);
+          if (b.approved || b.from) fail(`${at}: “approved” and “from” belong to a published paragraph only`);
+        } else if (b.status === 'published') {
+          // Written up from a note of his and approved by him: the note is checked, and accounts for his paragraph.
+          approvedOn(b.approved, at);
+          if (b.from) add(plain(b.from), `${at} (the note it was written from)`, { cover: 'body' });
+          publishedTexts.add(b.text);
+          bump(day, 'published');
+        } else {
+          // A draft in a lesson is drawn on the builder's computer only (Blocks.tsx).
+          drafts.push(at);
+        }
         if (/\{\{/.test(b.text) !== /\}\}/.test(b.text)) fail(`${at}: unbalanced {{ }}`);
         break;
       case 'list':
@@ -152,8 +184,16 @@ const walk = (blocks, where, day, seen) => {
         bump(day, 'kg');
         break;
       case 'hadith':
-        add(b.arabic, at, { cover: 'body' });
-        bump(day, 'kg');
+        if (b.status === 'published') {
+          approvedOn(b.approved, at);
+          if (!b.azkar || !AZKAR[b.azkar]) fail(`${at}: its Arabic must be a phrase of azkar.json (“${b.azkar}”)`);
+          if (b.arabic) fail(`${at}: an approved hadith shows the text of its source, not typed Arabic`);
+          if (!b.translation || !b.source) fail(`${at}: an approved hadith needs its translation and its reference`);
+          bump(day, 'published');
+        } else {
+          add(b.arabic, at, { cover: 'body' });
+          bump(day, 'kg');
+        }
         break;
       case 'station':
         if (!stationById.has(b.station)) fail(`${at}: no such station “${b.station}”`);
@@ -202,17 +242,36 @@ for (const day of DAYS) {
   if (day.complete) walk(day.complete, `Day ${day.day} › complete`, day.day, new Set());
 }
 
-add(MOTTO.name, 'motto (name)');
-add(MOTTO.arabicName, 'motto (Arabic name)');
-add(MOTTO.hadith, 'motto (hadith)');
-
-for (const p of PHRASES) {
-  add(p.translit, `phrase ${p.id} (transliteration)`, { cover: 'exact' });
-  add(p.arabic, `phrase ${p.id} (Arabic)`);
-  add(p.meaning, `phrase ${p.id} (meaning)`);
-  if (p.quran && !QURAN.ayat[`${p.quran.surah}:${p.quran.ayah}`]) fail(`phrase ${p.id}: ${p.quran.surah}:${p.quran.ayah} is not in quran.json`);
-  if (p.quran && p.arabic) fail(`phrase ${p.id}: Quran text must not be stored in the phrase table`);
+// The motto (his decision of 2026-12-08): Al-Aala 87:14–17 from the Tanzil
+// text, and a translation that is a draft until he approves it.
+for (let a = MOTTO.from; a <= MOTTO.to; a++) {
+  if (!QURAN.ayat[`${MOTTO.surah}:${a}`]) fail(`motto: ${MOTTO.surah}:${a} is not in quran.json — add it to scripts/fetch-quran.mjs`);
 }
+if (MOTTO.translation.lines.length !== MOTTO.to - MOTTO.from + 1) fail('motto: the translation needs one line for each ayah');
+if (MOTTO.translation.status === 'published') approvedOn(MOTTO.translation.approved, 'motto (translation)');
+else if (MOTTO.translation.status === 'draft') drafts.push('the translation of the motto (Al-Aala 87:14–17): shown on the builder’s computer only');
+else fail('motto: the translation must be a draft or published');
+
+// The table of ayat and azkar, as he approved it. What his plan holds is
+// checked against the plan; his own transliteration or meaning is never
+// replaced by another; every line has its three parts.
+const lacking = [];
+for (const p of PHRASES) {
+  add(p.plan?.translit, `phrase ${p.id} (his transliteration)`, { cover: 'exact' });
+  add(p.plan?.arabic, `phrase ${p.id} (his Arabic)`);
+  add(p.plan?.meaning, `phrase ${p.id} (his meaning)`);
+  if (p.plan?.translit && p.plan.translit !== p.translit) fail(`phrase ${p.id}: his plan has a transliteration (“${p.plan.translit}”), and another is shown`);
+  if (p.plan?.meaning && p.plan.meaning !== p.meaning) fail(`phrase ${p.id}: his plan has a meaning (“${p.plan.meaning}”), and another is shown`);
+  if (p.quran && !QURAN.ayat[`${p.quran.surah}:${p.quran.ayah}`]) fail(`phrase ${p.id}: ${p.quran.surah}:${p.quran.ayah} is not in quran.json`);
+  if (p.quran && AZKAR[p.id]) fail(`phrase ${p.id}: an ayah must not also be in azkar.json`);
+  const missing = [];
+  if (!p.quran && !AZKAR[p.id]?.lines?.length) missing.push('Arabic');
+  if (!p.translit) missing.push('transliteration');
+  if (!p.meaning) missing.push('translation');
+  if (missing.length) lacking.push([p, missing]);
+  if (p.remark && !publishedTexts.has(p.remark)) fail(`phrase ${p.id}: the sentence shown with it is not a paragraph he approved`);
+}
+for (const [p, missing] of lacking) fail(`phrase ${p.id} lacks ${missing.join(', ')} — his rule: all azkar show the Arabic, the transliteration and the translation`);
 if (!phraseById.has(PLACEHOLDER)) fail('the placeholder phrase is missing');
 for (const [n, name] of Object.entries(SURAH_NAMES)) add(name, `surah ${n} (name)`);
 
@@ -235,10 +294,18 @@ for (const g of GLOSSARY) {
     if (formOwner.has(f)) fail(`glossary: “${f}” is a form of both ${formOwner.get(f)} and ${g.id}`);
     formOwner.set(f, g.id);
   }
-  add(g.meaning, `glossary ${g.id} (meaning)`);
   add(g.quote, `glossary ${g.id} (quote)`);
   add(g.arabic, `glossary ${g.id} (Arabic)`);
-  if (g.meaning && g.quote && !g.quote.includes(g.meaning)) fail(`glossary ${g.id}: the meaning is not inside its quote`);
+  if (g.phraseId && !phraseById.has(g.phraseId)) fail(`glossary ${g.id}: no such phrase “${g.phraseId}”`);
+  if (g.approved) {
+    // A line drafted for him, or edited by him, in his review of the glossary.
+    if (!g.meaning) fail(`glossary ${g.id}: approved, but it has no meaning`);
+    approvedOn(g.approved, `glossary ${g.id} (meaning)`);
+  } else if (g.meaning) {
+    // Lifted from his own sentence, word for word.
+    add(g.meaning, `glossary ${g.id} (meaning)`);
+    if (!g.quote || !g.quote.includes(g.meaning)) fail(`glossary ${g.id}: the meaning is not inside a sentence of his, and it carries no approval`);
+  }
 }
 
 // ── 1. Fidelity ──────────────────────────────────────────────────────────
@@ -272,18 +339,6 @@ for (const h of his) {
 const everything = JSON.stringify({ DAYS, PHRASES, GLOSSARY, WELCOME_PAGES, NOT_YET_PLACED, STATIONS, SLOTS }, (key, value) => (key === 'note' ? undefined : value));
 for (const fix of CHANGES) if (everything.includes(fix.from)) fail(`the unchanged wording “${fix.from}” is still in the content`);
 
-// ── Ayat and azkar: what each still lacks ────────────────────────────────
-// His rule of 2026-12-08: "All azkar should show the Arabic text, the
-// transliteration, the translation." Not a failure yet: it is the list of
-// what Session 3 has to bring for his review.
-const lacking = [];
-for (const p of PHRASES) {
-  const missing = [];
-  if (!p.quran && !p.arabic) missing.push('Arabic');
-  if (!p.translit) missing.push('transliteration');
-  if (!p.meaning) missing.push('translation');
-  if (missing.length) lacking.push([p, missing]);
-}
 
 // ── 2. Coverage of the plan's Content section ────────────────────────────
 /** Paragraphs that are structure, not content. */
@@ -295,7 +350,7 @@ const NOT_SHOWN = [
   ['I am still adding/building the content', 'a note to Claude about the plan itself'],
   ['Can we create this function based on location?', 'a build instruction: the prayer-times tool and its settings (a later session); the prayer-times box stands in its place'],
   ['Can we create that Qibla function in the app?', 'a build instruction: the Qibla compass (a later session); the compass box stands in its place'],
-  ['Use an app to find the Qibla.', 'his ruling of 2026-12-08: it does not apply, because the Qibla compass will be built in iPray'],
+  ['Use an app to find the Qibla.', 'his ruling of 2026-12-08: it does not apply, because the Qibla compass will be built in the app'],
   ['Qibla facing, compass.', 'the list of pictures: shown as the picture box in the Qibla step'],
   ['Each one of the stations above.', 'the list of pictures: each station has its picture box'],
   ['Each of the wudu steps above.', 'the list of pictures: each wudu step has its picture box'],
@@ -349,18 +404,32 @@ console.log(`Typo fixes he approved:`);
 for (const fix of TYPO_FIXES) console.log(`  ${fix.page.padEnd(5)} “${fix.from}” → “${fix.to}”`);
 console.log(`Changes of wording he decided:`);
 for (const fix of WORDING_CHANGES) console.log(`  ${fix.page.padEnd(5)} “${fix.from}” → “${fix.to}”   (his ruling: ${fix.ruling})`);
+console.log(`Spellings he settled:`);
+for (const fix of SPELLING_RULINGS) console.log(`  ${fix.page.padEnd(5)} “${fix.from}” → “${fix.to}”${fix.count ? ` (${fix.count} times)` : ''}   (his ruling: ${fix.ruling})`);
 
 console.log(`\nStrings of his checked against the plan: ${checked}`);
 
-const label = (p) => p.translit ?? (p.quran ? `${SURAH_NAMES[p.quran.surah] ?? 'Quran'} ${p.quran.surah}:${p.quran.ayah}` : p.arabic ?? p.id);
-console.log(`\nAyat and azkar complete (Arabic, transliteration, translation): ${PHRASES.length - lacking.length} of ${PHRASES.length}. Still lacking:`);
-for (const [p, missing] of lacking) console.log(`  ${label(p).slice(0, 44).padEnd(46)}${missing.join(' · ')}`);
+const days = [...new Set(approvedPieces.map(([, day]) => day))].sort();
+console.log(`\nNot his word for word, and approved by him: ${approvedPieces.length} pieces (${days.join(', ')}) —`);
+const kinds = { 'glossary meanings': (w) => w.startsWith('glossary '), 'paragraphs and hadith written up from his notes': (w) => w.startsWith('Day ') || w.startsWith('first run'), other: () => true };
+const left = [...approvedPieces];
+for (const [name, test] of Object.entries(kinds)) {
+  const mine = left.filter(([w]) => test(w));
+  for (const m of mine) left.splice(left.indexOf(m), 1);
+  if (mine.length) console.log(`  ${String(mine.length).padStart(3)}  ${name}`);
+}
+console.log(`  The translations and transliterations of the table of ayat and azkar: approved as a whole on 2026-12-08 (docs/review/01-ayat-and-azkar.md).`);
+
+console.log(`\nAyat and azkar complete (Arabic, transliteration, translation): ${PHRASES.length - lacking.length} of ${PHRASES.length}.`);
+
+console.log(`\nDrafts waiting for his review (never in a built app): ${drafts.length}`);
+for (const d of drafts) console.log(`  ${d}`);
 
 console.log(`\nWhat each day holds (blocks):`);
-console.log(`  ${'day'.padEnd(6)}${'steps'.padEnd(7)}${'his words'.padEnd(11)}${'his notes (hints)'.padEnd(19)}still to come`);
+console.log(`  ${'day'.padEnd(6)}${'steps'.padEnd(7)}${'his words'.padEnd(11)}${'approved'.padEnd(10)}${'his notes (hints)'.padEnd(19)}still to come`);
 for (const day of DAYS) {
-  const c = counts.get(day.day) ?? { kg: 0, hint: 0, gap: 0 };
-  console.log(`  ${String(day.day).padEnd(6)}${String(day.steps.length).padEnd(7)}${String(c.kg).padEnd(11)}${String(c.hint).padEnd(19)}${c.gap}`);
+  const c = counts.get(day.day) ?? { kg: 0, hint: 0, gap: 0, published: 0 };
+  console.log(`  ${String(day.day).padEnd(6)}${String(day.steps.length).padEnd(7)}${String(c.kg).padEnd(11)}${String(c.published).padEnd(10)}${String(c.hint).padEnd(19)}${c.gap}`);
 }
 
 console.log(`\nParagraphs of the plan's Content section that are deliberately not shown as text: ${notShown.length}`);
@@ -371,4 +440,4 @@ if (problems.length) {
   for (const p of problems) console.error(`  ✗ ${p}\n`);
   process.exit(1);
 }
-console.log(`\n✓ Every line presented as his is in his plan, letter for letter, and every paragraph of the plan's Content section is accounted for.`);
+console.log(`\n✓ Every line presented as his is in his plan, letter for letter; everything else carries the day he approved it; every paragraph of the plan's Content section is accounted for; every line of the table has its Arabic, its transliteration and its translation.`);

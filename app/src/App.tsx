@@ -27,7 +27,8 @@ export default function App() {
   const settings = useSettings();
   const route = useRoute();
 
-  if (splash) return <Splash onDone={endSplash} />;
+  // The first opening: the motto stays until it is tapped, so it can be read.
+  if (splash) return <Splash onDone={endSplash} wait={!settings.welcomed} />;
 
   // The first opening. The glossary stays reachable from it.
   if (!settings.welcomed) {

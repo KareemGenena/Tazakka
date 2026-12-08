@@ -55,9 +55,9 @@ const UPDATE_INTERVAL_MS = Number(import.meta.env.VITE_UPDATE_INTERVAL_MS) || 15
 const MIN_GAP_MS = 4000;
 
 /** sessionStorage: the build this tab last loaded itself again to reach. */
-const RELOADED_FOR = 'ipray-reloaded-for';
+const RELOADED_FOR = 'tazakka-reloaded-for';
 /** sessionStorage: set just before loading again for an update, so the motto is not shown twice. */
-const AFTER_UPDATE = 'ipray-after-update';
+const AFTER_UPDATE = 'tazakka-after-update';
 
 const session = {
   get(key: string): string | null {

@@ -22,7 +22,7 @@ export default defineConfig({
       // The build the server is serving, for main.tsx's version poll. Left
       // out of the precache (globIgnores), or it would answer with the very
       // build it is meant to supersede.
-      name: 'ipray-version-file',
+      name: 'tazakka-version-file',
       generateBundle() {
         this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ build: BUILD_ID }) });
       },
@@ -57,10 +57,9 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },
       manifest: {
-        // The working name. Whether "iPray" alone can be used in the app
-        // stores is an open question for Kareem (see the Session 2 report).
-        name: 'iPray',
-        short_name: 'iPray',
+        // The name he chose on 2026-12-08, from Al-Aala 87:14.
+        name: 'Tazakka',
+        short_name: 'Tazakka',
         lang: 'en',
         dir: 'ltr',
         start_url: '.',

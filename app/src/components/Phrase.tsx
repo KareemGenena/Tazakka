@@ -1,12 +1,13 @@
 import { SURAH_NAMES } from '../content/phrases.ts';
-import { phrase, phraseLabel, placeholderPhrase } from '../lib/salah.ts';
+import { phrase, placeholderPhrase, zikr } from '../lib/salah.ts';
 import type { SlotState } from '../lib/salah.ts';
 import { useSettings } from '../lib/settings.ts';
 import { Arabic, AuthorNote, MediaBox, Quran, ToCome } from './Bits.tsx';
+import { RichText } from './RichText.tsx';
 
 /**
- * One phrase: the Arabic, his transliteration, the meaning, and the place of
- * his recording. Whatever his plan does not give yet is shown as "to come".
+ * One line of the table he approved: the Arabic, the transliteration, the
+ * translation, and the place of his recording.
  *
  * `compact` is the form used inside the prayer strip and the Recap.
  */
@@ -26,15 +27,19 @@ export function PhraseCard({
   day?: number;
 }) {
   const p = phrase(id);
+  const z = zikr(id);
   const { stillToCome } = useSettings();
+  const mine = (shown: string, his: string | undefined, givenInReview: boolean | undefined) =>
+    shown === his ? 'yours, from your plan' : givenInReview ? 'yours, from your review of 2026-12-08' : 'drafted for you; you approved it on 2026-12-08';
   return (
-    <div className={`phrase${compact ? ' phrase-compact' : ''}${placeholder ? ' phrase-placeholder' : ''}`}>
+    <div className={`phrase${compact ? ' phrase-compact' : ''}${placeholder ? ' phrase-placeholder' : ''}${p.label ? ' phrase-aside' : ''}`}>
       <div className="phrase-tags">
         {p.quran && (
           <span className="tag tag-quiet">
             {SURAH_NAMES[p.quran.surah] ?? 'Quran'} {p.quran.surah}:{p.quran.ayah}
           </span>
         )}
+        {p.label && <span className="tag tag-aside">{p.label}</span>}
         {placeholder && <span className="tag tag-placeholder">placeholder, for now</span>}
         {times && <span className="tag tag-times">× {times}</span>}
         {day !== undefined && !placeholder && <span className="tag tag-day">Day {day}</span>}
@@ -44,9 +49,9 @@ export function PhraseCard({
         <div className="phrase-arabic">
           <Quran surah={p.quran.surah} from={p.quran.ayah} to={p.quran.ayah} />
         </div>
-      ) : p.arabic ? (
+      ) : z ? (
         <div className="phrase-arabic">
-          <Arabic text={p.arabic} />
+          <Arabic text={z.lines.join(' ')} />
         </div>
       ) : (
         stillToCome && (
@@ -56,15 +61,25 @@ export function PhraseCard({
         )
       )}
 
-      {p.translit ? <div className="phrase-translit">{p.translit}</div> : stillToCome && <div className="phrase-line"><ToCome>transliteration to come</ToCome></div>}
-      {p.meaning ? <div className="phrase-meaning">{p.meaning}</div> : stillToCome && <div className="phrase-line"><ToCome>meaning to come</ToCome></div>}
+      <div className="phrase-translit">{p.translit}</div>
+      <div className="phrase-meaning">{p.meaning}</div>
+      {p.remark && (
+        <p className="phrase-remark">
+          <RichText text={p.remark} />
+        </p>
+      )}
 
       {!compact && stillToCome && (
         <>
-          <MediaBox kind="recording" label={`${phraseLabel(p)}: your voice, a slow teaching take and a natural take`} small />
+          <MediaBox kind="recording" label={`${p.translit}: your voice, a slow teaching take and a natural take`} small />
           <p className="phrase-foot muted">
-            {p.quran ? 'Quran text from the Tanzil Uthmani text, by script. ' : p.arabic ? 'Arabic as you typed it in your plan; the diacritics come with the verified text. ' : ''}
-            In your plan: {p.src}.
+            {p.quran
+              ? 'Arabic: the Tanzil Uthmani text, by script. '
+              : z
+                ? `Arabic: cut by script from ${z.hadith} as printed at sunnah.com. `
+                : ''}
+            Transliteration: {mine(p.translit, p.plan?.translit, p.reviewed?.translit)}. Translation: {mine(p.meaning, p.plan?.meaning, p.reviewed?.meaning)}.{' '}
+            {p.src ? `In your plan: ${p.src}.` : 'Not in your plan.'}
           </p>
           {p.note && <AuthorNote>{p.note}</AuthorNote>}
         </>
@@ -95,8 +110,9 @@ export function SlotWords({ state, showName, stationBegun = false }: { state: Sl
         </>
       ) : (
         <>
-          {learned.map((part) => (
-            <PhraseCard key={part.phrase} id={part.phrase} compact times={part.times} day={part.day} />
+          {/* By position: a part may hold the same words twice (the closing words of the tashahhud). */}
+          {learned.map((part, i) => (
+            <PhraseCard key={`${i}-${part.phrase}`} id={part.phrase} compact times={part.times} day={part.day} />
           ))}
           {status === 'partial' && nextDay !== undefined && <p className="slot-next muted">More of it on Day {nextDay}.</p>}
         </>

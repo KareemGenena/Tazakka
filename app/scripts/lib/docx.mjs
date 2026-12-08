@@ -12,9 +12,9 @@ import { readZipEntry } from './zip.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-/** The plan sits beside the repo, outside it. IPRAY_PLAN overrides the path. */
+/** The plan sits beside the repo, outside it. TAZAKKA_PLAN overrides the path. */
 export const PLAN_PATH =
-  process.env.IPRAY_PLAN ||
+  process.env.TAZAKKA_PLAN ||
   join(here, '..', '..', '..', '..', 'iPray Initial Plan and Content Skeleton', 'iPray Initial Plan and Content Skeleton.docx');
 
 export const planExists = () => existsSync(PLAN_PATH);

@@ -1,0 +1,535 @@
+{
+  "about": "The record of Kareem's review of 2026-12-08, kept beside the documents it produces. What he approved is in the app's content (app/src/content); this file holds what the app does not: where each line of the table is said, what each line was when he reviewed it (`was`), his words for each change (`rulings`), and what is still open. app/scripts/make-review.mjs reads it with the app's content and writes the four documents beside it. The Arabic that is taught is never typed here: {{azkar:id}} stands for a phrase of app/src/content/azkar.json. A note may quote a word or two of Arabic without marks, to say which word is meant; the script checks that each such word is in his plan or in a hadith.",
+  "reviewedOn": "2026-12-08",
+  "quotedFromHisReplies": [
+    "ال التعريف"
+  ],
+  "days": [
+    {
+      "day": 1,
+      "ids": [
+        "takbeer",
+        "hamd",
+        "tasleem"
+      ]
+    },
+    {
+      "day": 2,
+      "ids": [
+        "fatihah-1",
+        "fatihah-2",
+        "rukoo",
+        "istighfar"
+      ]
+    },
+    {
+      "day": 3,
+      "ids": [
+        "fatihah-3",
+        "fatihah-4",
+        "rising-1",
+        "rising-2",
+        "sujood"
+      ]
+    },
+    {
+      "day": 4,
+      "ids": [
+        "fatihah-5",
+        "fatihah-6",
+        "tashahhud-1-1"
+      ]
+    },
+    {
+      "day": 5,
+      "ids": [
+        "fatihah-7",
+        "ameen",
+        "tasbeeh"
+      ]
+    },
+    {
+      "day": 6,
+      "ids": [
+        "tashahhud-1-2",
+        "tashahhud-1-3",
+        "tashahhud-1-4"
+      ]
+    },
+    {
+      "day": 7,
+      "ids": [
+        "tashahhud-2-1",
+        "tashahhud-2-3",
+        "bismillah"
+      ]
+    },
+    {
+      "day": 8,
+      "ids": [
+        "tashahhud-2-2"
+      ]
+    },
+    {
+      "day": 9,
+      "ids": [
+        "tahleel",
+        "sitting"
+      ]
+    },
+    {
+      "day": 10,
+      "ids": [
+        "ikhlas-1",
+        "ikhlas-2",
+        "yarhamukum",
+        "yahdeekum"
+      ]
+    },
+    {
+      "day": 11,
+      "ids": [
+        "ikhlas-3",
+        "ikhlas-4",
+        "bismillah-wudu",
+        "shahada-wudu"
+      ]
+    }
+  ],
+  "phrases": {
+    "takbeer": {
+      "use": "Takbeerat-ul-Ihram, and each move in the prayer. From Day 8, 33 times after Salah.",
+      "was": {
+        "translit": "Allahu akbar",
+        "meaning": "Allah is the greatest"
+      }
+    },
+    "hamd": {
+      "use": "The placeholder. From Day 7, 33 times after Salah.",
+      "was": {
+        "translit": "Al hamdulellah",
+        "meaning": "praise belongs to Allah"
+      },
+      "rulings": {
+        "translit": "“I changed my mind about Al-hamdulellah. Write with a hyphen and make it a general rule for ال التعريف.” (You had first said “without a hyphen”.)"
+      }
+    },
+    "tasleem": {
+      "use": "The Tasleem, to the right and to the left.",
+      "was": {
+        "translit": "Assalamu alikom w rahmatullah",
+        "meaning": "Peace be upon you, and the mercy of Allah."
+      },
+      "rulings": {
+        "translit": "“And”: “wa.” Of alikom: “too popular to change… alikom will be the odd one out.”"
+      }
+    },
+    "fatihah-1": {
+      "use": "Al-Fatihah, ayah 1.",
+      "was": {
+        "translit": "Bismillah-i-rahman-i-raheem",
+        "meaning": "In the name of Allah, the Most Gracious, the Most Merciful."
+      },
+      "rulings": {
+        "translit": "The basmalah: “use the day 11 form.”",
+        "meaning": "“use the all merciful, the bestower of mercy for الرحمن الرحيم. The Bridges translation used this. Make it a universal rule in our app.” Written with the capital letters of the Bridges translation."
+      }
+    },
+    "fatihah-2": {
+      "use": "Al-Fatihah, ayah 2.",
+      "was": {
+        "translit": "Al hamdulellahi rab-il aalamin",
+        "meaning": "All praise belongs to Allah, Lord of the worlds."
+      },
+      "rulings": {
+        "translit": "“doubled letters for shadda so change to rabbana, rabbi.” And the article with a hyphen, twice: your general rule for ال التعريف."
+      }
+    },
+    "rukoo": {
+      "use": "In rukoo.",
+      "was": {
+        "translit": "Subhan-a-rabi-al-azeem",
+        "meaning": "Glory be to my Lord, the Most Great."
+      },
+      "rulings": {
+        "translit": "“doubled letters for shadda so change to rabbana, rabbi.”"
+      }
+    },
+    "istighfar": {
+      "use": "Three times after finishing Salah.",
+      "was": {
+        "translit": "Astaghfirullah",
+        "meaning": "I ask Allah for forgiveness."
+      },
+      "notes": [
+        "The hadith says that he sought forgiveness three times after the prayer. The words themselves are how its narrator al-Awza’i answered when he was asked how."
+      ]
+    },
+    "fatihah-3": {
+      "use": "Al-Fatihah, ayah 3.",
+      "was": {
+        "translit": "Ar-rahman-i-raheem",
+        "meaning": "The Most Gracious, the Most Merciful."
+      },
+      "rulings": {
+        "translit": "The basmalah: “use the day 11 form.” The same two words as in ayah 1, so the same form. You did not name this line.",
+        "meaning": "Your rule for الرحمن الرحيم."
+      }
+    },
+    "fatihah-4": {
+      "use": "Al-Fatihah, ayah 4.",
+      "was": {
+        "translit": "Malik-i yawm-i-deen",
+        "meaning": "Master of the Day of Judgment."
+      },
+      "rulings": {
+        "translit": "“doubled letters for shadda”: the d of الدين carries one. You had not named this word; you then said: “Keep the two words.”"
+      }
+    },
+    "rising-1": {
+      "use": "Getting up from rukoo.",
+      "was": {
+        "translit": "Sami-a Allah-u liman hamidah",
+        "meaning": "Allah hears the one who praises Him."
+      }
+    },
+    "rising-2": {
+      "use": "Standing after rukoo.",
+      "was": {
+        "translit": "Rabana wa laka-l hamd",
+        "meaning": "Our Lord, and to You belongs all praise."
+      },
+      "rulings": {
+        "translit": "“doubled letters for shadda so change to rabbana, rabbi.” And the article with a hyphen: your general rule for ال التعريف."
+      }
+    },
+    "sujood": {
+      "use": "In sujood.",
+      "was": {
+        "translit": "Subhan-rabi-al-aala",
+        "meaning": "Glory be to my Lord, the Most High."
+      },
+      "rulings": {
+        "translit": "“Subhan-a-rabi-al-aala. Matching the zikr of rukoo.” With the b doubled, as in rukoo."
+      }
+    },
+    "fatihah-5": {
+      "use": "Al-Fatihah, ayah 5.",
+      "was": {
+        "translit": "Iyyaka na’budu wa-iayaka nasta’een",
+        "meaning": "You alone we worship, and You alone we ask for help."
+      },
+      "rulings": {
+        "translit": "“doubled letters for shadda”: it matches the “Iyyaka” that opens the ayah. You had not named this word; you then said: “Keep the two words.”"
+      }
+    },
+    "fatihah-6": {
+      "use": "Al-Fatihah, ayah 6.",
+      "was": {
+        "translit": "Ihdina-s-sirat-al-mustaqeem",
+        "meaning": "Guide us to the straight path."
+      }
+    },
+    "tashahhud-1-1": {
+      "use": "The first part of tashahhud, first sentence.",
+      "was": {
+        "translit": "At-tahiyyat-u lellah, wa-s-salawat-u wa-t-tayyibat",
+        "meaning": "All greetings of honor are for Allah, and all prayers and all good words."
+      }
+    },
+    "fatihah-7": {
+      "use": "Al-Fatihah, ayah 7.",
+      "was": {
+        "translit": "Sirat-al-lazeena an’amta alayhim, ghayr-il-maghdoob-i alayhim wa la-d-daalleen",
+        "meaning": "The path of those You have blessed; not of those who earned anger, nor of those who went astray."
+      }
+    },
+    "ameen": {
+      "use": "After Al-Fatihah. Not an ayah.",
+      "was": {
+        "translit": "Ameen",
+        "meaning": "O Allah, answer."
+      },
+      "notes": [
+        "“Show it after Fatiha, not as an ayah. Mention it is Sunnah to say Ameen after the Surah ends. Make it clear it’s not an ayah when you design this.” In the app its card stands apart from the seven ayat, with a dashed edge, the label “after the Surah · not an ayah”, and under it your own sentence of p.16, without its first two words: “Saying Ameen after the Surah ends is a Sunnah (practice of the prophet) but Ameen is not an ayah of the Surah.”"
+      ]
+    },
+    "tasbeeh": {
+      "use": "33 times after Salah.",
+      "was": {
+        "translit": "Subhan-Allah",
+        "meaning": "Glory be to Allah."
+      }
+    },
+    "tashahhud-1-2": {
+      "use": "The first part of tashahhud, second sentence.",
+      "was": {
+        "translit": "Assalamu alayka ayyuha-n-nabiyy-u w rahmatullah-i w barakatuh",
+        "meaning": "Peace be upon you, O Prophet, and the mercy of Allah and His blessings."
+      },
+      "rulings": {
+        "translit": "“And”: “wa.”"
+      }
+    },
+    "tashahhud-1-3": {
+      "use": "The first part of tashahhud, third sentence.",
+      "was": {
+        "translit": "Assalamu alayna wa ala ibad-illah-i-s-saliheen",
+        "meaning": "Peace be upon us, and upon the righteous servants of Allah."
+      }
+    },
+    "tashahhud-1-4": {
+      "use": "The first part of tashahhud, fourth sentence.",
+      "was": {
+        "translit": "Ash-hadu alla ilaha illa-Allah, w ash-hadu anna Muhammadan abduhu w rasooluh",
+        "meaning": "I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and His Messenger."
+      },
+      "rulings": {
+        "translit": "“And”: “wa.” “I bear witness”: “Ash-hadu.”"
+      },
+      "notes": [
+        "“Ok to use the spelling in the hadith. أن لا.” You had typed it as one word, “ألا”."
+      ]
+    },
+    "tashahhud-2-1": {
+      "use": "The second part of tashahhud, first sentence.",
+      "was": {
+        "translit": "Allahumma salli ala Muhammad, wa ala aal-i Muhammad, kama sallayta ala Ibrahim, wa ala aal-i Ibrahim",
+        "meaning": "O Allah, send Your praise and mercy upon Muhammad and upon the family of Muhammad, as You sent them upon Ibrahim and upon the family of Ibrahim."
+      },
+      "notes": [
+        "“Ok to use the new wording على إبراهيم وعلى آل إبراهيم.” Your plan had “على آل إبراهيم”."
+      ]
+    },
+    "tashahhud-2-3": {
+      "use": "The second part of tashahhud: the closing words, said after each of its two sentences.",
+      "was": {
+        "translit": "Innaka Hameed-un Majeed",
+        "meaning": "You are Worthy of all praise, Full of glory."
+      },
+      "notes": [
+        "Taught on Day 7 with the first sentence, as you agreed. Your plan’s line for it (“Third sentence”, p.18) is shown on Day 7."
+      ]
+    },
+    "bismillah": {
+      "use": "Before eating (the assignment of Day 7).",
+      "was": {
+        "translit": "bismillah",
+        "meaning": "In the name of Allah"
+      }
+    },
+    "tashahhud-2-2": {
+      "use": "The second part of tashahhud, second sentence.",
+      "was": {
+        "translit": "Allahumma barik ala Muhammad, wa ala aal-i Muhammad, kama barakta ala Ibrahim, wa ala aal-i Ibrahim",
+        "meaning": "O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim."
+      },
+      "notes": [
+        "The new wording, as in No. 22: “Same for No. 25.”"
+      ]
+    },
+    "tahleel": {
+      "use": "Once after Salah, to complete the hundred.",
+      "was": {
+        "translit": "La ilaha illa-Allah, wahdahu la shareeka lah, lahu-l mulk-u wa lahu-l hamd, wa huwa ala kull-i shay-in qadeer",
+        "meaning": "There is no god but Allah, alone, with no partner. To Him belongs the kingdom, and to Him belongs all praise, and He is able to do all things."
+      },
+      "rulings": {
+        "translit": "The article with a hyphen, twice: your general rule for ال التعريف."
+      }
+    },
+    "sitting": {
+      "use": "The sitting between the two sujood. Not in your plan.",
+      "was": {
+        "translit": "Rabb-i-ghfir lee",
+        "meaning": "My Lord, forgive me."
+      },
+      "notes": [
+        "“Agree with your proposed No. 27.” The hadith says these words twice; the app shows them once, as you decided: “Sitting rabb-i--- can stay once.”"
+      ]
+    },
+    "ikhlas-1": {
+      "use": "Al-Ikhlas, ayah 1.",
+      "was": {
+        "translit": "Qul huwa-Allah-u ahad",
+        "meaning": "Say: He is Allah, the One."
+      },
+      "rulings": {
+        "meaning": "“No. 28. Use this: Say: He is Allah, the Uniquely One.”"
+      }
+    },
+    "ikhlas-2": {
+      "use": "Al-Ikhlas, ayah 2.",
+      "was": {
+        "translit": "Allah-u-s-samad",
+        "meaning": "Allah, the Eternal, on whom all depend."
+      },
+      "rulings": {
+        "meaning": "“No. 29. Use this: Allah, the Eternal Refuge.”"
+      }
+    },
+    "yarhamukum": {
+      "use": "Said to one who sneezes and praises Allah.",
+      "was": {
+        "translit": "yarhamukum-ullah",
+        "meaning": "may Allah have mercy on you"
+      },
+      "notes": [
+        "You kept “yarhamukum” on 7 December. Those exact words are in al-Tirmidhi 2739, and the Arabic here is cut from it. The hadith that teaches the reply, al-Bukhari 6224, has the words for one person: {{azkar:yarhamuka}}."
+      ]
+    },
+    "yahdeekum": {
+      "use": "The reply of the one who sneezed.",
+      "was": {
+        "translit": "yahdeekum-ullah wa yuslih-u balakom",
+        "meaning": "may Allah guide you and fix your affairs"
+      },
+      "rulings": {
+        "translit": "“You can change balakom to balakum.”"
+      }
+    },
+    "ikhlas-3": {
+      "use": "Al-Ikhlas, ayah 3.",
+      "was": {
+        "translit": "Lam yalid wa lam yoolad",
+        "meaning": "He does not beget, nor was He begotten."
+      }
+    },
+    "ikhlas-4": {
+      "use": "Al-Ikhlas, ayah 4.",
+      "was": {
+        "translit": "Wa lam yakun lahu kufuwan ahad",
+        "meaning": "And there is none comparable to Him."
+      }
+    },
+    "bismillah-wudu": {
+      "use": "Before wudu.",
+      "was": {
+        "translit": "bismillah-ir-Rahman-ir-Raheem",
+        "meaning": "In the name of Allah, the Most Gracious, the Most Merciful.",
+        "arabic": "the whole basmalah, its spelling cut from Sahih Muslim 400a"
+      },
+      "rulings": {
+        "translit": "“bismillah, as in the hadith.” “I mentioned somewhere we would use the short form.”",
+        "meaning": "The short form.",
+        "arabic": "The short form, cut from al-Nasa’i 78, the hadith that names the words at wudu."
+      }
+    },
+    "shahada-wudu": {
+      "use": "After wudu: the shorter wording of Sahih Muslim 234, which you chose.",
+      "was": {
+        "translit": "Ash-hadu alla ilaha illa-Allah, wa anna Muhammadan abd-ullah-i w rasooluh",
+        "meaning": "I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger."
+      },
+      "rulings": {
+        "translit": "“And”: “wa.”"
+      },
+      "notes": [
+        "Your Day 11 sentence now reads, as you approved (“the reworded draft is fine”): “When you are done say Ash-hadu alla ilaha illa-Allah, wa anna Muhammadan abd-ullah-i wa rasooluh. (This is the shahada you said when you accepted Islam, with the words “the servant of Allah” added).”"
+      ]
+    }
+  },
+  "kept": [
+    "“alikom” in “Assalamu alikom”: “too popular to change… For now, let’s say that alikom will be the odd one out.”",
+    "“alayka” and “alayna” in the tashahhud: “agree with what you did.”",
+    "“lellah”, “illa-Allah” and “rahmatullah”: “stay as is.”",
+    "The long “a” (“aalamin”, “al-aala”, “Subhan”, “Malik”, “aal-i”, “daalleen”): “stay as is. Too popular to change… Even if we slip and the same word happens to appear once as Malik and another time as Maalik in the app, it’s not a big deal.”",
+    "The twelve words the script respelled: “Agree with the spellings the script changed.”",
+    "The source of the Arabic: “Ok to use sunnah.com as a source.”",
+    "The translations of the ayat: “Use the reviewed wording not Clear Quran. This app will only have a few Surahs of the Quran so it should be ok for me to review your translations.”",
+    "“Assalamu”, in one word. Your rule for the article would write “As-salamu”; you called “Assalamu alikom” too popular to change, so it is kept for now. It is one of the points that wait for you."
+  ],
+  "glossary": {
+    "was": {
+      "murattal": "a recitation of the Quran at a calm, measured pace",
+      "masjid": "literally means a place for sujood",
+      "sirat": "the bridge which crosses to Heaven on the day of Judgment",
+      "ummah": "the Muslim nation",
+      "basmalah": "In the name of Allah, the Most Gracious, the Most Merciful",
+      "shahada-words": "I bear witness that there is no god but Allah, and I bear witness that Muhammad is the Messenger of Allah"
+    },
+    "rulings": {
+      "murattal": "“Murattal: a recitation of the Quran. Drop the calm measured pace.”",
+      "masjid": "“Masjid. Keep what is there but add that is Mosque in English.”",
+      "sirat": "“Sirat. Keep what’s there but add: The word Sirat in the Arabic language means path.”",
+      "ummah": "“Ummah. Only say: nation. Not Muslim Nation.”",
+      "basmalah": "Your rule for الرحمن الرحيم. The headword is now the Day 2 line of Al-Fatihah, in the form you chose: the Day 11 sentence no longer has these words.",
+      "shahada-words": "The line follows your Day 11 sentence, which now has the wording you chose for after wudu."
+    },
+    "headwords": [
+      "“Takbeerat-ul Ihram” and “Takbirat-ul Ihram” are now one headword, “Takbeerat-ul-Ihram”: “Takbeerat-”, and your general rule for the article.",
+      "“Al hamdulellah” is now “Al-hamdulellah”, as on your p.19: “Write with a hyphen and make it a general rule for ال التعريف.”",
+      "“Yawm-ul Qiyama” is now “Yawm-ul-Qiyama”, by the same rule.",
+      "“Al Fatihah” is no longer a second spelling of “Al-Fatihah”.",
+      "“yahdeekum-ullah wa yuslih-u balakom” is now “…balakum”."
+    ]
+  },
+  "lines": [
+    {
+      "title": "Azan and Iqama",
+      "where": "Day 1, Prayer times (p.8)",
+      "blocks": [
+        "1:prayer-times-iqama"
+      ],
+      "added": "The first three sentences were drafted for you. The last three are yours, unchanged."
+    },
+    {
+      "title": "The local Masjid",
+      "where": "Day 1, Prayer times (p.8)",
+      "blocks": [
+        "1:prayer-times-masjid"
+      ],
+      "added": "The first sentence is your instruction turned towards the learner. The other three are yours, unchanged. Source for the 27 degrees, checked in Session 1: al-Bukhari 645 and Muslim 650."
+    },
+    {
+      "title": "The sujood tip",
+      "where": "Day 3, Sujood (p.14)",
+      "blocks": [
+        "3:sujood-tip",
+        "3:sujood-tip-hadith"
+      ],
+      "added": "The four sentences of the tip are yours, unchanged. The hadith is copied from Sahih Muslim 482 with its marks; it goes on two words past where you typed it (“فأكثروا الدعاء”). Its translation was drafted for you. The word duaa is explained beside it, because Day 3 is now where the learner first meets it."
+    }
+  ],
+  "open": [
+    {
+      "title": "Three spellings, after your rule for the article",
+      "body": [
+        "You said: “Write with a hyphen and make it a general rule for ال التعريف.” I took the rule to be the form your plan already has in “Ihdina-s-sirat-al-mustaqeem” and “bismillah-ir-Rahman-ir-Raheem”: the article is joined by a hyphen to the word before it and to its own word. Every place that changed is listed in `01-ayat-and-azkar.md`. Three points need your eye:",
+        "1. **Two terms of your own changed with it.** “Takbeerat-ul-Ihram” (your plan: “Takbeerat-ul Ihram”) and “Yawm-ul-Qiyama” (your plan: “Yawm-ul Qiyama”). Say if either should go back.",
+        "2. **“Assalamu” is kept in one word.** By the rule it would be “As-salamu alikom”. You called “Assalamu alikom” too popular to change, so I left it. Keep “Assalamu”, or write “As-salamu”?",
+        "3. **The surah of the motto** is now written “Al-Aala”. You had written “Surah Al Aala”."
+      ]
+    },
+    {
+      "title": "How long the motto stays",
+      "body": [
+        "The first time the app is opened the motto stays until it is tapped, so the four ayat and their translation can be read. After that it stays about two seconds, and a tap ends it sooner. Your plan said “takes a second”. Is that right?"
+      ]
+    },
+    {
+      "title": "The address tazakka.muslimbynature.org: two steps that are yours",
+      "body": [
+        "You said: “Yes, tazakka.muslimbynature.org.” The app is at tazakka.web.app. To give it your own address, as was done for iqra.muslimbynature.org:",
+        "1. **In the Firebase console**, open the project Muslim By Nature, then Hosting, then the site tazakka, and press “Add custom domain”. Type `tazakka.muslimbynature.org`. The console then shows the record it wants.",
+        "2. **At Namecheap**, open muslimbynature.org, then Advanced DNS, and add that record. For IQRA it was a CNAME: Host `iqra`, Value the site’s web.app address. Here it would be Host `tazakka`, Value `tazakka.web.app`. Use what the console shows if it differs.",
+        "Firebase then issues the certificate by itself; it can take an hour or so. I cannot do either step: both need you signed in. Once the address works, give learners only that one: an installed app and its saved progress belong to one address."
+      ]
+    },
+    {
+      "title": "The site ipray1447.web.app",
+      "body": [
+        "You said the deploy there “must have been a slip”. The site still shows the copy of the app that was deployed to it. It is a site inside the project Muslim By Nature, beside tazakka: console → Muslim By Nature → Hosting. It will not get new versions.",
+        "Delete it? A deleted site’s name can never be used again by anyone, which does not matter for a name you no longer want. On your word I delete it."
+      ]
+    },
+    {
+      "title": "The name in the stores: nothing changes now",
+      "body": [
+        "You asked whether “Tazakka 1447: New Muslim Foundations” changes anything we do now. It does not. The name in a store is typed into the store’s own form on the day the app is wrapped; the app on the web keeps the short name “Tazakka” under its icon.",
+        "One thing to know for that day: Google Play and the App Store both stop an app’s name at 30 characters, and “Tazakka 1447: New Muslim Foundations” has 36. The App Store has a second line of 30 characters (the subtitle), so “Tazakka 1447” with “New Muslim Foundations” under it fits there. On Google Play the rest would go into the short description.",
+        "The app you found appears to be listed as “Tazakka”, with the same word in Arabic beside it: an app that helps people wake for Fajr. I saw it only through sites that track the store, not on the store itself."
+      ]
+    }
+  ]
+}

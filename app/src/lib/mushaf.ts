@@ -46,4 +46,9 @@ export function ayah(surah: number, n: number): string | undefined {
   return AYAT[`${surah}:${n}`];
 }
 
+/** The last word of an ayah, as stored. The app's name in Arabic letters is one (87:14). */
+export function lastWord(surah: number, n: number): string {
+  return ayah(surah, n)?.trim().split(/\s+/).pop() ?? '';
+}
+
 export const QURAN_SOURCE = { source: quran.source, checkedAgainst: quran.checkedAgainst, fetched: quran.fetched };

@@ -1,31 +1,40 @@
 import type { GlossaryEntry } from './types.ts';
 
 /**
- * The glossary of Arabic-origin words — first load.
+ * The glossary of Arabic-origin words, as Kareem approved it on 2026-12-08
+ * (docs/review/02-glossary.md is the same list, set out for reading).
  *
  * The LIST is the first capture in 02-content-map §5, plus the Arabic
  * phrases that stand inside his finished paragraphs (marked `added`).
  * "Subhan Allah" from that capture is not here: his plan writes it in Arabic
  * letters only, so there is no word in the text to tap yet.
  *
- * The MEANINGS are his, and only his: a `meaning` is a run of words lifted
- * unchanged from a sentence of his plan (`quote`) that says what the word
- * means. Where his plan does not say, there is no meaning and the app shows
- * "meaning to come". He confirms each one — a sentence written for a lesson
- * is not necessarily the line he wants in a glossary.
+ * The MEANINGS are of two kinds:
+ *  - a run of words lifted unchanged from a sentence of his plan (`quote`)
+ *    that says what the word means;
+ *  - where his plan does not say, a short line drafted for him ("You draft.
+ *    I review."), which he reviewed and approved, some with his own edits.
+ *    These carry `approved`, the day he approved them.
  *
  * `forms` are the spellings found in his text. They are matched as whole
  * words, with the capital letters exactly as listed.
  *
- * The check script verifies every form, meaning and quote against his plan.
+ * `phraseId`: the entry is a whole phrase of the master table (phrases.ts);
+ * its Arabic is shown from there, never typed here.
+ *
+ * The check script verifies every form and quote against his plan, and every
+ * meaning against its quote or its approval.
  */
+const APPROVED = '2026-12-08';
+
 export const GLOSSARY: GlossaryEntry[] = [
   // ── Welcome and Day 1 (02 §5) ────────────────────────────────────────
   {
     id: 'salah',
     term: 'Salah',
     forms: ['Salah', 'Salat', 'Namaz'],
-    note: 'The plan never says outright what “Salah” means. The nearest line (p.7): “Namaz is used in several Muslim countries to refer to the Islamic prayer.”',
+    meaning: 'the prayer a Muslim prays five times every day',
+    approved: APPROVED,
   },
   {
     id: 'allahu-akbar',
@@ -34,11 +43,23 @@ export const GLOSSARY: GlossaryEntry[] = [
     meaning: 'Allah is the greatest',
     quote: 'You begin by saying Allah-u Akbar which means Allah is the greatest.',
     src: 'p.7',
-    arabic: 'الله أكبر',
+    phraseId: 'takbeer',
     phrase: true,
   },
-  { id: 'quran', term: 'Quran', forms: ['Quran'] },
-  { id: 'hadith', term: 'Hadith', forms: ['Hadith', 'hadith'] },
+  {
+    id: 'quran',
+    term: 'Quran',
+    forms: ['Quran'],
+    meaning: 'the book of Allah, revealed to the Prophet Muhammad, peace be upon him',
+    approved: APPROVED,
+  },
+  {
+    id: 'hadith',
+    term: 'Hadith',
+    forms: ['Hadith', 'hadith'],
+    meaning: 'a report of something the Prophet, peace be upon him, said, did or endorsed',
+    approved: APPROVED,
+  },
   {
     id: 'qiyam',
     term: 'Qiyam',
@@ -51,18 +72,39 @@ export const GLOSSARY: GlossaryEntry[] = [
     id: 'masjid',
     term: 'Masjid',
     forms: ['Masjid'],
-    meaning: 'literally means a place for sujood',
+    meaning: 'Mosque in English; literally means a place for sujood',
+    approved: APPROVED,
+    his: true,
     quote: 'Masjid literally means a place for sujood.',
     src: 'p.11',
+    note: 'Your edit of 2026-12-08: “Keep what is there but add that is Mosque in English.”',
   },
-  { id: 'fajr', term: 'Fajr', forms: ['Fajr'] },
-  { id: 'zuhr', term: 'Zuhr', forms: ['Zuhr'] },
-  { id: 'asr', term: 'Asr', forms: ['Asr'] },
-  { id: 'maghrib', term: 'Maghrib', forms: ['Maghrib'] },
-  { id: 'ishaa', term: 'Ishaa', forms: ['Ishaa'] },
-  { id: 'rakaa', term: 'rakaa', forms: ['rakaa'] },
-  { id: 'azan', term: 'Azan', forms: ['Azan'] },
-  { id: 'iqama', term: 'Iqama', forms: ['Iqama'] },
+  { id: 'fajr', term: 'Fajr', forms: ['Fajr'], meaning: 'the dawn prayer', approved: APPROVED },
+  { id: 'zuhr', term: 'Zuhr', forms: ['Zuhr'], meaning: 'the midday prayer', approved: APPROVED },
+  { id: 'asr', term: 'Asr', forms: ['Asr'], meaning: 'the afternoon prayer', approved: APPROVED },
+  { id: 'maghrib', term: 'Maghrib', forms: ['Maghrib'], meaning: 'the sunset prayer', approved: APPROVED },
+  { id: 'ishaa', term: 'Ishaa', forms: ['Ishaa'], meaning: 'the night prayer', approved: APPROVED },
+  {
+    id: 'rakaa',
+    term: 'rakaa',
+    forms: ['rakaa'],
+    meaning: 'one round of the prayer: standing, rukoo and two sujood',
+    approved: APPROVED,
+  },
+  {
+    id: 'azan',
+    term: 'Azan',
+    forms: ['Azan'],
+    meaning: 'the call that announces that the time of a prayer has begun',
+    approved: APPROVED,
+  },
+  {
+    id: 'iqama',
+    term: 'Iqama',
+    forms: ['Iqama'],
+    meaning: 'the second call, made when the prayer is about to start',
+    approved: APPROVED,
+  },
   {
     id: 'jamaa',
     term: 'Jama’a',
@@ -71,12 +113,43 @@ export const GLOSSARY: GlossaryEntry[] = [
     quote: 'praying in congregation (jama’a)',
     src: 'p.18',
   },
-  { id: 'qibla', term: 'Qibla', forms: ['Qibla'] },
-  { id: 'takbeerat-ul-ihram', term: 'Takbeerat-ul Ihram', forms: ['Takbeerat-ul Ihram', 'Takbirat-ul Ihram'] },
-  { id: 'rukoo', term: 'Rukoo', forms: ['Rukoo', 'rukoo'] },
-  { id: 'sujood', term: 'Sujood', forms: ['Sujood', 'sujood', 'sajda'] },
-  { id: 'tashahhud', term: 'tashahhud', forms: ['tashahhud'] },
-  { id: 'tasleem', term: 'Tasleem', forms: ['Tasleem', 'tasleem'] },
+  {
+    id: 'qibla',
+    term: 'Qibla',
+    forms: ['Qibla'],
+    meaning: 'the direction of the Kaaba in Makkah, which we face in Salah',
+    approved: APPROVED,
+  },
+  {
+    id: 'takbeerat-ul-ihram',
+    term: 'Takbeerat-ul-Ihram',
+    forms: ['Takbeerat-ul-Ihram'],
+    meaning: 'the first Allahu akbar, which begins the prayer',
+    approved: APPROVED,
+    note: 'Your rulings of 2026-12-08: “Takbeerat-”, and the article written with a hyphen. Your plan had “Takbeerat-ul Ihram” (p.9) and “Takbirat-ul Ihram” (p.12).',
+  },
+  { id: 'rukoo', term: 'Rukoo', forms: ['Rukoo', 'rukoo'], meaning: 'bowing in the prayer', approved: APPROVED },
+  {
+    id: 'sujood',
+    term: 'Sujood',
+    forms: ['Sujood', 'sujood', 'sajda'],
+    meaning: 'placing the forehead on the ground in the prayer; one of them is a sajda',
+    approved: APPROVED,
+  },
+  {
+    id: 'tashahhud',
+    term: 'tashahhud',
+    forms: ['tashahhud'],
+    meaning: 'the words said in the sitting after the second rakaa, and in the last sitting',
+    approved: APPROVED,
+  },
+  {
+    id: 'tasleem',
+    term: 'Tasleem',
+    forms: ['Tasleem', 'tasleem'],
+    meaning: 'the greeting of peace that ends the prayer',
+    approved: APPROVED,
+  },
   {
     id: 'wudu',
     term: 'Wudu',
@@ -90,10 +163,11 @@ export const GLOSSARY: GlossaryEntry[] = [
     id: 'tayammum',
     term: 'tayammum',
     forms: ['tayammum'],
+    meaning: 'using clean earth in place of water when water cannot be used',
+    approved: APPROVED,
     quote:
       "If you can't find water, or the water you have is only enough to drink, you can use sand/dirt instead. This is called tayammum.",
     src: 'p.11',
-    note: 'His sentences explain it, but there is no short meaning to lift out of them.',
   },
   {
     id: 'hijab',
@@ -103,7 +177,13 @@ export const GLOSSARY: GlossaryEntry[] = [
     quote: 'For women wearing the hijab, the head cover/veil',
     src: 'p.11',
   },
-  { id: 'shahada', term: 'shahada', forms: ['shahada'] },
+  {
+    id: 'shahada',
+    term: 'shahada',
+    forms: ['shahada'],
+    meaning: 'the testimony of faith, by which a person enters Islam',
+    approved: APPROVED,
+  },
   {
     id: 'ghusl',
     term: 'Ghusl',
@@ -115,13 +195,14 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     id: 'al-hamdulellah',
-    term: 'Al hamdulellah',
-    forms: ['Al hamdulellah', 'Al-hamdulellah'],
+    term: 'Al-hamdulellah',
+    forms: ['Al-hamdulellah'],
     meaning: 'praise belongs to Allah',
     quote: 'Now say الحمد لله 33 times. It means praise belongs to Allah.',
     src: 'p.17',
-    arabic: 'الحمد لله',
+    phraseId: 'hamd',
     phrase: true,
+    note: 'Your ruling of 2026-12-08: “Write with a hyphen and make it a general rule for ال التعريف.”',
   },
 
   // ── Day 2 ────────────────────────────────────────────────────────────
@@ -133,14 +214,21 @@ export const GLOSSARY: GlossaryEntry[] = [
     quote: 'a surah (chapter) of the Quran',
     src: 'p.19',
   },
-  { id: 'fatihah', term: 'Fatihah', forms: ['Al-Fatihah', 'Al Fatihah', 'Fatihah', 'Fatiha'] },
+  {
+    id: 'fatihah',
+    term: 'Fatihah',
+    forms: ['Al-Fatihah', 'Fatihah', 'Fatiha'],
+    meaning: 'The Opening: the first surah of the Quran',
+    approved: APPROVED,
+  },
   {
     id: 'ayah',
     term: 'ayah',
     forms: ['ayah', 'ayat'],
-    note: 'His note on p.13 asks for this to be explained (“Explain meaning of “ayah”. Explain that ayat is the plural of ayah.”).',
+    meaning: 'a verse of the Quran; the plural is ayat',
+    approved: APPROVED,
   },
-  { id: 'zikr', term: 'zikr', forms: ['zikr'] },
+  { id: 'zikr', term: 'zikr', forms: ['zikr'], meaning: 'remembering Allah with words of praise', approved: APPROVED },
   {
     id: 'sunnah',
     term: 'Sunnah',
@@ -154,13 +242,32 @@ export const GLOSSARY: GlossaryEntry[] = [
     id: 'astaghfirullah',
     term: 'Astaghfirullah',
     forms: ['Astaghfirullah'],
-    arabic: 'أستغفر الله',
+    meaning: 'I ask Allah for forgiveness',
+    approved: APPROVED,
+    phraseId: 'istighfar',
     phrase: true,
+  },
+  {
+    id: 'basmalah',
+    term: 'Bismillah-ir-Rahman-ir-Raheem',
+    forms: ['Bismillah-ir-Rahman-ir-Raheem'],
+    meaning: 'In the name of Allah, the All-Merciful, the Bestower of mercy',
+    approved: APPROVED,
+    phraseId: 'fatihah-1',
+    phrase: true,
+    added: true,
+    note: 'Your plan had these words on Day 11, before wudu. By your ruling of 2026-12-08 the short form is said there, so this entry now stands for ayah 1 of Al-Fatihah (Day 2). Its meaning follows your rule for الرحمن الرحيم.',
   },
 
   // ── Day 3 ────────────────────────────────────────────────────────────
-  { id: 'imam', term: 'imam', forms: ['imam'] },
-  { id: 'tahara', term: 'tahara', forms: ['tahara'] },
+  { id: 'imam', term: 'imam', forms: ['imam'], meaning: 'the one who leads the prayer', approved: APPROVED },
+  {
+    id: 'tahara',
+    term: 'tahara',
+    forms: ['tahara'],
+    meaning: 'the state of being purified for the prayer',
+    approved: APPROVED,
+  },
   {
     id: 'dunya',
     term: 'dunya',
@@ -173,10 +280,14 @@ export const GLOSSARY: GlossaryEntry[] = [
     id: 'sirat',
     term: 'Sirat',
     forms: ['Sirat'],
-    meaning: 'the bridge which crosses to Heaven on the day of Judgment',
+    meaning:
+      'the bridge which crosses to Heaven on the day of Judgment. The word Sirat in the Arabic language means path.',
+    approved: APPROVED,
+    his: true,
     quote:
       'Allah makes your feet steady on the [Sirat], the bridge which crosses to Heaven on the day of Judgment.',
     src: 'p.14',
+    note: 'Your edit of 2026-12-08: “Keep what’s there but add: The word Sirat in the Arabic language means path.”',
   },
 
   // ── Day 4 ────────────────────────────────────────────────────────────
@@ -208,9 +319,10 @@ export const GLOSSARY: GlossaryEntry[] = [
     id: 'ummah',
     term: 'Ummah',
     forms: ['Ummah'],
-    meaning: 'the Muslim nation',
+    meaning: 'nation',
     quote: 'the Muslim nation (Ummah in Arabic)',
     src: 'p.15',
+    note: 'Your edit of 2026-12-08: “Only say: nation. Not Muslim Nation.”',
   },
   {
     id: 'ikhlas',
@@ -222,8 +334,15 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
 
   // ── Day 5 ────────────────────────────────────────────────────────────
-  { id: 'ameen', term: 'Ameen', forms: ['Ameen'] },
-  { id: 'murattal', term: 'Murattal', forms: ['Murattal'] },
+  { id: 'ameen', term: 'Ameen', forms: ['Ameen'], meaning: 'O Allah, answer', approved: APPROVED },
+  {
+    id: 'murattal',
+    term: 'Murattal',
+    forms: ['Murattal'],
+    meaning: 'a recitation of the Quran',
+    approved: APPROVED,
+    note: 'Your edit of 2026-12-08: “Drop the calm measured pace.”',
+  },
 
   // ── Day 6 ────────────────────────────────────────────────────────────
   {
@@ -244,20 +363,27 @@ export const GLOSSARY: GlossaryEntry[] = [
     meaning: 'In the name of Allah',
     quote: 'Saying bismillah بسم الله before you eat is another Sunnah. It means “In the name of Allah”.',
     src: 'p.17',
-    arabic: 'بسم الله',
+    phraseId: 'bismillah',
     phrase: true,
   },
-  { id: 'in-shaa-allah', term: 'in shaa Allah', forms: ['in shaa Allah'] },
+  { id: 'in-shaa-allah', term: 'in shaa Allah', forms: ['in shaa Allah'], meaning: 'if Allah wills', approved: APPROVED },
 
   // ── Day 9 ────────────────────────────────────────────────────────────
-  { id: 'azkar', term: 'azkar', forms: ['azkar'] },
+  {
+    id: 'azkar',
+    term: 'azkar',
+    forms: ['azkar'],
+    meaning: 'the plural of zikr: words of remembrance',
+    approved: APPROVED,
+  },
   {
     id: 'yawm-ul-qiyama',
-    term: 'Yawm-ul Qiyama',
-    forms: ['Yawm-ul Qiyama'],
+    term: 'Yawm-ul-Qiyama',
+    forms: ['Yawm-ul-Qiyama'],
     meaning: 'the day of judgment',
-    quote: 'on the day of judgment (Yawm-ul Qiyama)',
+    quote: 'on the day of judgment (Yawm-ul-Qiyama)',
     src: 'p.18',
+    note: 'The article is written with a hyphen, by your general rule of 2026-12-08. Your plan had “Yawm-ul Qiyama”.',
   },
 
   // ── Day 10 ───────────────────────────────────────────────────────────
@@ -277,36 +403,41 @@ export const GLOSSARY: GlossaryEntry[] = [
     meaning: 'may Allah have mercy on you',
     quote: 'you say yarhamukum-ullah. This means may Allah have mercy on you.',
     src: 'p.19',
+    phraseId: 'yarhamukum',
     phrase: true,
     added: true,
   },
   {
     id: 'yahdeekum-ullah',
-    term: 'yahdeekum-ullah wa yuslih-u balakom',
-    forms: ['yahdeekum-ullah wa yuslih-u balakom'],
+    term: 'yahdeekum-ullah wa yuslih-u balakum',
+    forms: ['yahdeekum-ullah wa yuslih-u balakum'],
     meaning: 'may Allah guide you and fix your affairs',
     quote:
-      'They then should respond yahdeekum-ullah wa yuslih-u balakom. This means may Allah guide you and fix your affairs.',
+      'They then should respond yahdeekum-ullah wa yuslih-u balakum. This means may Allah guide you and fix your affairs.',
     src: 'p.19',
+    phraseId: 'yahdeekum',
     phrase: true,
     added: true,
+    note: 'Your ruling of 2026-12-08: “You can change balakom to balakum.”',
   },
 
   // ── Day 11 ───────────────────────────────────────────────────────────
-  { id: 'tawbah', term: 'tawbah', forms: ['tawbah'] },
   {
-    id: 'basmalah',
-    term: 'bismillah-ir-Rahman-ir-Raheem',
-    forms: ['bismillah-ir-Rahman-ir-Raheem'],
-    phrase: true,
-    added: true,
+    id: 'tawbah',
+    term: 'tawbah',
+    forms: ['tawbah'],
+    meaning: 'repentance: turning back to Allah after a sin',
+    approved: APPROVED,
   },
   {
     id: 'shahada-words',
-    term: 'Ash-hadu alla ilaha illa-Allah, w ashadu anna Muhammad-ar-rasool-ullah',
-    forms: ['Ash-hadu alla ilaha illa-Allah, w ashadu anna Muhammad-ar-rasool-ullah'],
+    term: 'Ash-hadu alla ilaha illa-Allah, wa anna Muhammadan abd-ullah-i wa rasooluh',
+    forms: ['Ash-hadu alla ilaha illa-Allah, wa anna Muhammadan abd-ullah-i wa rasooluh'],
+    meaning: 'I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger',
+    approved: APPROVED,
+    phraseId: 'shahada-wudu',
     phrase: true,
     added: true,
-    note: 'Decided on 2026-12-07: the words after wudu become the wording of Sahih Muslim. Until he picks one of its two wordings, his original words stay.',
+    note: 'The words after wudu, in the wording you chose on 2026-12-08 (the shorter one of Sahih Muslim 234). Your plan had “Ash-hadu alla ilaha illa-Allah, w ashadu anna Muhammad-ar-rasool-ullah”.',
   },
 ];
