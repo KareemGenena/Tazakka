@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPray — wireframes (Session 1)</title>
+<style>
+  :root {
+    --paper: #f6f2ea; --card: #ffffff; --ink: #23262d; --muted: #7c7f87; --line: #d8d2c6;
+    --accent: #f29a1e; --accent-ink: #9a5a05; --accent-soft: #fdebcf; --green: #1c7a4c; --soft: #b9bcc2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+  .top { max-width: 1240px; margin: 0 auto; padding: 28px 20px 8px; }
+  .top h1 { font-size: 22px; margin: 0 0 6px; }
+  .top p { margin: 0; color: var(--muted); max-width: 70ch; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 16px 20px 40px; display: grid; gap: 28px 22px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  figure { margin: 0; }
+  figcaption { margin: 12px 4px 0; font-size: 13.5px; color: var(--muted); }
+  figcaption b { color: var(--ink); display: block; font-size: 15px; margin-bottom: 2px; }
+  .phone { background: var(--card); border: 1.5px solid var(--ink); border-radius: 26px; padding: 12px 12px 0; max-width: 300px; margin: 0 auto; display: flex; flex-direction: column; min-height: 590px; overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 10px; border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 650; }
+  .logo { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); }
+  .gloss { border: 1.5px solid var(--ink); border-radius: 9px; padding: 1px 8px; font-weight: 650; font-size: 13px; white-space: nowrap; }
+  .ar { font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Segoe UI", serif; }
+  .body { flex: 1; padding: 12px 2px; display: flex; flex-direction: column; gap: 11px; }
+  .small { font-size: 12.5px; color: var(--muted); }
+  .door { background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px; padding: 12px; }
+  .door .k { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); font-weight: 650; }
+  .door .t { font-size: 17px; font-weight: 650; margin: 2px 0; }
+  .btn { display: inline-block; border-radius: 10px; padding: 8px 14px; font-weight: 650; font-size: 14px; border: 1.5px solid var(--ink); background: var(--card); text-align: center; }
+  .btn.go { background: var(--ink); color: #fff; }
+  .box { border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .box h3 { margin: 0 0 7px; font-size: 13px; font-weight: 650; }
+  .strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .slot { aspect-ratio: 1; border-radius: 7px; border: 1.5px dashed var(--soft); display: grid; place-items: center; font-size: 10px; color: var(--muted); }
+  .slot.on { border: 1.5px solid var(--accent); background: var(--accent); color: #fff; }
+  .slot.part { border: 1.5px solid var(--accent); background: linear-gradient(90deg, var(--accent) 57%, transparent 57%); color: var(--ink); }
+  .slot.now { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 7px; font-size: 11.5px; color: var(--muted); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .dot.on { background: var(--accent); } .dot.off { border: 1.5px dashed var(--soft); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .path div { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13.5px; }
+  .mark { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--soft); display: grid; place-items: center; font-size: 11px; flex: none; }
+  .mark.done { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .mark.cur { border-color: var(--accent); background: var(--accent); }
+  .nav { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin: 0 -12px; padding: 9px 6px 11px; font-size: 11.5px; text-align: center; color: var(--muted); }
+  .nav b { color: var(--ink); }
+  .stepper { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; flex: 1; margin: 0 8px; }
+  .stepper i { height: 5px; border-radius: 3px; background: var(--line); }
+  .stepper i.f { background: var(--accent); }
+  .pic { border: 1.5px dashed var(--soft); border-radius: 12px; height: 104px; display: grid; place-items: center; color: var(--muted); font-size: 12.5px; text-align: center; padding: 6px; }
+  .phrase { text-align: center; }
+  .phrase .a { font-size: 27px; line-height: 1.7; }
+  .phrase .tr { font-style: italic; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; font-weight: 650; font-size: 13.5px; text-align: center; }
+  .tabs span { padding: 6px; } .tabs .sel { background: var(--ink); color: #fff; }
+  .play { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: inline-grid; place-items: center; font-size: 13px; }
+  .term { color: var(--green); font-weight: 650; border-bottom: 1.5px dotted var(--green); }
+  .pop { border: 1.5px solid var(--green); border-radius: 10px; padding: 7px 9px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .foot { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin: 0 -12px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+  .grey { color: var(--soft); }
+  .dots { display: flex; gap: 6px; justify-content: center; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); } .dots i.f { background: var(--accent); }
+  .turn { border: 1.5px dashed var(--accent); border-radius: 10px; padding: 7px; text-align: center; font-size: 13px; color: var(--accent-ink); }
+  .ladder { font-size: 12.5px; color: var(--muted); } .ladder b { color: var(--ink); }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip { border: 1.5px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 12px; }
+  .chip.sel { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .tag { display: inline-block; font-size: 11px; border: 1.5px dashed var(--soft); border-radius: 6px; padding: 0 6px; color: var(--muted); }
+  .tag.ok { border: 1.5px solid var(--accent); color: var(--accent-ink); }
+  .meter { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; } .meter i { display: block; height: 100%; width: 67%; background: var(--accent); }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>iPray — the four main screens</h1>
+  <p>Wireframes from planning Session 1, with the labels updated after Kareem's answers of 2026-12-07. They show structure and flow only — not colors, fonts or final design. Orange marks what is learned; a dashed outline marks a placeholder still to be filled.</p>
+</div>
+
+<div class="wrap">
+
+  <figure>
+    <div class="phone">
+      <div class="bar"><div class="brand"><span class="logo"></span>iPray · <span class="ar">أصلي</span></div><span class="gloss">a <span class="ar">ض</span></span></div>
+      <div class="body">
+        <div class="small">Day 3 · 2 of 9 steps done</div>
+        <div class="door">
+          <div class="k">Continue</div>
+          <div class="t">Day 3 — Salah</div>
+          <div class="small">Rising from ruku · step 2 of 6</div>
+          <div style="margin-top:9px"><span class="btn go">Continue →</span></div>
+        </div>
+        <div class="box">
+          <h3>Your Salah</h3>
+          <div class="strip">
+            <span class="slot on">1</span><span class="slot part">2</span><span class="slot on">3</span><span class="slot now">4</span><span class="slot">5</span><span class="slot">6</span><span class="slot">7</span><span class="slot on">8</span>
+          </div>
+          <div class="legend"><span><i class="dot on"></i>real words</span><span><i class="dot off"></i>placeholder, for now</span></div>
+        </div>
+        <div class="box row"><div><b>Asr</b> <span class="small">next prayer</span></div><div>3:12 pm</div></div>
+        <div class="box path">
+          <div><span class="mark done">✓</span>Day 1 · Your first prayer</div>
+          <div><span class="mark done">✓</span>Day 2 · The opening of Al-Fatihah</div>
+          <div><span class="mark cur"></span><b>Day 3 · Rising and sujood</b></div>
+          <div><span class="mark"></span><span class="small">Day 4 · preview</span></div>
+        </div>
+      </div>
+      <div class="nav"><b>Today</b><span>Path</span><span>Pray</span><span>Library</span></div>
+    </div>
+    <figcaption><b>1 · Today</b>Opens every time. The big card is the door to the exact step to resume. The strip shows the prayer filling with its real words.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone">
+      <div class="bar"><span>‹ Day 3</span><div class="stepper"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div><span class="gloss">a <span class="ar">ض</span></span></div>
+      <div class="body">
+        <div class="small">Salah · 2 of 6</div>
+        <div class="pic">Picture: standing up from ruku</div>
+        <div class="phrase">
+          <div class="a ar" dir="rtl" lang="ar">سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ</div>
+          <div class="tr">Sami'a Allahu liman hamidah</div>
+          <div class="small">Allah hears the one who praises Him</div>
+        </div>
+        <div class="row"><div class="tabs" style="flex:1"><span class="sel">Whole</span><span>Learn</span></div><span class="play">▶</span></div>
+        <div class="box">
+          <h3>Fills this part of your Salah</h3>
+          <div class="strip"><span class="slot on">1</span><span class="slot part">2</span><span class="slot on">3</span><span class="slot on now">4</span><span class="slot">5</span><span class="slot">6</span><span class="slot">7</span><span class="slot on">8</span></div>
+          <div class="small" style="margin-top:6px">Replaces the placeholder "Al-hamdulillah"</div>
+        </div>
+        <div class="small" style="color:var(--ink)">Behind an <span class="term">imam</span>, he says this…</div>
+        <div class="pop"><span><b>imam</b> — the one who leads the prayer</span><span class="play" style="width:26px;height:26px;font-size:10px">▶</span></div>
+      </div>
+      <div class="foot"><span class="btn">Back</span><span class="btn go">Next</span></div>
+    </div>
+    <figcaption><b>2 · A day, one step at a time</b>Picture, Arabic, transliteration, meaning, play. Every Next is saved. Green words open their meaning and your recording.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone">
+      <div class="bar"><span>‹ Day 2</span><div class="stepper"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div><span class="gloss">a <span class="ar">ض</span></span></div>
+      <div class="body">
+        <div class="row"><div class="tabs" style="flex:1"><span>Whole</span><span class="sel">Learn</span></div></div>
+        <div class="phrase" style="margin-top:6px">
+          <div class="a ar" dir="rtl" lang="ar">سُبْحَانَ رَبِّيَ <span class="grey">الْعَظِيمِ</span></div>
+          <div class="tr">Subhana rabbiya<span class="grey">l-'azim</span></div>
+        </div>
+        <div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+        <div class="small" style="text-align:center">Part 2 of 4</div>
+        <div class="row" style="justify-content:center"><span class="btn">Hear it</span><span class="btn">Repeat ×3</span></div>
+        <div class="turn">Your turn — say it aloud</div>
+        <div class="box ladder">
+          <h3>The ladder</h3>
+          1 · Subhana<br><b>2 · Subhana rabbiya</b><br>3 · al-'azim<br>4 · Subhana rabbiyal-'azim
+        </div>
+      </div>
+      <div class="foot"><span class="btn">Back</span><span class="btn go">Next part</span></div>
+    </div>
+    <figcaption><b>3 · The Learn tab</b>The phrase stays whole; only the part being drilled is in ink. All parts are cut from one slow recording.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone">
+      <div class="bar"><div class="brand">Pray</div><span class="gloss">a <span class="ar">ض</span></span></div>
+      <div class="body">
+        <div class="chips"><span class="chip">Fajr 2</span><span class="chip">Dhuhr 4</span><span class="chip sel">Asr 4 · now</span><span class="chip">Maghrib 3</span><span class="chip">Isha 4</span></div>
+        <div class="small">Rakaa 1 of 4</div>
+        <div class="strip"><span class="slot on">1</span><span class="slot part">2</span><span class="slot on now">3</span><span class="slot on">4</span><span class="slot on">5</span><span class="slot">6</span><span class="slot on">5</span><span class="slot grey">…</span></div>
+        <div class="pic">Picture: ruku</div>
+        <div class="phrase">
+          <div class="small">Say</div>
+          <div class="a ar" dir="rtl" lang="ar">سُبْحَانَ رَبِّيَ الْعَظِيمِ</div>
+          <div class="tr">Subhana rabbiyal-'azim</div>
+          <span class="tag ok">learned on Day 2</span>
+        </div>
+        <div class="box">
+          <div class="small">Coming up · sitting between the two sujood</div>
+          <div>Al-hamdulillah <span class="tag">for now</span></div>
+        </div>
+        <div><div class="small" style="margin-bottom:4px">Your Salah: 6 of 9 parts in their real words</div><div class="meter"><i></i></div></div>
+      </div>
+      <div class="foot"><span class="btn">Back</span><span class="btn go">Next</span></div>
+    </div>
+    <figcaption><b>4 · Pray</b>Pick the prayer; the app lays out its rakaat. Each station shows what to say today — the real words where learned, the placeholder where not.</figcaption>
+  </figure>
+
+</div>
+</body>
+</html>

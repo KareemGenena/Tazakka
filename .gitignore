@@ -1,0 +1,24 @@
+# Build output and dependencies
+node_modules/
+dist/
+dev-dist/
+*.local
+*.log
+
+# Firebase (when the project exists)
+.firebase/
+
+# Word's lock and crash-recovery files, left beside a .docx
+~$*
+~WRL*.tmp
+
+# Local Claude Code settings (launch.json is kept: it is how a session runs the app)
+.claude/settings.local.json
+.claude/worktrees/
+
+# Editors and the OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db

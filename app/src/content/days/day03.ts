@@ -1,0 +1,99 @@
+import type { Day } from '../types.ts';
+import { ayahGap, closingGap, foundationsGap, hadithGap, newWordsStep, prayStep, recapStep, sourcesGap } from './common.ts';
+
+/** Day 3 (p.14). */
+export const day03: Day = {
+  day: 3,
+  steps: [
+    recapStep(),
+    ayahGap(),
+    foundationsGap(),
+    {
+      id: 'fatihah-3-4',
+      tag: 'salah',
+      blocks: [
+        {
+          id: 'fatihah-3-4-hint',
+          type: 'text',
+          status: 'hint',
+          src: 'p.14',
+          text: 'Ar-rahman-i-raheem. Malik-i yawm-i-deen. These 2 ayat. Play sound recording. Give meaning.',
+        },
+        { id: 'fatihah-3-4', type: 'phrase', status: 'kg', phrases: ['fatihah-3', 'fatihah-4'], fills: 'fatihah' },
+      ],
+    },
+    {
+      id: 'rising',
+      tag: 'salah',
+      blocks: [
+        {
+          id: 'rising-hint',
+          type: 'text',
+          status: 'hint',
+          src: 'p.14',
+          text: 'Sami-a Allah-u liman hamidah. Rabana wa laka-l hamd. Getting up from rukoo. Explain that if you are praying behind an imam, He will say the first, you say the second. Play sound recording. Give meaning.',
+        },
+        { id: 'rising', type: 'phrase', status: 'kg', phrases: ['rising-1', 'rising-2'], fills: 'rising' },
+      ],
+    },
+    {
+      id: 'sujood',
+      tag: 'salah',
+      blocks: [
+        {
+          id: 'sujood-hint',
+          type: 'text',
+          status: 'hint',
+          src: 'p.14',
+          text: 'Subhan-rabi-al-aala. For sujood. Sound and meaning.',
+        },
+        { id: 'sujood', type: 'phrase', status: 'kg', phrases: ['sujood'], fills: 'sujood' },
+      ],
+    },
+    {
+      id: 'sujood-tip',
+      tag: 'salah',
+      blocks: [
+        {
+          id: 'sujood-tip-hint',
+          type: 'text',
+          status: 'hint',
+          src: 'p.14',
+          text: 'Give the tip. Sujood is the closest you will get to Allah. Stay a while. Praise Allah. Ask for your needs. Show the corresponding Hadith. أقرب ما يكون العبد من ربه وهو ساجد. Give its source.',
+          note: 'Kept as a note of yours: the four short sentences in the middle read like finished text, but the line as a whole is an instruction. Your ruling, please. The source it asks for was found in Session 1 (06-source-checks §C).',
+        },
+      ],
+    },
+    {
+      id: 'ghusl',
+      tag: 'salah',
+      blocks: [
+        {
+          id: 'ghusl-text',
+          type: 'text',
+          status: 'kg',
+          src: 'p.14',
+          text: 'Restoring your state of [tahara] sometimes requires [ghusl]. After intercourse or ejaculation, wudu is not enough. When a woman’s menstrual cycle or her post-partum bleeding stops, she needs to perform ghusl to restore her tahara. A shower with the intention of restoring tahara followed by wudu is sufficient. However, the more complete way involves 6 steps. One, washing both hands. Two, washing the private parts. Three, making wudu. Four, washing the head and hair. Five, washing the right side of the body. Six, washing the left side of the body. A woman who has braided her hair does not need to undo the braids for ghusl after intercourse, but does need to undo the braids and wash her hair for ghusl after the menstrual or postpartum bleeding stops.',
+        },
+      ],
+    },
+    prayStep(),
+    hadithGap(),
+    newWordsStep(),
+    {
+      id: 'assignment',
+      tag: 'assignment',
+      blocks: [
+        {
+          id: 'assignment-charity',
+          type: 'text',
+          status: 'kg',
+          src: 'p.14',
+          text: 'Pay charity to a person in need. If you have no money to give, physically assist someone who needs help. If you can’t do that, withhold your evil from other people. {{(find a better translation to كف أذاك عن الناس).}} On the day of judgment, a person will stand in the shade of his charity. In this dunya (worldly life), when you spend in charity, Allah spends on you. If you physically assist a person until their task is complete, Allah makes your feet steady on the [Sirat], the bridge which crosses to Heaven on the day of Judgment.',
+        },
+        sourcesGap(),
+      ],
+    },
+  ],
+  complete: [closingGap()],
+};
