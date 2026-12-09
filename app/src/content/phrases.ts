@@ -50,11 +50,11 @@ export const PHRASES: Phrase[] = [
   },
   {
     id: 'tasleem',
-    translit: 'Assalamu alikom wa rahmatullah',
+    translit: 'As-salamu alikom wa rahmatullah',
     meaning: 'Peace be upon you, and the mercy of Allah.',
-    plan: { translit: 'Assalamu alikom wa rahmatullah' },
+    plan: { translit: 'As-salamu alikom wa rahmatullah' },
     src: 'p.12',
-    note: 'Your rulings of 2026-12-08: “wa” for “and” (your plan had “w”); “alikom” stays, as “the odd one out”.',
+    note: 'Your rulings of 2026-12-08: “wa” for “and” (your plan had “w”); the article with a hyphen, “As-salamu” (your plan had “Assalamu”; “Revert to As-salamu alikom per the rule”); “alikom” stays, as “the odd one out”.',
   },
 
   // ── Day 2 ────────────────────────────────────────────────────────────
@@ -193,14 +193,14 @@ export const PHRASES: Phrase[] = [
   // ── Day 6 ────────────────────────────────────────────────────────────
   {
     id: 'tashahhud-1-2',
-    translit: 'Assalamu alayka ayyuha-n-nabiyy-u wa rahmatullah-i wa barakatuh',
+    translit: 'As-salamu alayka ayyuha-n-nabiyy-u wa rahmatullah-i wa barakatuh',
     meaning: 'Peace be upon you, O Prophet, and the mercy of Allah and His blessings.',
     plan: { arabic: 'السلام عليك أيها النبي ورحمة الله وبركاته' },
     src: 'p.16',
   },
   {
     id: 'tashahhud-1-3',
-    translit: 'Assalamu alayna wa ala ibad-illah-i-s-saliheen',
+    translit: 'As-salamu alayna wa ala ibad-illah-i-s-saliheen',
     meaning: 'Peace be upon us, and upon the righteous servants of Allah.',
     plan: { arabic: 'السلام علينا وعلى عباد الله الصالحين' },
     src: 'p.16',

@@ -130,8 +130,8 @@ export function SettingsPage() {
         {settings.stillToCome && (
           <AuthorNote>
             The name and the motto are your decision of 2026-12-08: Tazakka, and Al-Aala 87:14–17 with the translation, which you approved that day. The
-            ayat are the Tanzil text. The motto stays until tapped the first time the app is opened, and about two seconds after that: both for you to
-            confirm.
+            ayat are the Tanzil text. The motto stays until tapped the first time the app is opened, and about two seconds after that (“Fine for the motto
+            for now. I can change later.”).
           </AuthorNote>
         )}
         <p className="muted credits">

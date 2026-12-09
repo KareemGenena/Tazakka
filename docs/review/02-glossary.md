@@ -80,9 +80,9 @@ It has 55 words. 23 have a meaning in your own words; 32 have a meaning drafted 
 
 And three headwords follow the spellings you settled:
 
-- “Takbeerat-ul Ihram” and “Takbirat-ul Ihram” are now one headword, “Takbeerat-ul-Ihram”: “Takbeerat-”, and your general rule for the article.
+- “Takbeerat-ul Ihram” and “Takbirat-ul Ihram” are now one headword, “Takbeerat-ul-Ihram”: “Takbeerat-”, and your general rule for the article. You then said: “Keep the two terms.”
 - “Al hamdulellah” is now “Al-hamdulellah”, as on your p.19: “Write with a hyphen and make it a general rule for ال التعريف.”
-- “Yawm-ul Qiyama” is now “Yawm-ul-Qiyama”, by the same rule.
+- “Yawm-ul Qiyama” is now “Yawm-ul-Qiyama”, by the same rule. You then said: “Keep the two terms.”
 - “Al Fatihah” is no longer a second spelling of “Al-Fatihah”.
 - “yahdeekum-ullah wa yuslih-u balakom” is now “…balakum”.
 

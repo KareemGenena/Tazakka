@@ -41,7 +41,7 @@ npm run dev        # http://localhost:5183
 5. **Other Arabic** (azkar, hadith) is never typed either. `npm run azkar` cuts each phrase out of its hadith as printed at sunnah.com, into `src/content/azkar.json`; the app shows it in Noto Naskh Arabic, by the id of the line. What he typed in his plan, without marks, stays in his own sentences and notes.
 6. **Every line of the table shows three things**: the Arabic, the transliteration, the translation (his rule of 2026-12-08). The check fails if a line lacks one.
 7. **الرحمن الرحيم is "the All-Merciful, the Bestower of mercy"**, everywhere in the app (his rule of 2026-12-08).
-8. **The definite article is written with a hyphen**, to the word before it and to its own word: "Al-hamdulellah", "laka-l-hamd", "Takbeerat-ul-Ihram", "Al-Fatihah" (his general rule of 2026-12-08 for ال التعريف). The one word left as it was is "Assalamu", which he has been asked about.
+8. **The definite article is written with a hyphen**, to the word before it and to its own word: "Al-hamdulellah", "laka-l-hamd", "Takbeerat-ul-Ihram", "Al-Fatihah", "As-salamu alikom" (his general rule of 2026-12-08 for ال التعريف).
 9. **The translation of an ayah is drafted for him and reviewed by him** before the app shows it: he chose that over a published translation (2026-12-08).
 10. **Glossary meanings** are lifted from his own sentences, or were drafted for him and approved by him.
 
@@ -70,14 +70,14 @@ Do not add a rewrite of every path to `index.html`: the routes are hash routes a
 ## Firebase
 
 - **Project**: `muslimbynature` ("Muslim By Nature"), created on 2026-12-08 as the home of this app and of later apps of the family. It is on the free plan and holds nothing but Hosting so far.
-- **Sites** (three, all made on 2026-12-08):
+- **Sites** (two):
   - `tazakka` → **`tazakka.web.app`: the app's home.** The deploy target `app` is bound to it in `.firebaserc`. First deployed on 2026-12-08, at his word.
-  - `ipray1447` → `ipray1447.web.app`: holds an older copy of the app, deployed on 2026-12-08 before he said that address "must have been a slip". Nothing deploys to it any more. Whether it is deleted is his decision.
   - `muslimbynature` → `muslimbynature.web.app`: the project's default site, made with the project; it cannot be changed or deleted, and holds nothing.
+  - A third site, `ipray1447`, was made on 2026-12-08 by a slip of his and deleted the same day on his word. That name is gone for good.
 - **In the console** a site is not listed among the project's apps. It is under Hosting: <https://console.firebase.google.com/project/muslimbynature/hosting/sites>.
 - **Deploy** (only on Kareem's go-ahead): `firebase deploy --only hosting:app`. It builds first (`predeploy` in `firebase.json`), so a stale `dist/` can never be deployed.
 - **The custom address** is to be `tazakka.muslimbynature.org` ("Yes, tazakka.muslimbynature.org"). It is connected by him, as `iqra.muslimbynature.org` was: "Add custom domain" on the site `tazakka` in the console, then the record the console shows (for IQRA, a CNAME) at Namecheap. Learners are given that address only: an installed app and its saved progress belong to one address.
-- A site that is deleted gives up its name for good: nobody can use it again. That is why `ipray1447` is deleted only on his word.
+- A site that is deleted gives up its name for good: nobody can use it again. Never delete one without his word.
 - The name `ipray` is reserved by somebody else's project.
 
 ## Fonts

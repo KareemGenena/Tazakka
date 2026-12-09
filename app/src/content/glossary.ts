@@ -126,7 +126,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     forms: ['Takbeerat-ul-Ihram'],
     meaning: 'the first Allahu akbar, which begins the prayer',
     approved: APPROVED,
-    note: 'Your rulings of 2026-12-08: “Takbeerat-”, and the article written with a hyphen. Your plan had “Takbeerat-ul Ihram” (p.9) and “Takbirat-ul Ihram” (p.12).',
+    note: 'Your rulings of 2026-12-08: “Takbeerat-”, and the article written with a hyphen (“Keep the two terms”). Your plan had “Takbeerat-ul Ihram” (p.9) and “Takbirat-ul Ihram” (p.12).',
   },
   { id: 'rukoo', term: 'Rukoo', forms: ['Rukoo', 'rukoo'], meaning: 'bowing in the prayer', approved: APPROVED },
   {
@@ -383,7 +383,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     meaning: 'the day of judgment',
     quote: 'on the day of judgment (Yawm-ul-Qiyama)',
     src: 'p.18',
-    note: 'The article is written with a hyphen, by your general rule of 2026-12-08. Your plan had “Yawm-ul Qiyama”.',
+    note: 'The article is written with a hyphen, by your general rule of 2026-12-08 (“Keep the two terms”). Your plan had “Yawm-ul Qiyama”.',
   },
 
   // ── Day 10 ───────────────────────────────────────────────────────────

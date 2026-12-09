@@ -55,8 +55,8 @@ export function Motto({ className = '' }: { className?: string }) {
  * The motto screen, when the app is opened ("appears when you click to open
  * the app, takes a second before the app itself opens"). Four ayat cannot be
  * read in a second, so: the first time, it stays until it is tapped; after
- * that it stays a moment (`SPLASH_MS`) and a tap ends it sooner. Both
- * timings are for him to confirm.
+ * that it stays a moment (`SPLASH_MS`) and a tap ends it sooner. He said
+ * on 2026-12-08: "Fine for the motto for now. I can change later."
  */
 export function Splash({ onDone, wait = false }: { onDone: () => void; wait?: boolean }) {
   useEffect(() => {

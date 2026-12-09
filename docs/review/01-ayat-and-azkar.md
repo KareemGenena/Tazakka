@@ -16,7 +16,7 @@ What your review changed is listed after the table. What still waits for you is 
 |---|---|---|---|---|---|
 | 1 | Takbeerat-ul-Ihram, and each move in the prayer. From Day 8, 33 times after Salah. | اللَّهُ أَكْبَرُ | **Allahu akbar** | **Allah is the greatest** | [Sunan Ibn Majah 803](https://sunnah.com/ibnmajah:803) |
 | 2 | The placeholder. From Day 7, 33 times after Salah. | الْحَمْدُ لِلَّهِ | **Al-hamdulellah** | **praise belongs to Allah** | [Sahih al-Bukhari 6224](https://sunnah.com/bukhari:6224) |
-| 3 | The Tasleem, to the right and to the left. | السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ | **Assalamu alikom wa rahmatullah** | *Peace be upon you, and the mercy of Allah.* | [Sunan Abi Dawud 996](https://sunnah.com/abudawud:996) |
+| 3 | The Tasleem, to the right and to the left. | السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ | **As-salamu alikom wa rahmatullah** | *Peace be upon you, and the mercy of Allah.* | [Sunan Abi Dawud 996](https://sunnah.com/abudawud:996) |
 
 ## Day 2
 
@@ -61,8 +61,8 @@ What your review changed is listed after the table. What still waits for you is 
 
 | No. | Where it is said | Arabic | Transliteration | Translation | The Arabic is from |
 |---|---|---|---|---|---|
-| 19 | The first part of tashahhud, second sentence. | السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ | *Assalamu alayka ayyuha-n-nabiyy-u wa rahmatullah-i wa barakatuh* | *Peace be upon you, O Prophet, and the mercy of Allah and His blessings.* | [Sahih al-Bukhari 831](https://sunnah.com/bukhari:831) |
-| 20 | The first part of tashahhud, third sentence. | السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ | *Assalamu alayna wa ala ibad-illah-i-s-saliheen* | *Peace be upon us, and upon the righteous servants of Allah.* | [Sahih al-Bukhari 831](https://sunnah.com/bukhari:831) |
+| 19 | The first part of tashahhud, second sentence. | السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ | *As-salamu alayka ayyuha-n-nabiyy-u wa rahmatullah-i wa barakatuh* | *Peace be upon you, O Prophet, and the mercy of Allah and His blessings.* | [Sahih al-Bukhari 831](https://sunnah.com/bukhari:831) |
+| 20 | The first part of tashahhud, third sentence. | السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ | *As-salamu alayna wa ala ibad-illah-i-s-saliheen* | *Peace be upon us, and upon the righteous servants of Allah.* | [Sahih al-Bukhari 831](https://sunnah.com/bukhari:831) |
 | 21 | The first part of tashahhud, fourth sentence. | أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ | *Ash-hadu alla ilaha illa-Allah, wa ash-hadu anna Muhammadan abduhu wa rasooluh* | *I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and His Messenger.* | [Sahih al-Bukhari 831](https://sunnah.com/bukhari:831) |
 
 **No. 21.** “Ok to use the spelling in the hadith. أن لا.” You had typed it as one word, “ألا”.
@@ -120,12 +120,12 @@ What your review changed is listed after the table. What still waits for you is 
 
 ## What your review changed in the table
 
-22 changes. Each row gives your words for it.
+23 changes. Each row gives your words for it.
 
 | No. | What | It was | It is now | Your words |
 |---|---|---|---|---|
 | 2 | Transliteration | Al hamdulellah | Al-hamdulellah | “I changed my mind about Al-hamdulellah. Write with a hyphen and make it a general rule for ال التعريف.” (You had first said “without a hyphen”.) |
-| 3 | Transliteration | Assalamu alikom w rahmatullah | Assalamu alikom wa rahmatullah | “And”: “wa.” Of alikom: “too popular to change… alikom will be the odd one out.” |
+| 3 | Transliteration | Assalamu alikom w rahmatullah | As-salamu alikom wa rahmatullah | “And”: “wa.” “Revert to As-salamu alikom per the rule”: the article with a hyphen. Of alikom: “too popular to change… alikom will be the odd one out.” |
 | 4 | Transliteration | Bismillah-i-rahman-i-raheem | Bismillah-ir-Rahman-ir-Raheem | The basmalah: “use the day 11 form.” |
 | 4 | Translation | In the name of Allah, the Most Gracious, the Most Merciful. | In the name of Allah, the All-Merciful, the Bestower of mercy. | “use the all merciful, the bestower of mercy for الرحمن الرحيم. The Bridges translation used this. Make it a universal rule in our app.” Written with the capital letters of the Bridges translation. |
 | 5 | Transliteration | Al hamdulellahi rab-il aalamin | Al-hamdulellahi rabb-il-aalamin | “doubled letters for shadda so change to rabbana, rabbi.” And the article with a hyphen, twice: your general rule for ال التعريف. |
@@ -136,7 +136,8 @@ What your review changed is listed after the table. What still waits for you is 
 | 11 | Transliteration | Rabana wa laka-l hamd | Rabbana wa laka-l-hamd | “doubled letters for shadda so change to rabbana, rabbi.” And the article with a hyphen: your general rule for ال التعريف. |
 | 12 | Transliteration | Subhan-rabi-al-aala | Subhan-a-rabbi-al-aala | “Subhan-a-rabi-al-aala. Matching the zikr of rukoo.” With the b doubled, as in rukoo. |
 | 13 | Transliteration | Iyyaka na’budu wa-iayaka nasta’een | Iyyaka na’budu wa-iyyaka nasta’een | “doubled letters for shadda”: it matches the “Iyyaka” that opens the ayah. You had not named this word; you then said: “Keep the two words.” |
-| 19 | Transliteration | Assalamu alayka ayyuha-n-nabiyy-u w rahmatullah-i w barakatuh | Assalamu alayka ayyuha-n-nabiyy-u wa rahmatullah-i wa barakatuh | “And”: “wa.” |
+| 19 | Transliteration | Assalamu alayka ayyuha-n-nabiyy-u w rahmatullah-i w barakatuh | As-salamu alayka ayyuha-n-nabiyy-u wa rahmatullah-i wa barakatuh | “And”: “wa.” “Revert to As-salamu alikom per the rule”: the article with a hyphen. |
+| 20 | Transliteration | Assalamu alayna wa ala ibad-illah-i-s-saliheen | As-salamu alayna wa ala ibad-illah-i-s-saliheen | “Revert to As-salamu alikom per the rule”: the article with a hyphen. |
 | 21 | Transliteration | Ash-hadu alla ilaha illa-Allah, w ash-hadu anna Muhammadan abduhu w rasooluh | Ash-hadu alla ilaha illa-Allah, wa ash-hadu anna Muhammadan abduhu wa rasooluh | “And”: “wa.” “I bear witness”: “Ash-hadu.” |
 | 26 | Transliteration | La ilaha illa-Allah, wahdahu la shareeka lah, lahu-l mulk-u wa lahu-l hamd, wa huwa ala kull-i shay-in qadeer | La ilaha illa-Allah, wahdahu la shareeka lah, lahu-l-mulk-u wa lahu-l-hamd, wa huwa ala kull-i shay-in qadeer | The article with a hyphen, twice: your general rule for ال التعريف. |
 | 28 | Translation | Say: He is Allah, the One. | Say: He is Allah, the Uniquely One. | “No. 28. Use this: Say: He is Allah, the Uniquely One.” |
@@ -149,14 +150,13 @@ What your review changed is listed after the table. What still waits for you is 
 
 Kept as it was, in your words:
 
-- “alikom” in “Assalamu alikom”: “too popular to change… For now, let’s say that alikom will be the odd one out.”
+- “alikom” in “As-salamu alikom”: “too popular to change… For now, let’s say that alikom will be the odd one out.”
 - “alayka” and “alayna” in the tashahhud: “agree with what you did.”
 - “lellah”, “illa-Allah” and “rahmatullah”: “stay as is.”
 - The long “a” (“aalamin”, “al-aala”, “Subhan”, “Malik”, “aal-i”, “daalleen”): “stay as is. Too popular to change… Even if we slip and the same word happens to appear once as Malik and another time as Maalik in the app, it’s not a big deal.”
 - The twelve words the script respelled: “Agree with the spellings the script changed.”
 - The source of the Arabic: “Ok to use sunnah.com as a source.”
 - The translations of the ayat: “Use the reviewed wording not Clear Quran. This app will only have a few Surahs of the Quran so it should be ok for me to review your translations.”
-- “Assalamu”, in one word. Your rule for the article would write “As-salamu”; you called “Assalamu alikom” too popular to change, so it is kept for now. It is one of the points that wait for you.
 
 ## The same changes in your lesson text
 
@@ -175,10 +175,10 @@ Your plan's own sentences carry some of these words. They were brought into line
 | p.14 | Rabana wa laka-l hamd | Rabbana wa laka-l-hamd | Day 3, standing after rukoo | “doubled letters for shadda so change to rabbana, rabbi”; and the hyphen after the article, by your general rule for ال التعريف |
 | p.14 | yawm-i-deen | yawm-id-deen | Day 3, Al-Fatihah ayah 4 | “doubled letters for shadda”. You had not named this word; you then said: “Keep the two words.” |
 | p.15 | wa-iayaka | wa-iyyaka | Day 4, Al-Fatihah ayah 5 | “doubled letters for shadda”: it matches the “Iyyaka” that opens the ayah. You had not named this word; you then said: “Keep the two words.” |
-| p.12 | Assalamu alikom w rahmatullah | Assalamu alikom wa rahmatullah | Day 1, the Tasleem | “And”: “wa” |
+| p.12 | Assalamu alikom w rahmatullah | As-salamu alikom wa rahmatullah | Day 1, the Tasleem | “And”: “wa”. And the article with a hyphen: “Revert to As-salamu alikom per the rule.” |
 | p.12 | Takbirat-ul Ihram | Takbeerat-ul-Ihram | Day 1, the words of the day | “Takbeerat-”; and the hyphen after the article, by your general rule for ال التعريف |
-| p.9 | Takbeerat-ul Ihram | Takbeerat-ul-Ihram | Day 1, the first station | Your general rule for ال التعريف: “Write with a hyphen.” You did not name this word. |
-| p.18 | Yawm-ul Qiyama | Yawm-ul-Qiyama | Day 9, Assignment | Your general rule for ال التعريف: “Write with a hyphen.” You did not name this word. |
+| p.9 | Takbeerat-ul Ihram | Takbeerat-ul-Ihram | Day 1, the first station | Your general rule for ال التعريف: “Write with a hyphen.” You had not named this word; you then said: “Keep the two terms.” |
+| p.18 | Yawm-ul Qiyama | Yawm-ul-Qiyama | Day 9, Assignment | Your general rule for ال التعريف: “Write with a hyphen.” You had not named this word; you then said: “Keep the two terms.” |
 | p.13 | Al Fatihah | Al-Fatihah | Day 2, your note on the first two ayat | Your general rule for ال التعريف: “Write with a hyphen.” |
 | p.19 | yuslih-u balakom | yuslih-u balakum | Day 10, Assignment | “You can change balakom to balakum.” |
 

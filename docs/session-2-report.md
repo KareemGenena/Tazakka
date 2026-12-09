@@ -357,3 +357,31 @@ Source: [Firebase, understand Firebase projects](https://firebase.google.com/doc
 | 9. "Keep the two words yawm--- and wa-iyyaka." | Kept: yawm-id-deen, wa-iyyaka. |
 | 10. "Sitting rabb-i--- can stay once." | It stays once. |
 
+### Point 1. The folder on your computer
+
+**It is not renamed yet.** I tried, and Windows refused: "The process cannot access the file because it is being used by another process." A folder cannot be renamed while a program sits inside it, and each Claude session opened on this project is such a program: this one, and the one that started it ("iPray app infrastructure setup"). Nothing was changed by the attempt.
+
+It can be done in either of two ways:
+
+1. **I do it, over two short turns.** On your word I stop the other session on this project, and I ask the app to move this session to the folder above. You will see one prompt to approve. When you send your next message I rename the folder, move this session into it, and copy this project's memory to its new place. This conversation carries on.
+2. **You do it.** Quit the Claude app. In File Explorer, rename `C:\Claude Projects\Muslim By Nature\iPray` to `Tazakka`. Open Claude and start a new session on that folder. It starts from `CLAUDE.md`, which has all of this; this conversation stays in the list as history.
+
+Either way, the name the Claude app shows for the project is the folder's name, so it becomes Tazakka with it. Nothing in the code needs the folder's name.
+
+The two sessions were given new titles on 8 December, so that the list says Tazakka now.
+
+
+## 13. Your fifth reply of 8 December, and what was done
+
+| Your reply | What was done |
+|---|---|
+| 1. "Keep the two terms." | Kept: Takbeerat-ul-Ihram, Yawm-ul-Qiyama. |
+| 2. "Revert to As-salamu alikom per the rule." | Done in the three lines that have it (the Tasleem and two sentences of the tashahhud) and in your Day 1 note. "alikom" stays as it is. |
+| 3. "Delete the site pray1447.web.app." | The site `ipray1447` is deleted. The project now holds `tazakka` and its default site. |
+| 4. "Fine for the motto for now. I can change later." | Left as it is: until tapped the first time, then about two seconds. |
+| 5. "I will close Claude, rename the folder, start a new session. What should I tell you in the new session? Start session three?" | Yes. Say: **"The folder is renamed. Start Session 3."** `CLAUDE.md` now opens its handover with what the new session must tidy first. The project's memory is copied to where the renamed folder looks for it. The steps are in [review/04-still-open.md](review/04-still-open.md), point 1. |
+
+Three facts at the top of `CLAUDE.md` were brought up to date for the new session: the name, where the name is from, and the app's address. No rule in it was touched.
+
+**Not committed and not deployed**: this reply's changes. The repository and tazakka.web.app hold everything up to your fourth reply (`5c79542`).
+

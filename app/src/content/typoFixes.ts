@@ -187,10 +187,10 @@ export const SPELLING_RULINGS: SpellingRuling[] = [
   },
   {
     from: 'Assalamu alikom w rahmatullah',
-    to: 'Assalamu alikom wa rahmatullah',
+    to: 'As-salamu alikom wa rahmatullah',
     page: 'p.12',
     where: 'Day 1, the Tasleem',
-    ruling: '“And”: “wa”',
+    ruling: '“And”: “wa”. And the article with a hyphen: “Revert to As-salamu alikom per the rule.”',
   },
   {
     from: 'Takbirat-ul Ihram',
@@ -204,14 +204,14 @@ export const SPELLING_RULINGS: SpellingRuling[] = [
     to: 'Takbeerat-ul-Ihram',
     page: 'p.9',
     where: 'Day 1, the first station',
-    ruling: 'Your general rule for ال التعريف: “Write with a hyphen.” You did not name this word.',
+    ruling: 'Your general rule for ال التعريف: “Write with a hyphen.” You had not named this word; you then said: “Keep the two terms.”',
   },
   {
     from: 'Yawm-ul Qiyama',
     to: 'Yawm-ul-Qiyama',
     page: 'p.18',
     where: 'Day 9, Assignment',
-    ruling: 'Your general rule for ال التعريف: “Write with a hyphen.” You did not name this word.',
+    ruling: 'Your general rule for ال التعريف: “Write with a hyphen.” You had not named this word; you then said: “Keep the two terms.”',
   },
   {
     from: 'Al Fatihah',
@@ -231,9 +231,8 @@ export const SPELLING_RULINGS: SpellingRuling[] = [
 
 /** What he kept as it is, in his words, so that nobody "fixes" it later. */
 export const SPELLINGS_KEPT = [
-  '“alikom” in “Assalamu alikom”: “too popular to change… alikom will be the odd one out.”',
+  '“alikom” in “As-salamu alikom”: “too popular to change… alikom will be the odd one out.”',
   '“alayka” and “alayna” in the tashahhud: “agree with what you did.”',
   '“lellah”, “illa-Allah”, “rahmatullah”: “stay as is.”',
   'The long “a” (“aalamin”, “al-aala”, “Subhan”, “Malik”): “stay as is. Too popular to change… not a big deal.”',
-  '“Assalamu”, in one word, though your rule for the article would write “As-salamu”: you called “Assalamu alikom” too popular to change. Kept for now, and asked of you.',
 ];
