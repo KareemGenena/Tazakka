@@ -495,22 +495,19 @@
   ],
   "open": [
     {
-      "title": "The folder on your computer, and the new session",
+      "title": "The old folder iPray: delete it when Windows lets you",
       "body": [
-        "You said: “I will close Claude, rename the folder, start a new session.” Three steps:",
-        "1. Quit the Claude app, so that nothing sits in the folder.",
-        "2. In File Explorer, rename `C:\\Claude Projects\\Muslim By Nature\\iPray` to `Tazakka`, with a capital T and nothing else. Leave the folder beside it, “iPray Initial Plan and Content Skeleton”, as it is: the app’s check reads your plan from there.",
-        "3. Open Claude and start a new session on the folder `Tazakka`.",
-        "In the new session, say: **“The folder is renamed. Start Session 3.”** It reads `CLAUDE.md` by itself, which tells it what to tidy first and what Session 3 still holds. This project’s memory is already copied to where the renamed folder looks for it."
+        "The project is now in `C:\\Claude Projects\\Muslim By Nature\\Tazakka`. The old folder `iPray` is still beside it. It looks empty: it holds only a hidden spare copy of the history and a note. Windows will not delete it while Claude’s two old sessions sit in it.",
+        "When you have archived those two sessions (“Tazakka app infrastructure setup” and “Tazakka: app foundation and first content”), or restarted the computer, delete the folder `iPray`. Nothing in it is needed. Leave the folder “iPray Initial Plan and Content Skeleton” as it is: the app’s check reads your plan from there."
       ]
     },
     {
-      "title": "The address tazakka.muslimbynature.org: two steps that are yours",
+      "title": "The address tazakka.muslimbynature.org, which you have postponed",
       "body": [
-        "You said: “Yes, tazakka.muslimbynature.org.” The app is at tazakka.web.app. To give it your own address, as was done for iqra.muslimbynature.org:",
+        "You said: “I will postpone the tazakka.muslimbynature.org for now.” The app is at tazakka.web.app meanwhile. When you want your own address, the two steps are yours, as they were for iqra.muslimbynature.org:",
         "1. **In the Firebase console**, open the project Muslim By Nature, then Hosting, then the site tazakka, and press “Add custom domain”. Type `tazakka.muslimbynature.org`. The console then shows the record it wants.",
         "2. **At Namecheap**, open muslimbynature.org, then Advanced DNS, and add that record. For IQRA it was a CNAME: Host `iqra`, Value the site’s web.app address. Here it would be Host `tazakka`, Value `tazakka.web.app`. Use what the console shows if it differs.",
-        "Firebase then issues the certificate by itself; it can take an hour or so. I cannot do either step: both need you signed in. Once the address works, give learners only that one: an installed app and its saved progress belong to one address."
+        "Firebase then issues the certificate by itself; it can take an hour or so. Once the address works, give learners only that one: an installed app and its saved progress belong to one address."
       ]
     }
   ]

@@ -385,3 +385,22 @@ Three facts at the top of `CLAUDE.md` were brought up to date for the new sessio
 
 **Not committed and not deployed**: this reply's changes. The repository and tazakka.web.app hold everything up to your fourth reply (`5c79542`).
 
+
+## 14. Your sixth reply of 8 December: the folder
+
+| Your reply | What was done |
+|---|---|
+| 1. "I quit claude and tried to rename but still getting a message that the folder or a file is open in Claude. You do it." | **The project is now in `C:\Claude Projects\Muslim By Nature\Tazakka`.** See below. |
+| 2. "I will postpone the tazakka.muslimbynature.org for now." | Recorded. The app stays at tazakka.web.app. |
+| 3. "We can start session 3 in a new session when you have renamed the folder." | Start a new session on the folder `Tazakka` and say: **"The folder is renamed. Start Session 3."** |
+
+**Why you could not rename it, and what I did instead.** Closing the window does not end the Claude app: its sessions kept running behind it, and two of them sat in the folder. Windows will not rename a folder that a running program sits in. I could not make them let go from inside one of them either: the app also keeps a watch on the hidden `.git` folder, which holds the history.
+
+So I made the folder `Tazakka` beside the old one and moved everything into it. The history is the one piece that could not be moved; I copied it, compared all 240 of its files with the originals, and had git check the copy. Then I ran the app's checks from the new folder: the content check, the build and the install check all pass, and git is in step with GitHub.
+
+**What is left of the old folder.** `iPray` is still there and looks empty. It holds the old hidden copy of the history and a note saying where the project went. Delete it when Windows lets you: after the two old sessions are archived, or after a restart. Nothing in it is needed.
+
+This session moves into `Tazakka` by itself when this reply ends. The other old session ("Tazakka app infrastructure setup") still points at the old folder and should not be used again.
+
+**The record of the move** (this section, the handover in `CLAUDE.md`, two lines of the README, the page of what still waits) was committed and pushed on your word: "Commit and push the record of the move." It changes nothing in the app.
+

@@ -2,7 +2,7 @@
 
 React + TypeScript + Vite, a PWA (`vite-plugin-pwa`), hash routes. The same stack as IQRA 1447. Firebase is used for Hosting only.
 
-The app was called iPray until 2026-12-08, when Kareem renamed it Tazakka, from Al-Aala 87:14. The folder on his computer, his plan's file name and the logo's file name still say iPray; nothing in the app does.
+The app was called iPray until 2026-12-08, when Kareem renamed it Tazakka, from Al-Aala 87:14. The project's folder is `Tazakka` since that day. His plan's folder and file, and the logo's file, still say iPray; nothing in the app does.
 
 ## Run it
 
@@ -76,7 +76,7 @@ Do not add a rewrite of every path to `index.html`: the routes are hash routes a
   - A third site, `ipray1447`, was made on 2026-12-08 by a slip of his and deleted the same day on his word. That name is gone for good.
 - **In the console** a site is not listed among the project's apps. It is under Hosting: <https://console.firebase.google.com/project/muslimbynature/hosting/sites>.
 - **Deploy** (only on Kareem's go-ahead): `firebase deploy --only hosting:app`. It builds first (`predeploy` in `firebase.json`), so a stale `dist/` can never be deployed.
-- **The custom address** is to be `tazakka.muslimbynature.org` ("Yes, tazakka.muslimbynature.org"). It is connected by him, as `iqra.muslimbynature.org` was: "Add custom domain" on the site `tazakka` in the console, then the record the console shows (for IQRA, a CNAME) at Namecheap. Learners are given that address only: an installed app and its saved progress belong to one address.
+- **The custom address** is to be `tazakka.muslimbynature.org` ("Yes, tazakka.muslimbynature.org"); he has postponed it. It is connected by him, as `iqra.muslimbynature.org` was: "Add custom domain" on the site `tazakka` in the console, then the record the console shows (for IQRA, a CNAME) at Namecheap. Learners are given that address only: an installed app and its saved progress belong to one address.
 - A site that is deleted gives up its name for good: nobody can use it again. Never delete one without his word.
 - The name `ipray` is reserved by somebody else's project.
 

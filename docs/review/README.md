@@ -7,7 +7,7 @@ You reviewed the first three documents on 8 December 2026. Your changes are made
 | [01-ayat-and-azkar.md](01-ayat-and-azkar.md) | The table of 35 ayat and azkar of Days 1 to 11: Arabic, transliteration, translation, and where the Arabic is from. Then the 23 changes your review made, each with your words, and the motto with its translation. | Approved, in the app |
 | [02-glossary.md](02-glossary.md) | The 55 words of the glossary and their meanings, and your edits. | Approved, in the app |
 | [03-three-lines.md](03-three-lines.md) | Azan and Iqama, the local Masjid, the sujood tip: as they now read in the app. | Approved, in the app |
-| [04-still-open.md](04-still-open.md) | Renaming the folder, and what to say in the new session. The two steps for tazakka.muslimbynature.org. | **Waits for you** |
+| [04-still-open.md](04-still-open.md) | Deleting the old folder iPray, when Windows allows. The two steps for tazakka.muslimbynature.org, which you have postponed. | **Waits for you** |
 
 ## How to answer
 
