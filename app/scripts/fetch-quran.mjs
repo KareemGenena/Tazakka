@@ -38,14 +38,21 @@ const WANTED = [
   { surah: 112, from: 1, to: 4, why: 'Al-Ikhlas (Days 10–11)' },
   { surah: 29, from: 69, to: 69, why: 'Ayah of the day, Day 2 (his p.20)' },
   { surah: 87, from: 14, to: 17, why: 'The motto, and the name Tazakka (his decision of 2026-12-08)' },
+  { surah: 39, from: 53, to: 53, why: 'Ayah of the day, Day 1 (his p.20; confirmed 2026-12-10)' },
+  { surah: 10, from: 9, to: 9, why: 'Ayah of the day, Day 3 (his p.20; chosen 2026-12-10)' },
+  // Proposed on 2026-12-10 for his review, shown only in the author view until he chooses.
+  { surah: 2, from: 172, to: 172, why: 'Proposed: Ayah of the day, Day 4' },
+  { surah: 54, from: 17, to: 17, why: 'Proposed: Ayah of the day, Day 5' },
+  { surah: 25, from: 63, to: 63, why: 'Proposed: Ayah of the day, Day 6' },
+  { surah: 7, from: 31, to: 31, why: 'Proposed: Ayah of the day, Day 7' },
+  { surah: 14, from: 41, to: 41, why: 'Proposed: Ayah of the day, Day 8' },
+  { surah: 72, from: 18, to: 18, why: 'Proposed: Ayah of the day, Day 9' },
+  { surah: 2, from: 152, to: 152, why: 'Proposed: Ayah of the day, Day 10' },
+  { surah: 26, from: 80, to: 80, why: 'Proposed: Ayah of the day, Day 11' },
 ];
 
 /** References in his plan that are not shown yet; only their identity is checked. */
-const CHECK_ONLY = [
-  { surah: 10, from: 9, to: 9 },
-  { surah: 39, from: 53, to: 53 },
-  { surah: 103, from: 1, to: 3 },
-];
+const CHECK_ONLY = [{ surah: 103, from: 1, to: 3 }];
 
 const get = async (url) => {
   const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0', Accept: '*/*' }, redirect: 'follow' });

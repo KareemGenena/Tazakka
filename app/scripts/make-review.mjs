@@ -345,7 +345,7 @@ const doc4 = `# What still waits for you
 
 ${written}
 
-${REVIEW.open.length} things, after your replies of ${reviewed}. Answer in a word where a word will do.
+${REVIEW.open.length === 1 ? 'One thing' : `${REVIEW.open.length} things`}, after your replies of ${reviewed}. Answer in a word where a word will do.
 
 ${REVIEW.open.map((q, i) => [`## ${i + 1}. ${q.title}`, '', ...q.body.flatMap((b) => [fill(b), ''])].join('\n')).join('\n')}`;
 
@@ -364,4 +364,4 @@ write('04-still-open.md', doc4);
 console.log(`docs/review/01-ayat-and-azkar.md   ${n} lines; ${changes.length} changes from his review; ${respelled.length} words respelled by the script`);
 console.log(`docs/review/02-glossary.md         ${GLOSSARY.length} words: ${ownCount} in his words, ${GLOSSARY.length - ownCount} drafted and approved`);
 console.log(`docs/review/03-three-lines.md      ${REVIEW.lines.length} notes written up, in the app`);
-console.log(`docs/review/04-still-open.md       ${REVIEW.open.length} things that wait for him`);
+console.log(`docs/review/04-still-open.md       ${REVIEW.open.length} thing${REVIEW.open.length === 1 ? '' : 's'} that wait${REVIEW.open.length === 1 ? 's' : ''} for him`);

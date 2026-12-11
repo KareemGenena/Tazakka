@@ -1,13 +1,22 @@
 import type { Day } from '../types.ts';
-import { ayahGap, closingGap, foundationsGap, hadithGap, newWordsStep, prayStep, recapStep, sourcesGap } from './common.ts';
+import {
+  ayahProposed,
+  closingGap,
+  foundationsStep,
+  hadithChosen,
+  newWordsStep,
+  prayStep,
+  recapStep,
+  sourcesGap,
+} from './common.ts';
 
 /** Day 9 (pp.18–19). */
 export const day09: Day = {
   day: 9,
   steps: [
     recapStep(),
-    ayahGap(),
-    foundationsGap(),
+    ayahProposed(72, 18, 'The masjids belong to Allah: for the weekend of praying at the masjid.'),
+    foundationsStep('Khushoo’', '23:1–2 as one text (23:2 is in your notes 4).'),
     {
       id: 'serenity',
       tag: 'salah',
@@ -63,7 +72,10 @@ export const day09: Day = {
       ],
     },
     prayStep(),
-    hadithGap(),
+    hadithChosen(
+      'What wipes out sins and raises ranks: thorough wudu, many steps to the masjid, waiting for the next Salah',
+      'Muslim 251 (your notes 3)',
+    ),
     newWordsStep(),
     {
       id: 'assignment',

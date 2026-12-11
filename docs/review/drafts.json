@@ -495,13 +495,6 @@
   ],
   "open": [
     {
-      "title": "The old folder iPray: delete it when Windows lets you",
-      "body": [
-        "The project is now in `C:\\Claude Projects\\Muslim By Nature\\Tazakka`. The old folder `iPray` is still beside it. It looks empty: it holds only a hidden spare copy of the history and a note. Windows will not delete it while Claude’s two old sessions sit in it.",
-        "When you have archived those two sessions (“Tazakka app infrastructure setup” and “Tazakka: app foundation and first content”), or restarted the computer, delete the folder `iPray`. Nothing in it is needed. Leave the folder “iPray Initial Plan and Content Skeleton” as it is: the app’s check reads your plan from there."
-      ]
-    },
-    {
       "title": "The address tazakka.muslimbynature.org, which you have postponed",
       "body": [
         "You said: “I will postpone the tazakka.muslimbynature.org for now.” The app is at tazakka.web.app meanwhile. When you want your own address, the two steps are yours, as they were for iqra.muslimbynature.org:",

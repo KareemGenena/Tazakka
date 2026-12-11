@@ -1,9 +1,9 @@
 import type { Day } from '../types.ts';
 import {
-  ayahGap,
+  ayahProposed,
   closingGap,
-  foundationsGap,
-  hadithGap,
+  foundationsStep,
+  hadithProposed,
   milestoneGap,
   newWordsStep,
   prayStep,
@@ -14,15 +14,22 @@ import {
 /**
  * Day 8 (pp.17–18).
  *
- * The five rulings must not appear before Day 8, and they are not placed
- * here: where they go is still to be settled with him.
+ * The five rulings must not appear before Day 8; they are Day 10's
+ * Foundations lesson (placed with him on 2026-12-10).
  */
 export const day08: Day = {
   day: 8,
   steps: [
     recapStep(),
-    ayahGap(),
-    foundationsGap(),
+    ayahProposed(
+      14,
+      41,
+      'Ibrahim’s duaa for himself, his parents and the believers: a duaa for others, on the day of that assignment, and the day the learner completes the salat “as You sent salat upon Ibrahim”.',
+    ),
+    foundationsStep(
+      'The Prophet ﷺ: his character',
+      'Anas’s ten years of serving him (al-Bukhari 6038, Muslim 2309; your notes 4), and 68:4. Your own example of 2026-12-10.',
+    ),
     {
       id: 'tashahhud-2-2',
       tag: 'salah',
@@ -72,7 +79,11 @@ export const day08: Day = {
       ],
     },
     prayStep(),
-    hadithGap(),
+    hadithProposed(
+      '“None of you believes until he loves for his brother what he loves for himself”',
+      'al-Bukhari 13, Muslim 45',
+      'From your notes 9. Beside the assignment of a duaa for someone else.',
+    ),
     newWordsStep(),
     {
       id: 'assignment',

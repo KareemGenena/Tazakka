@@ -1,13 +1,22 @@
 import type { Day } from '../types.ts';
-import { ayahGap, closingGap, foundationsGap, hadithGap, newWordsStep, prayStep, recapStep, sourcesGap } from './common.ts';
+import {
+  ayahChosen,
+  closingGap,
+  foundationsStep,
+  hadithProposed,
+  newWordsStep,
+  prayStep,
+  recapStep,
+  sourcesGap,
+} from './common.ts';
 
 /** Day 3 (p.14). */
 export const day03: Day = {
   day: 3,
   steps: [
     recapStep(),
-    ayahGap(),
-    foundationsGap(),
+    ayahChosen(10, 9, 'p.20; chosen 2026-12-10'),
+    foundationsStep('The six pillars of iman', 'The hadith of Jibril, the part on iman (Muslim 8).'),
     {
       id: 'fatihah-3-4',
       tag: 'salah',
@@ -91,7 +100,11 @@ export const day03: Day = {
       ],
     },
     prayStep(),
-    hadithGap(),
+    hadithProposed(
+      '“The Muslim is the one from whose tongue and hand the Muslims are safe”',
+      'al-Bukhari 10, Muslim 40',
+      'Manners. It sits beside the day’s assignment (charity, help, withholding harm) without being its source.',
+    ),
     newWordsStep(),
     {
       id: 'assignment',

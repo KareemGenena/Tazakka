@@ -8,7 +8,7 @@ You asked for the plan's scattered thoughts to be turned into a usable manual, a
 
 | # | Your instruction (page) | Where it is handled | State |
 |---|---|---|---|
-| 1 | A separate PWA at ipray.muslimbynature.org, linked from the New Muslim Resources page of thestraightpath.org; recommend how to link cleanly (p.1) | `01` §11 | Decided (Q19) · Session 9 |
+| 1 | A separate PWA at ipray.muslimbynature.org, linked from the New Muslim Resources page of thestraightpath.org; recommend how to link cleanly (p.1) | `01` §11 | Decided (Q19): now tazakka.muslimbynature.org, postponed by you; tazakka.web.app meanwhile · Session 9 |
 | 2 | PWA now; Play Store and App Store later (p.4) | `01` §10, §11 | Answer |
 | 3 | Install pop-up the first time the app opens, as in IQRA 1447 (p.4) | `01` §2 | Session 2 |
 | 4 | Reminders for each day of learning left — how well can a PWA do this? (p.4) | `01` §10 | Answer · Blaze plan · Session 6 |
@@ -18,7 +18,7 @@ You asked for the plan's scattered thoughts to be turned into a usable manual, a
 | 8 | Encouragement that suits adults. Thoughts? (p.6) | `01` §8 | Decided; the chime is still open |
 | 9 | Admin page: move content blocks around; add text as draft / publish / unpublish; simple formatting (heading, body, italic, underline); graphics via Claude Code (p.6) | `01` §11 | Session 7 |
 | 10 | A Word file (or better) of all content to review before publishing (p.6) | `01` §11 | Decided: in the app and in Word (Q20) |
-| 11 | Name iPray · أصلي; the hadith must appear in the app; is "iPray" alone acceptable given the existing "iPray: Prayer Times & Qibla"? (p.3) | `01` §2, §11 | Motto on opening: decided · name check: Session 2 |
+| 11 | Name iPray · أصلي; the hadith must appear in the app; is "iPray" alone acceptable given the existing "iPray: Prayer Times & Qibla"? (p.3) | `01` §2, §11 | Renamed Tazakka on 2026-12-08, with Al-Aala 87:14–17 as the motto (`07` §12) |
 | 12 | The logo (p.3–4) | `Logo/`; anchor of the graphics style, `04` §1 | Have it |
 | 13 | Prayer times by location: source, calculation method, Asr setting; settings explained later, not on Day 1 (p.8) | `01` §7, §11 | Agreed in principle; details shown to you first · Session 6 |
 | 14 | Qibla function inside the app (p.8–9) | `01` §11 | Answer · Session 6 |

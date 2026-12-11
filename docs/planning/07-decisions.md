@@ -1,8 +1,9 @@
-# 07 — Your decisions of 2026-12-07
+# 07 — Your decisions
 
-You read `00`, `01` and `02` and answered every question. This file records those answers.
+Sections 1 to 11: you read `00`, `01` and `02` on 2026-12-07 and answered every question. Section 12: your decisions of 2026-12-08, from your six replies to Session 2. Section 13: your decisions of 2026-12-10 on the texts of each day.
 
 - **Where this file differs from anything in `00`–`06`, this file wins.** Those files have been brought into line with it.
+- **Where a later section differs from an earlier one, the later wins** (13 over 12, 12 over 1 to 11).
 - Your own words are in quotation marks.
 - *My reading* marks an interpretation of mine, for you to correct.
 - Section 10 lists what is still open. Section 11 lists the reminders you asked for.
@@ -122,8 +123,8 @@ Example, the day on the six pillars of iman. Hadith of the day: the part of the 
 | Sneezing (item 2) | Keep *yarhamukum*: "I chose yarhamukum to escape the male/female issue. It is correct linguistically." A card may add, as an FYI, that the forms for a man and a woman differ. |
 | Wiping over socks (item 3) | One day for now. The traveller's three days are taught when travel is covered. |
 | The istighfar hadith (item 4) | "Ok to use that hadith." Its gradings are in `06` §A. |
-| After wudu (item 5) | "Use the wording in Sahih Muslim. Use Muhammad-ar-Rasool-ullah." *My reading:* two answers to the two parts of that item. (a) The words taught after wudu become Muslim's wording, which ends "'abduhu wa rasuluh". (b) Where "Muhammad is the Messenger of Allah" is transliterated, it is written *Muhammad-ar-Rasool-ullah*, as it is pronounced, not "Muhammadan rasool-ullah". |
-| Second half of the tashahhud (item 6) | "Use the narration in Bukhari." *My reading:* Ka'b ibn 'Ujra's narration, Bukhari 6357, which is your two sentences with *Innaka Hamidun Majid* after each. |
+| After wudu (item 5) | *Settled on 2026-12-08 (§12): the shorter wording of Muslim 234, which ends "عَبْدُ اللهِ وَرَسُولُهُ".* "Use the wording in Sahih Muslim. Use Muhammad-ar-Rasool-ullah." *My reading:* two answers to the two parts of that item. (a) The words taught after wudu become Muslim's wording, which ends "'abduhu wa rasuluh". (b) Where "Muhammad is the Messenger of Allah" is transliterated, it is written *Muhammad-ar-Rasool-ullah*, as it is pronounced, not "Muhammadan rasool-ullah". |
+| Second half of the tashahhud (item 6) | *Settled on 2026-12-08 (§12): al-Bukhari 3370, not 6357.* "Use the narration in Bukhari." *My reading:* Ka'b ibn 'Ujra's narration, Bukhari 6357, which is your two sentences with *Innaka Hamidun Majid* after each. |
 | "27" (item 7) | "27 degrees." |
 | Ayah and Hadith on p.20 (Q16) | Only Day 2 is assigned: 29:69 and "Seven under Allah's shade". Day 1's are to be decided. |
 | Glossary (Q23) | Yes. The meaning is written inline the first time a word appears; after that it shows on a tap. |
@@ -172,7 +173,7 @@ Two sets roughly double the stations and wudu pictures. The effect on the credit
 | Encouragement (`01` §8) | Agreed as written, with one change: the chime is not something the learner turns on. "Either in or out. Use it sparingly." |
 | Reminders (`01` §10) | You will use a Firebase Blaze plan for the scheduled function. |
 | Stack (Q19) | Yes to the IQRA 1447 stack. |
-| Domain (Q19) | `muslimbynature.org` is registered at Namecheap. IQRA's notes record how `iqra.muslimbynature.org` was done: the domain added to the Firebase Hosting site in the console, a CNAME record `iqra` at Namecheap pointing to that site, and the certificate issued by Firebase. iPray needs the same with `ipray`. Those notes do not mention Resend, and the subdomain does not need it. |
+| Domain (Q19) | `muslimbynature.org` is registered at Namecheap. IQRA's notes record how `iqra.muslimbynature.org` was done: the domain added to the Firebase Hosting site in the console, a CNAME record `iqra` at Namecheap pointing to that site, and the certificate issued by Firebase. Tazakka needs the same with `tazakka` (§12: postponed by you). Those notes do not mention Resend, and the subdomain does not need it. |
 | Review (Q20) | Both: in the app's admin page, and Word files. |
 | Quran memorization (`01` §11) | Option 1, hide and reveal, for now. You want the details when we get there. Speech recognition is a later project. |
 
@@ -193,12 +194,12 @@ Each is small. None holds up Session 2.
 
 1. **Tag names and order** (section 2). Is "Salah" right as the one tag for the day's prayer learning? Is the order right, and where does Recap sit?
 2. **The chime.** In or out?
-3. **The motto splash.** On every launch, or only the first time?
+3. ~~**The motto splash.**~~ Answered on 2026-12-08 (§12): until tapped the first time, then about two seconds.
 4. **39:53.** Your p.20 has "Day 1" written after it, and your answer says Day 1's ayah is to be decided. I treat 39:53 as a candidate, with 10:9, Al-'Asr and "Be mindful of Allah". Say if it is assigned.
 5. **Day 6's three tashahhud sentences.** Your answer covered the minutes, not this. My recommendation stands: keep them together.
 6. **Notes titles that are not aqeeda.** Where they go under the new rule is proposed in `03` §1.
 7. **The returned-goods story** (notes 9). Its source was not answered. It stays on the list to verify.
-8. **Narrations to confirm when you see the Arabic:** after wudu, and the second half of the tashahhud (section 5).
+8. ~~**Narrations to confirm when you see the Arabic.**~~ Answered on 2026-12-08 (§12): Muslim 234, the shorter wording, after wudu; al-Bukhari 3370 for the second half of the tashahhud.
 
 ---
 
@@ -212,3 +213,90 @@ Each is small. None holds up Session 2.
 | Session 6 (tools) | See the details of the prayer-time settings before they are built. |
 | Session 8 (Quran) | See the details of hide-and-reveal memorization before it is built. |
 | After everything else | Speech recognition for Quran memorization: "Remind me when we are done with everything else." |
+
+---
+
+## 12. Your decisions of 2026-12-08
+
+From your six replies to Session 2 that day. Each reply, with what was looked up for you, is recorded in `docs/session-2-report.md` §9 to §14.
+
+### The name, the motto, the addresses
+
+| Subject | Your decision |
+|---|---|
+| The name | "I no longer want iPray. I like Tazakka from the ayat in Surah Al Aala قد أفلح من تزكى." |
+| The motto | Al-Aala 87:14–17, the ayat with their translation: "Your motto's translation is approved." It stays until tapped the first time the app is opened, then about two seconds: "Fine for the motto for now. I can change later." |
+| The name in the stores | "I will likely call it Tazakka 1447: New Muslim Foundations." Nothing changes now. Both stores stop a name at 30 characters; that one has 36. |
+| Firebase | "Agree to create a firebase project called muslimbynature and house ipray inside it." The app is the site `tazakka` of that project, at tazakka.web.app. |
+| The address | "Yes, tazakka.muslimbynature.org", then "I will postpone the tazakka.muslimbynature.org for now." |
+| GitHub | The repository `Tazakka` is the main one. `iPray-1447` holds the first commit only; you "might delete" it. |
+| Updates | "Never in the middle of a screen." |
+
+### The prayer
+
+| Subject | Your decision |
+|---|---|
+| A tashahhud partly learned | "The learner says the partly learned tashahhud until they learn the full version." A station holds one thing to say: the placeholder, once, until its first words are learned; from then on those words and nothing else. |
+| After wudu | "I choose A, the shorter one": Sahih Muslim 234, the wording that ends "عَبْدُ اللهِ وَرَسُولُهُ". Your Day 11 sentence about the shahada: "the reworded draft is fine." |
+| Before wudu | "bismillah, as in the hadith" (al-Nasa'i 78), not the whole basmalah. |
+| Second half of the tashahhud | "I choose B": al-Bukhari 3370, with "عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ" in both halves, the wording Ashuddahuma uses. "Innaka Hameed-un Majeed" comes after each long sentence. Days 7 and 8, "agree": Day 7 teaches the first long sentence with it, Day 8 the second. |
+| The sitting between the two sujood | "Rabb-i-ghfir lee", on Day 9: "Sitting rabb-i--- can stay once", though the hadith says it twice. |
+| Ameen | "Show it after Fatiha, not as an ayah. Mention it is Sunnah to say Ameen after the Surah ends. Make it clear it's not an ayah when you design this." |
+| The Qibla line of p.8 | It "doesn't apply. We will build the Qibla compass in shaa Allah." |
+
+### The texts
+
+| Subject | Your decision |
+|---|---|
+| Every zikr and ayah | "All azkar should show the Arabic text, the transliteration, the translation." The ayat too. |
+| Where the azkar's Arabic comes from | "Ok to use sunnah.com as a source." The Arabic is cut by script from the hadith as printed there (`tools/make-azkar.py`), never typed. You agreed to the twelve words the script respells. |
+| Translations of the ayat | "Use the reviewed wording not Clear Quran. This app will only have a few Surahs of the Quran so it should be ok for me to review your translations." Every new ayah's translation is drafted and shown to you first. |
+| الرحمن الرحيم | "the All-Merciful, the Bestower of mercy": "Make it a universal rule in our app." |
+
+### Transliteration
+
+| Subject | Your decision |
+|---|---|
+| The definite article | "Write with a hyphen and make it a general rule for ال التعريف": joined by a hyphen to the word before it and to its own word, as your plan already wrote "Ihdina-s-sirat-al-mustaqeem". So: Al-hamdulellah · rabb-il-aalamin · laka-l-hamd · Al-Fatihah · Al-Aala · As-salamu alikom ("Revert to As-salamu alikom per the rule") · and two terms of yours, Takbeerat-ul-Ihram and Yawm-ul-Qiyama ("Keep the two terms"). |
+| Settled spellings | "wa" for "and" · "Ash-hadu" · doubled letters for a shadda ("rabbana, rabbi"; also yawm-id-deen and wa-iyyaka: "Keep the two words") · "Takbeerat-" · the basmalah in its Day 11 form, Bismillah-ir-Rahman-ir-Raheem · the words of sujood "matching the zikr of rukoo" · "balakum". |
+| Kept as written | "alikom" ("too popular to change… the odd one out") · "alayka" and "alayna" · "lellah" · the long "a" ("not a big deal"). |
+
+Every change these rulings made to your words is listed in `app/src/content/typoFixes.ts`, which the Library shows at its end.
+
+### Reviewed by you and now in the app
+
+| What | Where the record is |
+|---|---|
+| The table of ayat and azkar for Days 1–11: 35 lines, approved with your changes | `docs/review/01-ayat-and-azkar.md` |
+| The glossary: 55 words, approved with four edits | `docs/review/02-glossary.md` |
+| Three of your notes written up (Azan and Iqama, the local Masjid, the sujood tip): "draft it", then "agree" | `docs/review/03-three-lines.md` |
+
+---
+
+## 13. Your decisions of 2026-12-10
+
+Your reply to the proposal for Days 1–11 (`docs/session-3-report.md` §2–§3).
+
+### How a day's texts work
+
+| Subject | Your decision |
+|---|---|
+| Every day has an Ayah of the day | "I don't agree with days teaching Quran for Salah getting no ayah of the day. The ayah of the day is meant to teach a meaning related to different things including Islamic manners. I don't want to skip that." |
+| Foundations has texts of its own | "Foundations can use an ayah or hadith or both to teach something. I find it redundant to use up the ayah and hadith related to the 'foundation of the day'. I appreciate the enforcement but I think it would be better to separate the two. A good example of what I'm saying is day 8. Anas's hadith about the 10 years belongs inside the foundations. Same for the ayah." |
+| A text is taught once | "Yes." Read with the row above: a text that the Foundations lesson rests on stays inside Foundations; the Ayah and the Hadith of the day are other texts, teaching other meanings (manners among them). No text is taught twice. |
+
+This replaces the rule proposed in §2 ("when the Foundations lesson rests on a text, that text is the Ayah or the Hadith of the day").
+
+### The texts of Days 1–11
+
+| Question | Your answer |
+|---|---|
+| 39:53 on Day 1 | Yes. |
+| Each day's row | Yes, with the two changes above. |
+| The wording of "Islam is built on five" | (a): al-Tirmidhi 2609, with fasting before Hajj; the picture follows the same order. |
+| Day 5's hadith | Muslim 395. "Use aim for what is right elsewhere." |
+| 23:1–2 on Day 9 | Yes, two ayat as one text. |
+| Day 11's hadith | "Keep the hadith": your istighfar hadith (Abu Dawud 1518), knowing its grading. |
+| Day 7: both texts, or the ayah alone | "We're moving things around as above." |
+
+Still open from that list: whether the five character titles are Foundations lessons (Days 23–27), and the order of Foundations for Days 12–28.

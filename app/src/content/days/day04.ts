@@ -1,13 +1,26 @@
 import type { Day } from '../types.ts';
-import { ayahGap, closingGap, foundationsGap, hadithGap, newWordsStep, prayStep, recapStep, sourcesGap } from './common.ts';
+import {
+  ayahProposed,
+  closingGap,
+  foundationsStep,
+  hadithChosen,
+  newWordsStep,
+  prayStep,
+  recapStep,
+  sourcesGap,
+} from './common.ts';
 
 /** Day 4 (p.15). */
 export const day04: Day = {
   day: 4,
   steps: [
     recapStep(),
-    ayahGap(),
-    foundationsGap(),
+    ayahProposed(
+      2,
+      172,
+      'Eat of the good things Allah has provided, and thank Him, “if it is Him you worship”: the same word as Al-Fatihah 1:5, learned today. It sits beside the assignment on halal income.',
+    ),
+    foundationsStep('The purpose of life', '51:56 (your notes 9).'),
     {
       id: 'fatihah-5-6',
       tag: 'salah',
@@ -51,7 +64,7 @@ export const day04: Day = {
       ],
     },
     prayStep(),
-    hadithGap(),
+    hadithChosen('“Actions are only by intentions”', 'al-Bukhari 1, Muslim 1907'),
     newWordsStep(),
     {
       id: 'assignment',

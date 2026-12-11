@@ -114,6 +114,12 @@ export interface QuranBlock extends Base {
   from: number;
   to: number;
   src?: string;
+  /**
+   * The day it was proposed for his review. A proposed ayah is not chosen
+   * yet: it shows only in the "still to come" view, framed as a proposal,
+   * and `note` says why it was proposed.
+   */
+  proposed?: string;
 }
 
 /**

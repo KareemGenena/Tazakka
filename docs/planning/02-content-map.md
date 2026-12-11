@@ -32,6 +32,8 @@ Status: first written in Session 1 (2026-12-07), corrected after an independent 
 
 **Note A — p.20, as you settled it (Q16).** At most one ayah and one hadith a day, and a day may have only one. Only Day 2 is assigned: 29:69 and "Seven under Allah's shade". Day 1's are to be decided. Your p.20 does have "Day 1" written after 39:53; following your answer I treat 39:53 as a candidate until you say otherwise. Candidates from your page still to place: 39:53 · 10:9 · Surat Al-'Asr · "Be mindful of Allah and He will protect you".
 
+**Superseded on 2026-12-10** (`07` §13): every day has an Ayah of the day, and the texts a Foundations lesson rests on stay inside Foundations. The texts of Days 1–11 as they now stand are in `docs/session-3-report.md` §5.
+
 **The Ayah and Hadith columns are first proposals.** They are made again with you in Session 3, for three reasons:
 
 1. *A text is taught once.* When a Foundations lesson rests on a text, that text is the day's ayah or hadith. The Foundations column is new, so the two text columns have to be fitted to it.
@@ -48,12 +50,12 @@ Status: first written in Session 1 (2026-12-07), corrected after an independent 
 
 | Block | Content | Tag |
 |---|---|---|
-| Motto | The name iPray · أصلي with the hadith «صلوا كما رأيتموني أصلي» (Bukhari). It "appears when you click to open the app, takes a second before the app itself opens." | [Decided]. *My reading: on every launch.* |
+| Motto | The name iPray · أصلي with the hadith «صلوا كما رأيتموني أصلي» (Bukhari). It "appears when you click to open the app, takes a second before the app itself opens." | [Decided]. *Superseded on 2026-12-08* (`07` §12): the app is Tazakka, and the motto is Al-Aala 87:14–17 with the translation you approved. It stays until tapped the first time the app is opened, then about two seconds. |
 | Welcome | Congratulations and welcome to the New Muslim — a paragraph or two | **Yours to write.** Not written yet |
 | Virtue of Salah | Your four paragraphs (p.7): "Salah is a life-long journey…" through "…they are referring to the same thing." | [KG]; placed here [Decided] |
-| How iPray teaches | The app teaches gradually and leaves pieces out of the early days on purpose. Your example: wiping over socks for one day now, the traveller's three days later. | [Decided] that it is said, with an example; wording [Hint] |
+| How Tazakka teaches | The app teaches gradually and leaves pieces out of the early days on purpose. Your example: wiping over socks for one day now, the traveller's three days later. | [Decided] that it is said, with an example; wording [Hint] |
 | Your figure | Choose the brother or the sister figure | [Decided] |
-| Install pop-up | "Add iPray to your home screen" | [Hint] wording |
+| Install pop-up | "Add Tazakka to your home screen" | [Hint] wording |
 | The whole prayer | The finished prayer played through once, with all its final words — "what to look forward to" (p.12) | [KG] concept; the words come from the master table |
 
 ### Day 1

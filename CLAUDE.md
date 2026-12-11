@@ -26,8 +26,9 @@ A PWA that teaches adult New Muslims how to pray, a little each day, plus the fo
 - **Tags**: Recap · Ayah · Foundations · Salah · Pray · Hadith · New words · Assignment. The names "Salah" and the order are a proposal awaiting his confirmation, so keep them as data. Already decided: it is "Pray", never "Pray it"; "New words" is the day's small glossary near the end of the day, never the name for learning Al-Fatihah or the azkar; Recap covers only the day before.
 - **Never ask the learner about their own circumstances, and never check on an assignment.** No "Did you call your parents?", no "I will do it" button. The learner may have no living parents, or nothing to give.
 - **Teaching is gradual on purpose.** Pieces are left out of the early days, and the app says so at the start. His example: wiping over socks is taught as one day; the traveller's three days come when travel is taught. Do not complete a ruling earlier than he placed it.
-- **At most one ayah and one hadith a day**, and a day may have only one: "We don't need to just fill the blanks."
-- **A text is taught once** (proposal awaiting confirmation): when a Foundations lesson rests on an ayah or hadith, that text is the day's Ayah or Hadith, and Foundations points back to it.
+- **The Ayah of the day and the Hadith of the day**: at most one of each a day ("We don't need to just fill the blanks"). **Every day has an Ayah of the day**, the days that teach Quran in the Salah step included: it "is meant to teach a meaning related to different things including Islamic manners" (2026-12-10).
+- **Foundations has texts of its own** (2026-12-10): it "can use an ayah or hadith or both". A text the lesson rests on stays inside Foundations and is never used up as the day's Ayah or Hadith ("Anas's hadith about the 10 years belongs inside the foundations. Same for the ayah").
+- **A text is taught once** (confirmed 2026-12-10): no ayah or hadith is taught on two days or in two places; a later mention points back to it.
 - **Concessions** (tayammum, wiping over socks and the hijab, illness) sit behind a card named "Special Circumstances", never "Good to know".
 - **Two picture sets**, brother and sister, chosen by the learner at the start. The man is the man of the logo, with a beard.
 - **Voices**: al-Minshawi for a whole surah; Kareem for single ayat (a slow take and a natural take), the azkar, and the Ayah and Hadith of the day.
@@ -59,13 +60,14 @@ A PWA that teaches adult New Muslims how to pray, a little each day, plus the fo
 
 ## Where we are
 
-**Read this first, in the session that follows 2026-12-08.** That day Kareem renamed the app Tazakka, and the project was moved from the folder `iPray` into **`C:\Claude Projects\Muslim By Nature\Tazakka`**. He was told to open the new session with: "The folder is renamed. Start Session 3." Before Session 3:
+**Session 3 is under way** (started on the evening of 2026-12-08). Its record, with what waits for his answer, is **`docs/session-3-report.md`**. Read it before anything else.
 
-1. **`git status`.** It should be clean and in step with `origin` (github.com/KareemGenena/Tazakka): everything up to the move is committed and pushed, each time on his word. tazakka.web.app shows the app as of `62b8d11`; the one commit after it only records the move and changes nothing in the app. If anything is uncommitted, ask him before committing. A go covers one commit, so make it the last step.
-2. **The old folder.** Windows would not rename `iPray` while Claude's sessions sat in it, and the Claude app keeps a watch on `.git`. So `Tazakka` was created, `.git` was copied into it (all 240 files compared and identical, `git fsck` clean) and everything else was moved. **`…\Muslim By Nature\iPray` now holds only the old hidden `.git`, a spare copy, and a note.** Never work there. It can be deleted once nothing of Claude sits in it: the two sessions of 2026-12-07/08 ("Tazakka app infrastructure setup" and "Tazakka: app foundation and first content") archived, or the computer restarted. Delete it when he says so, or remind him. In the Claude app, a session on this project is started with "This computer" and the folder `Tazakka`, the Worktree box unticked. The app's saved environment named `iPray` still points at the old folder; he was told to delete that entry (its gear, then Edit environment).
-3. **The old name, where a side session could not reach.** `.claude/launch.json` still calls the servers `ipray-dev` and `ipray-preview`. `docs/planning/` still says iPray, and `07-decisions.md` does not yet hold his decisions of 2026-12-08 (they are listed below; add them). The git remote `ipray-1447` can go when he deletes that repository.
-4. **The memory.** Claude Code keeps a project's memory under the folder's path. It was copied to `~/.claude/projects/C--Claude-Projects-Muslim-By-Nature-Tazakka/memory/` (four notes). If `MEMORY.md` came up empty, copy it from `…-iPray/memory/`.
-5. **His plan** is still read from `..\iPray Initial Plan and Content Skeleton\` (that folder and `Logo/iPray Logo.png` keep their names; the logo has no lettering). The dev server: `cd app; npm run dev`, port 5183.
+- **The move is finished.** The project lives in `C:\Claude Projects\Muslim By Nature\Tazakka`; the old folder `iPray` was deleted after a restart. A session on this project is started with "This computer" and the folder `Tazakka`, the Worktree box unticked. In the Code sidebar a section named **Tazakka** holds the sessions of this project: the folder heading had gone back to "iPray" because the first session's folder no longer exists. File new Tazakka sessions into that section if he asks.
+- **The old name** is gone from `.claude/launch.json` (servers `tazakka-dev`, `tazakka-preview`) and from what looks ahead in `docs/planning/`; `00` says at its top that iPray in those files means Tazakka. His plan is still read from `..\iPray Initial Plan and Content Skeleton\`; that folder and `Logo/iPray Logo.png` keep their names. The git remote `ipray-1447` can go when he deletes that repository.
+- **Git.** On his word of 2026-12-10 ("Make these edits then commit, push, deploy"), Session 3's work up to his decisions of that day was committed, pushed and deployed to tazakka.web.app. Anything after that waits for a new go.
+- **The texts of each day, as they stand** (`07` §13, the report §4–§6): each day's Foundations step names the texts it rests on; what he chose is placed (39:53 on Day 1 and 10:9 on Day 3 from Tanzil; the hadith of Days 4, 5, 9, 10 by reference); every freed slot holds a proposal (`ayahProposed`, `hadithProposed` in `app/src/content/days/common.ts`). A proposed ayah is a Quran block with `proposed` set: framed as a proposal, shown only in the "still to come" view, counted as a gap by `check-content`. When he chooses, turn it into `ayahChosen` / `hadithChosen`, or replace it.
+- **His mentoring notes** (`D:\…\KG Samsung Notes Curriculum\`) are handwritten pages with no text layer: render a page with PyMuPDF and read the picture. Check there before calling a text "his": Session 1's `03` sometimes names a reference beside his title that his page does not have (the hadith of Jibril under notes 1; 71:10 under notes 6).
+- The dev server: `cd app; npm run dev`, port 5183.
 
 **The state of things**
 
@@ -87,7 +89,7 @@ A PWA that teaches adult New Muslims how to pray, a little each day, plus the fo
   - **Quran text**: `npm run quran` fetches the ayat listed in `scripts/fetch-quran.mjs` from the Tanzil Uthmani text and cross-checks Quran.com; `quran.json` holds them verbatim; `src/lib/mushaf.ts` maps four marks for the KFGQPC font at display time only. The app's name in Arabic letters is read from it (the last word of 87:14), never typed.
   - **The Arabic of the azkar is never typed.** `python tools/make-azkar.py` (Ashuddahuma's method, the same code) cuts each phrase out of its hadith as printed at sunnah.com: `docs/sources/azkar.json` keeps the hadiths whole, `app/src/content/azkar.json` holds the phrases, and the app shows them by the id of the line.
 
-**His decisions of 2026-12-08** (not yet in `07-decisions.md`)
+**His decisions of 2026-12-08** (recorded in full in `07-decisions.md` §12)
 
 - **A tashahhud that is only partly learned**: "The learner says the partly learned tashahhud until they learn the full version." A station holds one thing to say: the placeholder, once, until its first words are learned; from then on those words and nothing else.
 - **"All azkar should show the Arabic text, the transliteration, the translation."** Done for all 35 lines of Days 1–11, the ayat included. He reviewed the table and approved it with changes.
@@ -106,7 +108,7 @@ A PWA that teaches adult New Muslims how to pray, a little each day, plus the fo
 - **The glossary** (55 words) and **the three notes written up** (Azan and Iqama, the local Masjid, the sujood tip): reviewed and approved, the glossary with four edits of his.
 - **Everything he approved is in the app.** `docs/review/` is a reading copy of it (written by `npm run review`; never edit it by hand): `01` the table, the changes his review made and the motto, `02` the glossary, `03` the three notes, `04` what waits for him. `docs/review/drafts.json` is the record of his review. There is no draft in the app now.
 
-**Waiting on Kareem**: deleting the old folder `iPray`, when Windows allows · whether the repository `iPray-1447` is deleted · `tazakka.muslimbynature.org`, which he has postponed · later, whether a Firebase web app is registered for Tazakka (it would show among the project's apps; sign-in will need it anyway).
+**Waiting on Kareem**: **his answers to the five questions of `docs/session-3-report.md` §6** (Days 6, 7 and 11 as read under his rule of 2026-12-10; the proposals of §5; the character titles and the order of Foundations for Days 12–28) · whether the repository `iPray-1447` is deleted · `tazakka.muslimbynature.org`, which he has postponed · later, whether a Firebase web app is registered for Tazakka (it would show among the project's apps; sign-in will need it anyway).
 
 **Reminders for Kareem** (he asked for each):
 
@@ -117,9 +119,9 @@ A PWA that teaches adult New Muslims how to pray, a little each day, plus the fo
 - Before Quran memorization is built (Session 8): show him the details of hide and reveal.
 - When everything else is done: speech recognition for Quran memorization.
 
-**Next: Session 3 — content, first pass** (the roadmap is in `docs/planning/00-start-here.md`). Done already: the table of ayat and azkar, the glossary, the changes of wording that follow his rulings, three of his notes written up. Still to do, each as a draft for his review, nothing entering the app before he approves it:
+**Now: Session 3 — content, first pass** (the roadmap is in `docs/planning/00-start-here.md`). Done already: the table of ayat and azkar, the glossary, the changes of wording that follow his rulings, three of his notes written up. Still to do, each as a draft for his review, nothing entering the app before he approves it:
 
-- **With him: the order of the Foundations lessons, and the ayah and the hadith proposed for each day.** Only Day 2 has them. `03-mentoring-topics.md` holds the suggestions; he has not reviewed it.
+- **With him: the order of the Foundations lessons, and the ayah and the hadith of each day.** Days 1–11: his choices of 2026-12-10 are placed, and the freed slots hold proposals (`docs/session-3-report.md` §5, five questions in §6). When he answers: pull the Arabic of each chosen hadith by script (sunnah.com, as `tools/make-azkar.py` does), draft the translation of every chosen text for his review, then place them. Days 12–28 come in Session 8.
 - **His notes that are still "still to come" cards** (`npm run check-content` counts them by day: 11 on Day 1, then 1 to 4 a day): the five Salah, aloud and quietly, the number of rakaa, the caption of each station, the takbeer between positions, the exemption, the ayat of Al-Fatihah and the meaning of "ayah", the two parts of the tashahhud and its sentences, the line that says where new words take a placeholder's place, the gradual-teaching note of the first opening.
 - **Sources for each assignment**: the ayah or hadith it comes from, with its text and grading (`06-source-checks.md` has what Session 1 verified).
 - **The segments of each ayah and zikr** for the recordings, as his plan asks (Session 4 builds the audio; the list of segments is content).

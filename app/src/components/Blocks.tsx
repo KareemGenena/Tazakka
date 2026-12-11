@@ -55,6 +55,8 @@ function isContent(b: Block): boolean {
     case 'tool':
     case 'note':
       return false;
+    case 'quran':
+      return !b.proposed;
     default:
       return true;
   }
@@ -118,6 +120,23 @@ function BlockView({ block, ctx, storeLink }: { block: Block; ctx: BlockContext;
       );
 
     case 'quran':
+      if (block.proposed) {
+        return (
+          <div className="draft proposal">
+            <span className="draft-flag">Proposed for your review ({block.proposed}). Not chosen yet.</span>
+            <div className="quran-block">
+              <div className="quran-ref muted">
+                Quran {block.surah}:{block.from}
+                {block.to !== block.from ? `–${block.to}` : ''}
+              </div>
+              <div className="quran-text">
+                <Quran surah={block.surah} from={block.from} to={block.to} />
+              </div>
+            </div>
+            {block.note && <p className="todo-detail">{block.note}</p>}
+          </div>
+        );
+      }
       return (
         <div className="quran-block">
           <div className="quran-ref muted">

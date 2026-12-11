@@ -1,13 +1,29 @@
 import type { Day } from '../types.ts';
-import { ayahGap, closingGap, foundationsGap, hadithGap, newWordsStep, prayStep, recapStep, sourcesGap } from './common.ts';
+import {
+  ayahProposed,
+  closingGap,
+  foundationsStep,
+  hadithProposed,
+  newWordsStep,
+  prayStep,
+  recapStep,
+  sourcesGap,
+} from './common.ts';
 
 /** Day 7 (p.17). */
 export const day07: Day = {
   day: 7,
   steps: [
     recapStep(),
-    ayahGap(),
-    foundationsGap(),
+    ayahProposed(
+      7,
+      31,
+      'Manners of eating, for the day of the eating assignment: eat and drink, and do not waste. It also says to take your adornment at every masjid.',
+    ),
+    foundationsStep(
+      'The Prophet ﷺ: his early life',
+      '33:56, and Muslim 408 (“Whoever sends salat upon me once, Allah sends salat upon him ten times”): why the words learned today are said, and what they bring. Moved here from the Ayah and Hadith of the day, as I read your answer “we’re moving things around”.',
+    ),
     {
       id: 'tashahhud-2',
       tag: 'salah',
@@ -67,7 +83,11 @@ export const day07: Day = {
       ],
     },
     prayStep(),
-    hadithGap(),
+    hadithProposed(
+      '“The merciful are shown mercy by the All-Merciful”',
+      'al-Tirmidhi 1924 (Darussalam: hasan)',
+      'Manners: mercy to everyone on earth.',
+    ),
     newWordsStep(),
     {
       id: 'assignment',

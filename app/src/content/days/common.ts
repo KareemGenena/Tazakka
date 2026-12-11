@@ -14,19 +14,74 @@ export const recapStep = (): Step => ({
   blocks: [{ id: 'recap', type: 'recap', status: 'kg' }],
 });
 
-export const ayahGap = (detail = 'Not chosen yet for this day.'): Step => ({
+/**
+ * The texts of Days 1–11, as he decided them on 2026-12-10 (07-decisions §13):
+ * every day has an Ayah of the day; the Foundations lesson has texts of its
+ * own, which are never used up as the day's Ayah or Hadith; a text is taught
+ * once. What he chose is placed; the slots his decision freed hold a
+ * proposal, shown in the "still to come" view only, until he chooses.
+ */
+const DECIDED = '2026-12-10';
+
+/** The Ayah of the day he chose: the Tanzil text, and what is still to come with it. */
+export const ayahChosen = (surah: number, ayah: number, src: string): Step => ({
   id: 'ayah',
   tag: 'ayah',
-  blocks: [{ id: 'ayah-gap', type: 'gap', status: 'gap', label: 'Ayah of the day', detail }],
+  blocks: [
+    { id: 'ayah-text', type: 'quran', status: 'kg', surah, from: ayah, to: ayah, src },
+    {
+      id: 'ayah-meaning',
+      type: 'gap',
+      status: 'gap',
+      label: 'The meaning of this ayah',
+      detail: 'Drafted for your review, then shown here.',
+    },
+    { id: 'ayah-words', type: 'gap', status: 'gap', label: 'Its common Arabic words' },
+    { id: 'ayah-recording', type: 'recording', status: 'gap', label: `The ayah of the day (${surah}:${ayah}), in your voice` },
+  ],
 });
 
-export const hadithGap = (detail = 'Not chosen yet for this day.'): Step => ({
+/** An Ayah of the day proposed for his review: the Tanzil text, framed as a proposal. */
+export const ayahProposed = (surah: number, ayah: number, why: string): Step => ({
+  id: 'ayah',
+  tag: 'ayah',
+  blocks: [{ id: 'ayah-proposed', type: 'quran', status: 'kg', surah, from: ayah, to: ayah, proposed: DECIDED, note: why }],
+});
+
+/** The Hadith of the day he chose. Its Arabic and meaning are shown to him before they appear. */
+export const hadithChosen = (what: string, source: string): Step => ({
   id: 'hadith',
   tag: 'hadith',
-  blocks: [{ id: 'hadith-gap', type: 'gap', status: 'gap', label: 'Hadith of the day', detail }],
+  blocks: [
+    {
+      id: 'hadith-gap',
+      type: 'gap',
+      status: 'gap',
+      label: `Hadith of the day: ${what}`,
+      detail: `${source}. Chosen with you on ${DECIDED}. Its Arabic as printed at sunnah.com, and its meaning, are shown to you before they appear here.`,
+    },
+    { id: 'hadith-words', type: 'gap', status: 'gap', label: 'Its common Arabic words' },
+    { id: 'hadith-recording', type: 'recording', status: 'gap', label: 'The hadith of the day, in your voice' },
+  ],
 });
 
-export const foundationsGap = (): Step => ({
+/** A Hadith of the day proposed for his review, not chosen yet. */
+export const hadithProposed = (what: string, source: string, why: string): Step => ({
+  id: 'hadith',
+  tag: 'hadith',
+  blocks: [
+    {
+      id: 'hadith-proposed',
+      type: 'gap',
+      status: 'gap',
+      label: `Hadith of the day, proposed for your review (${DECIDED}): ${what}`,
+      detail: `${source}. Not chosen yet. ${why}`,
+    },
+  ],
+});
+
+/** The Foundations lesson: its topic, placed with him, and the texts it rests on. The lesson is still to be drafted. */
+export const foundationsStep = (topic: string, texts?: string): Step => ({
   id: 'foundations',
   tag: 'foundations',
   blocks: [
@@ -34,9 +89,10 @@ export const foundationsGap = (): Step => ({
       id: 'foundations-gap',
       type: 'gap',
       status: 'gap',
-      label: 'Foundations',
-      detail: 'The topic for this day is still to be placed with you.',
+      label: `Foundations: ${topic}`,
+      detail: `Placed with you on ${DECIDED}. The lesson is to be drafted for your review.`,
     },
+    ...(texts ? [{ id: 'foundations-texts', type: 'gap' as const, status: 'gap' as const, label: 'The texts it rests on', detail: texts }] : []),
   ],
 });
 

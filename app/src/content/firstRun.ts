@@ -139,9 +139,9 @@ export const NOT_YET_PLACED: Block[] = [
     id: 'unplaced-ayat',
     type: 'gap',
     status: 'gap',
-    label: 'Three ayat from your p.20',
+    label: 'Surat Al-’Asr, from your p.20',
     detail:
-      'Only Day 2’s ayah is assigned (29:69). Still to place: 39:53 (your page has “Day 1” written after it; Day 1’s ayah is to be decided), 10:9 (you typed its first part), and Surat Al-’Asr (103). Each was recognised by script against the Tanzil text; none is shown until it has a day.',
+      'The other ayat of your p.20 have their days: 39:53 on Day 1 and 10:9 on Day 3 (your decision of 2026-12-10), 29:69 on Day 2. Still to place: Surat Al-’Asr (103), suggested for Day 16 (patience) or the closing day. It was recognised by script against the Tanzil text; it is not shown until it has a day.',
   },
   {
     id: 'unplaced-hadith',

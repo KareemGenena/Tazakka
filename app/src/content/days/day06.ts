@@ -1,13 +1,29 @@
 import type { Day } from '../types.ts';
-import { ayahGap, closingGap, foundationsGap, hadithGap, newWordsStep, prayStep, recapStep, sourcesGap } from './common.ts';
+import {
+  ayahProposed,
+  closingGap,
+  foundationsStep,
+  hadithProposed,
+  newWordsStep,
+  prayStep,
+  recapStep,
+  sourcesGap,
+} from './common.ts';
 
 /** Day 6 (p.16). */
 export const day06: Day = {
   day: 6,
   steps: [
     recapStep(),
-    ayahGap(),
-    foundationsGap(),
+    ayahProposed(
+      25,
+      63,
+      'Manners: the servants of the All-Merciful walk humbly, and answer the ignorant with “salam”. Today’s sentences of the tashahhud are the salam on the Prophet and on the righteous servants.',
+    ),
+    foundationsStep(
+      'What makes duaa more likely to be answered',
+      '2:186, which your assignment quotes, and “Duaa is worship” (al-Tirmidhi 2969). Both were proposed as the day’s Ayah and Hadith; under your rule of 2026-12-10 they belong to this lesson.',
+    ),
     {
       id: 'tashahhud-1-2',
       tag: 'salah',
@@ -52,7 +68,11 @@ export const day06: Day = {
       ],
     },
     prayStep(),
-    hadithGap(),
+    hadithProposed(
+      '“Shall I not tell you of something that, if you do it, you will love one another? Spread salam among you.”',
+      'Muslim 54',
+      'Manners, beside the salam sentences of today’s tashahhud.',
+    ),
     newWordsStep(),
     {
       id: 'assignment',

@@ -1,13 +1,26 @@
 import type { Day } from '../types.ts';
-import { ayahGap, closingGap, foundationsGap, hadithGap, newWordsStep, prayStep, recapStep, sourcesGap } from './common.ts';
+import {
+  ayahProposed,
+  closingGap,
+  foundationsStep,
+  hadithChosen,
+  newWordsStep,
+  prayStep,
+  recapStep,
+  sourcesGap,
+} from './common.ts';
 
 /** Day 10 (p.19). */
 export const day10: Day = {
   day: 10,
   steps: [
     recapStep(),
-    ayahGap(),
-    foundationsGap(),
+    ayahProposed(
+      2,
+      152,
+      '“Remember Me, and I will remember you; be grateful to Me.” Beside the assignment: saying Al-hamdulellah after a sneeze is thanks.',
+    ),
+    foundationsStep('The five rulings'),
     {
       id: 'surah',
       tag: 'salah',
@@ -54,7 +67,7 @@ export const day10: Day = {
       ],
     },
     prayStep(),
-    hadithGap(),
+    hadithChosen('Al-Ikhlas equals a third of the Quran', 'al-Bukhari 5013, Muslim 811'),
     newWordsStep(),
     {
       id: 'assignment',

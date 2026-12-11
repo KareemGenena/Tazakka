@@ -1,8 +1,10 @@
-# iPray — planning: start here
+# Tazakka — planning: start here
 
 This page says what the plan is, where each part is written, what you decided, what is still open, and what the sessions are.
 
-**Where things stand (2026-12-07, night).** Session 1 wrote the plan. You then read `00`, `01` and `02` and answered every question. Your answers are recorded in `07-decisions.md`, and the other files now follow them. Session 2, the app foundation, is running in its own session. You have not yet reviewed `03`, `04`, `05` or `06`.
+**The name.** Until 2026-12-08 the app was called iPray. That day you renamed it Tazakka (تزكى), from Al-Aala 87:14 (`07` §12). These files were written before the rename: where they say iPray they mean Tazakka, and the address is `tazakka.muslimbynature.org` (postponed by you; the app is at `tazakka.web.app` meanwhile). Where the old name is part of the record (the name check, the wireframes of Session 1), it is left as it was.
+
+**Where things stand (2026-12-08, evening).** Session 1 wrote the plan; you answered its questions (`07` §1–§11). Session 2 built the app foundation and, with your replies of 8 December, the table of ayat and azkar, the glossary and three of your notes (`07` §12). Session 3, content, has started. You have not yet reviewed `03`, `04`, `05` or `06`.
 
 ## What Session 1 did
 
@@ -32,7 +34,7 @@ Read your whole plan and content skeleton (20 pages) and all twelve mentoring-no
 6. **The lesson teaches the idea; the tool removes the guessing.** The lesson explains 2, 3 and 4 rakaat with the free model; Pray has the five prayer buttons. *Agreed.*
 7. **"Aloud" and "quietly".** Which prayers are which stays on Day 1. The detail that it applies only to the Fatihah and surah of the first two rakaat goes on Day 10, with a one-line reminder on Day 9. *Agreed.*
 8. **Day 1 in your order**, with tayammum, wiping over socks, wiping over the hijab and the concessions for illness behind cards named "Special Circumstances". *Your decision.*
-9. **The IQRA 1447 stack** (React, TypeScript, Vite, Firebase) in its own Firebase project at ipray.muslimbynature.org, linked from The Straight Path by a plain card. *Agreed.*
+9. **The IQRA 1447 stack** (React, TypeScript, Vite, Firebase) as the site `tazakka` of the Firebase project `muslimbynature`, at tazakka.web.app now and tazakka.muslimbynature.org later, linked from The Straight Path by a plain card. *Agreed.*
 10. **Review inside the app and in Word files.** Drafts appear in a "waiting for your review" list and in their real place in the lesson; you edit and publish. *Agreed: both.*
 11. **Graphics: the man of your logo, with a beard, in the same tile, in every station** — after a three-way style trial. Two sets, brother and sister; the learner chooses at the start. *Your decision. Two sets need more credits than you have today: see `04` §4.*
 
@@ -72,12 +74,12 @@ Small points your answers leave. None holds up the build. Details are in `07` §
 
 1. The tag names and their order, and where Recap sits.
 2. The chime: in or out.
-3. The motto splash: on every launch, or only the first.
-4. 39:53: assigned to Day 1, as p.20 reads, or a candidate.
-5. Day 6's three tashahhud sentences: keep them together?
-6. Where the notes titles that are not aqeeda go (`03` §1).
-7. The source of the returned-goods story.
-8. Two narrations to confirm when you see the Arabic: after wudu, and the second half of the tashahhud.
+3. 39:53: assigned to Day 1, as p.20 reads, or a candidate.
+4. Day 6's three tashahhud sentences: keep them together?
+5. Where the notes titles that are not aqeeda go (`03` §1).
+6. The source of the returned-goods story.
+
+Answered on 2026-12-08 (`07` §12): the motto splash, and the two narrations (after wudu, and the second half of the tashahhud).
 
 ## Reminders you asked for
 
@@ -105,12 +107,12 @@ Each ends with something you can open and judge. The order after Session 2 is fl
 
 | # | Session | What happens | What you get |
 |---|---|---|---|
-| **2** | **App foundation** — running now | Project set up. The app shell: first opening, Today, Path, Day with Back / Next and a progress bar, Pray, Library, Glossary, the install pop-up, progress saved on the device. Your skeleton for Days 1–11 loaded **exactly as you wrote it**, with a visible "still to come" card wherever there is a hint or a gap. Labelled boxes where pictures and audio will go. A check of the name. | The app running on this computer. It reaches your phone at a preview address once you give the go-ahead to deploy. |
+| **2** | **App foundation** — done (`docs/session-2-report.md`) | Project set up. The app shell: first opening, Today, Path, Day with Back / Next and a progress bar, Pray, Library, Glossary, the install pop-up, progress saved on the device. Your skeleton for Days 1–11 loaded **exactly as you wrote it**, with a visible "still to come" card wherever there is a hint or a gap. Labelled boxes where pictures and audio will go. A check of the name. | The app running on this computer. It reaches your phone at a preview address once you give the go-ahead to deploy. |
 | **3** | **Content, first pass** | With you: the order of the Foundations lessons, and the ayah and hadith proposed for each day. The master table of every ayah and zikr (exact Arabic from verified sources, transliteration, meaning, suggested segments). The glossary list with meanings. Drafts of your hint items for Days 1–5, including the note on gradual teaching. The wording changes that follow your rulings, each shown before and after. Sources for each assignment, with text and grading. | Word files for review, as you asked; everything marked draft until you approve it. |
 | **4** | **Audio** | The intake page with its pending list; word timings with tap-to-correct; the Whole and Learn tabs; the segment builder; glossary playback; al-Minshawi's recitation for the whole surah. | You can record, and hear the drill work on real phrases. |
 | **5** | **Graphics** | Style trial → your choice → the stations, wudu, attire and Qibla pictures, in a brother set and a sister set, each checked against the posture list and approved by you. | The pictures, in the app. |
 | **6** | **Tools and accounts** | Prayer times and their settings (details shown to you first); the Qibla compass; reminders (push plus calendar, on the Blaze plan); optional sign-in and progress sync. | The practical tools working on a phone. |
 | **7** | **Admin and review** | The admin page: the review list, add a text block, drag to reorder, draft / publish / unpublish, simple formatting, Word export. Content second pass: Days 6–11. | You can add, edit and publish text without a Claude session. |
 | **8** | **Later days and Quran** | The days after Day 11 drafted topic by topic from your notes, with you. Quran memorization for the short surahs, by hide and reveal (details shown to you first). | The rest of the course, in review. |
-| **9** | **Launch** | Testing on phones, offline use, speed, accessibility; the domain; the card on The Straight Path; the plan for the app stores. | iPray live at ipray.muslimbynature.org, in shaa Allah. |
+| **9** | **Launch** | Testing on phones, offline use, speed, accessibility; the domain; the card on The Straight Path; the plan for the app stores. | Tazakka live at tazakka.muslimbynature.org, in shaa Allah. |
 | later | Speech recognition | Following the learner's recitation, as Tarteel does. Its own project, after everything else. | — |

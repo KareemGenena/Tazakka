@@ -1,9 +1,9 @@
 import type { Day } from '../types.ts';
 import {
-  ayahGap,
+  ayahProposed,
   closingGap,
-  foundationsGap,
-  hadithGap,
+  foundationsStep,
+  hadithProposed,
   milestoneGap,
   newWordsStep,
   prayStep,
@@ -16,8 +16,11 @@ export const day11: Day = {
   day: 11,
   steps: [
     recapStep(),
-    ayahGap(),
-    foundationsGap(),
+    ayahProposed(26, 80, '“When I am ill, it is He who cures me”: the words of Ibrahim, for the day of visiting a sick person.'),
+    foundationsStep(
+      'Repentance and istighfar',
+      'Your istighfar hadith (Abu Dawud 1518, Ibn Majah 3819), which you kept on 2026-12-10 knowing its grading. As I read your rule of that day, it belongs to this lesson. The lesson can point back to 39:53 (Day 1).',
+    ),
     {
       id: 'ikhlas-3-4',
       tag: 'salah',
@@ -48,7 +51,11 @@ export const day11: Day = {
       ],
     },
     prayStep(),
-    hadithGap(),
+    hadithProposed(
+      'Wudu washes away the sins of each part',
+      'Muslim 244',
+      'The source of your own Day 11 sentence on wudu. Sahih.',
+    ),
     newWordsStep(),
     {
       id: 'assignment',

@@ -2,13 +2,13 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "ipray-dev",
+      "name": "tazakka-dev",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "app", "run", "dev"],
       "port": 5183
     },
     {
-      "name": "ipray-preview",
+      "name": "tazakka-preview",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "app", "run", "preview"],
       "port": 4183

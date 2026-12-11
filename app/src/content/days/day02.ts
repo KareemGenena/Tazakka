@@ -1,5 +1,5 @@
 import type { Day } from '../types.ts';
-import { closingGap, foundationsGap, newWordsStep, prayStep, recapStep, sourcesGap } from './common.ts';
+import { closingGap, foundationsStep, newWordsStep, prayStep, recapStep, sourcesGap } from './common.ts';
 
 /** Day 2 (pp.12–13, and p.20 for its ayah and hadith — the only day he has assigned them for). */
 export const day02: Day = {
@@ -16,7 +16,7 @@ export const day02: Day = {
         { id: 'ayah-recording', type: 'recording', status: 'gap', label: 'The ayah of the day (29:69), in your voice' },
       ],
     },
-    foundationsGap(),
+    foundationsStep('The meaning of the shahada'),
     {
       id: 'ayat',
       tag: 'salah',

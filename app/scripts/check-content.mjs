@@ -181,7 +181,12 @@ const walk = (blocks, where, day, seen) => {
         for (let a = b.from; a <= b.to; a++) {
           if (!QURAN.ayat[`${b.surah}:${a}`]) fail(`${at}: ${b.surah}:${a} is not in quran.json — add it to scripts/fetch-quran.mjs`);
         }
-        bump(day, 'kg');
+        if (b.proposed !== undefined) {
+          // Proposed for his review, not chosen: shown in the "still to come" view only (Blocks.tsx).
+          if (!ISO_DAY.test(b.proposed)) fail(`${at}: “proposed” must be the day it was proposed`);
+          if (!b.note) fail(`${at}: a proposed ayah says why it was proposed`);
+          bump(day, 'gap');
+        } else bump(day, 'kg');
         break;
       case 'hadith':
         if (b.status === 'published') {
@@ -356,8 +361,8 @@ const NOT_SHOWN = [
   ['Each of the wudu steps above.', 'the list of pictures: each wudu step has its picture box'],
   ['Two pictures, for the attire', 'the list of pictures: the two attire picture boxes'],
   ['All graphics should be Islamic style.', 'an instruction about the pictures (docs/planning/04-graphics-plan.md)'],
-  ['إن الذين آمنوا وعملوا الصالحات', 'Quran text he typed (10:9): never shown from typed text; listed in the Library as not yet placed'],
-  ['قل يا عبادي الذين أسرفوا', 'Quran text he typed (39:53): never shown from typed text; listed in the Library as not yet placed'],
+  ['إن الذين آمنوا وعملوا الصالحات', 'Quran text he typed (10:9): shown on Day 3 from the Tanzil text instead'],
+  ['قل يا عبادي الذين أسرفوا', 'Quran text he typed (39:53): shown on Day 1 from the Tanzil text instead'],
   ['والعصر إن الإنسان لفي خسر', 'Quran text he typed (Al-’Asr): never shown from typed text; listed in the Library as not yet placed'],
   ['والذين جاهدوا فينا', 'Quran text he typed (29:69): shown on Day 2 from the Tanzil text instead'],
 ];

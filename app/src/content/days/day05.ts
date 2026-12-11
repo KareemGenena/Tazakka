@@ -1,9 +1,9 @@
 import type { Day } from '../types.ts';
 import {
-  ayahGap,
+  ayahProposed,
   closingGap,
-  foundationsGap,
-  hadithGap,
+  foundationsStep,
+  hadithChosen,
   milestoneGap,
   newWordsStep,
   prayStep,
@@ -16,8 +16,12 @@ export const day05: Day = {
   day: 5,
   steps: [
     recapStep(),
-    ayahGap(),
-    foundationsGap(),
+    ayahProposed(
+      54,
+      17,
+      'The Quran made easy to remember: for the day Al-Fatihah is complete, and the assignment to listen to it.',
+    ),
+    foundationsStep('The Hereafter', 'No text of its own yet. It can point back to Al-Fatihah 1:4, said since Day 3.'),
     {
       id: 'fatihah-7',
       tag: 'salah',
@@ -58,7 +62,10 @@ export const day05: Day = {
       ],
     },
     prayStep(),
-    hadithGap(),
+    hadithChosen(
+      '“I have divided the prayer between Myself and My servant”: the Fatihah answered ayah by ayah',
+      'Muslim 395, quoted from “Allah the Exalted said”',
+    ),
     newWordsStep(),
     {
       id: 'assignment',

@@ -1,5 +1,13 @@
 import type { Day } from '../types.ts';
-import { ayahGap, closingGap, foundationsGap, hadithGap, newWordsStep, prayStep, sourcesGap } from './common.ts';
+import {
+  ayahChosen,
+  closingGap,
+  foundationsStep,
+  hadithProposed,
+  newWordsStep,
+  prayStep,
+  sourcesGap,
+} from './common.ts';
 
 /**
  * Day 1, in the order Kareem gave on 2026-12-07 (07-decisions §3):
@@ -496,10 +504,17 @@ export const day01: Day = {
     },
 
     // ── The rest, in the working order of the tags ─────────────────────
-    ayahGap('Day 1’s ayah is to be decided. On your p.20, “Day 1” is written after 39:53.'),
-    foundationsGap(),
+    ayahChosen(39, 53, 'p.20; confirmed 2026-12-10'),
+    foundationsStep(
+      'The five pillars of Islam, in one picture',
+      '“Islam is built on five”, in the wording of al-Tirmidhi 2609: fasting before Hajj, and the picture follows the same order. The same hadith is in al-Bukhari 8 and Muslim 16.',
+    ),
     prayStep(),
-    hadithGap('Day 1’s hadith is to be decided.'),
+    hadithProposed(
+      '“The religion is ease… aim for what is right, come close, and be of good cheer”',
+      'al-Bukhari 39',
+      'From your notes 3, which you asked to use on another day than Day 5. It suits the first day of a course taken at the learner’s own pace.',
+    ),
     newWordsStep(),
     {
       id: 'assignment',

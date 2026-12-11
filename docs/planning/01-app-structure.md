@@ -34,7 +34,7 @@ Bottom bar: **Today · Path · Pray · Library**. The header always carries the 
 
 1. **The motto.** The name and the hadith «صلوا كما رأيتموني أصلي» show for about a second when the app is opened, before the app itself appears. *My reading: on every launch. To confirm.*
 2. **Welcome.** Your congratulations and welcome to the New Muslim (a paragraph or two, still to be written by you), then the Virtue of Salah text.
-3. **How iPray teaches.** A clear note that the app teaches gradually and leaves pieces out of the early days on purpose, with an example. Your example: wiping over socks is taught as one day, and the traveller's three days come later. To be drafted for your review.
+3. **How Tazakka teaches.** A clear note that the app teaches gradually and leaves pieces out of the early days on purpose, with an example. Your example: wiping over socks is taught as one day, and the traveller's three days come later. To be drafted for your review.
 4. **Your figure.** The learner chooses a brother or a sister figure. It can be changed in Settings.
 5. **Install.** The "add to your home screen" pop-up, as in IQRA 1447.
 
@@ -206,7 +206,7 @@ The reminder is a daily nudge at the time the learner chose. It does not open or
 | | |
 |---|---|
 | App | React + TypeScript + Vite, PWA via `vite-plugin-pwa` |
-| Hosting | Firebase Hosting, a **new Firebase project** for iPray, custom domain `ipray.muslimbynature.org` |
+| Hosting | Firebase Hosting: the site `tazakka` in the project `muslimbynature`, at `tazakka.web.app`; the custom domain `tazakka.muslimbynature.org` is postponed by you |
 | Accounts | Firebase Auth (optional sign-in; you as admin) |
 | Data | Content as JSON files in the repo to start; Firestore for progress sync, publish state and, later, admin edits |
 | Reminders | Firebase Cloud Messaging + one scheduled Cloud Function (Blaze plan) |
@@ -215,9 +215,9 @@ Why: you already run it; the pieces you want to replicate (audio intake, word ti
 
 ### Linking the two sites cleanly
 
-Keep iPray a fully separate app: its own repo, Firebase project and domain. On thestraightpath.org's New Muslim Resources page, add a plain card linking to `https://ipray.muslimbynature.org`. In iPray's About page, link back. No iframe or embedding — that would break installation and saved progress.
+Keep Tazakka a fully separate app: its own repo, Hosting site and domain. On thestraightpath.org's New Muslim Resources page, add a plain card linking to `https://tazakka.muslimbynature.org`. In Tazakka's About page, link back. No iframe or embedding — that would break installation and saved progress.
 
-**The domain.** `muslimbynature.org` is registered at Namecheap. IQRA's notes record how `iqra.muslimbynature.org` was connected: the domain was added to the Firebase Hosting site in the console, a CNAME record for `iqra` was added at Namecheap pointing to that site, and Firebase issued the certificate. iPray needs the same with `ipray`. You do the console and Namecheap steps; I give you the exact values at launch.
+**The domain.** `muslimbynature.org` is registered at Namecheap. IQRA's notes record how `iqra.muslimbynature.org` was connected: the domain was added to the Firebase Hosting site in the console, a CNAME record for `iqra` was added at Namecheap pointing to that site, and Firebase issued the certificate. Tazakka needs the same with `tazakka` (`docs/review/04-still-open.md`). You do the console and Namecheap steps; I give you the exact values at launch.
 
 ### Content: where it lives and how you review it
 
@@ -227,7 +227,7 @@ Keep iPray a fully separate app: its own repo, Firebase project and domain. On t
 
 ### Audio intake
 
-Combine the two systems you liked: IQRA's organization (a slot per row of a table, correctly named files written into the right folder) and Ashuddahuma's **pending list** (everything not yet recorded, at a glance). For iPray the "table" is the master phrase table plus the glossary; the pending list groups by: phrases — teaching take, phrases — natural take, extra segment takes, glossary words, the Ayah and Hadith of each day, milestone messages. After a phrase is recorded, the next screen is its word timing check and its segment ladder.
+Combine the two systems you liked: IQRA's organization (a slot per row of a table, correctly named files written into the right folder) and Ashuddahuma's **pending list** (everything not yet recorded, at a glance). For Tazakka the "table" is the master phrase table plus the glossary; the pending list groups by: phrases — teaching take, phrases — natural take, extra segment takes, glossary words, the Ayah and Hadith of each day, milestone messages. After a phrase is recorded, the next screen is its word timing check and its segment ladder.
 
 ### Prayer times — Proposal, in the detail you asked for
 
@@ -254,5 +254,7 @@ Tarteel's core is speech recognition that follows the reciter and catches mistak
 You chose **option 1, hide and reveal**, for now, and want its details before it is built (Session 8). Speech recognition is its own later project, to be raised when everything else is done.
 
 ### The name
+
+*Superseded: on 2026-12-08 you renamed the app Tazakka (`07` §12). For the stores you will "likely call it Tazakka 1447: New Muslim Foundations", which is 36 characters against the stores' 30. What follows is the view of Session 1, kept as the record.*
 
 A preliminary view, to be checked properly before any store listing. On the web and inside the app I see no obstacle to **iPray · أصلي**. The stores are stricter: the title field is limited to 30 characters on both, and the App Store does not allow two apps with the same name, so "iPray" alone may not be available there. Your two fallbacks: **"iPray 1447"** fits the limit. **"iPray: Salah and Foundations for the New Muslim"** is about 47 characters — too long for a store title, but right as the full name on the web and as the subtitle and description in the stores. Session 2 makes a first check of the name.
